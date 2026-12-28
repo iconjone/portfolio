@@ -77,7 +77,7 @@ mediaDark.addEventListener('change', () => {
 const STACK_LAYERS = {
   agents: {
     label: 'Applied AI Platform · Dell Technologies (2026–Present)',
-    text: "Architected Dell's enterprise agentic orchestration platform — structured multi-stage execution harnesses (Discovery → Plan → Execute → Verify), isolated container/Kubernetes worker sandboxes, RL-driven model routing, and automated benchmark evaluation infrastructure.",
+    text: "Architected Dell's enterprise agentic orchestration platform — custom agent execution harnesses, isolated container/Kubernetes worker sandboxes, RL-driven model routing, and automated benchmark evaluation infrastructure.",
     chips: ['Agent Harnesses', 'RL Model Routing', 'K8s Sandboxes', 'ACP / A2A', 'ML Evals']
   },
   inference: {
@@ -107,9 +107,9 @@ const PROJECTS = {
     summary:
       "Tech Lead and architect of Dell's enterprise agentic AI orchestration platform — a multi-surface control plane and execution harness powering autonomous workflows across software engineering, board design, supply chain, finance, and legal.",
     challenge:
-      'Enterprise agentic AI fails when teams rely on brittle single-loop prompt scripts with static model bindings and shared mutable hosts. Running autonomous engineering and operational jobs safely at scale requires deterministic phase transitions, isolated execution sandboxes, real-time streaming telemetry, adaptive model routing, and reproducible evaluations.',
+      'Enterprise agentic AI fails when teams rely on brittle single-loop prompt scripts with static model bindings and shared mutable hosts. Running autonomous engineering and operational jobs safely at scale requires resilient execution harnesses, isolated sandboxes, real-time streaming telemetry, adaptive model routing, and reproducible evaluations.',
     architecture: [
-      '<strong>Structured Agent Execution Harness:</strong> Designed an explicit multi-stage runtime (<em>Discovery → Planning → Execution → Verification</em>, plus persistent <em>Orchestrate</em> delegation for hierarchical sub-jobs) with parallel tool calls, context compression, repetition loop-breakers, guided human-in-the-loop pauses, and automatic telemetry secret redaction.',
+      '<strong>Custom Agent Execution Harness:</strong> Designed a resilient agent runtime with hierarchical sub-agent orchestration, parallel tool calls, context compression, repetition loop-breakers, guided human-in-the-loop pauses, and automatic telemetry secret redaction.',
       '<strong>Sandboxed Multi-Runtime Workers:</strong> Built a unified control plane dispatching jobs over persistent WebSocket streams to isolated execution runtimes — spanning native local harnesses, containerized workers, and ephemeral Kubernetes job pods backed by durable per-job persistent workspaces and lifecycle snapshotting.',
       '<strong>RL-Driven Model Routing &amp; Multi-Provider Layer:</strong> Built a reinforcement learning model routing policy across frontier reasoning models, domain-specialized endpoints, and local models to jointly optimize cost, latency, and task accuracy — complete with streaming, fallbacks, prompt caching, and native tool calling.',
       '<strong>Multi-Surface &amp; Open Protocol Reach:</strong> Exposed a single backend across Web, Mobile, CLI, desktop IDE, chat bots, and open agent protocols (ACP / A2A), paired with automated terminal-benchmark evaluation harnesses for continuous regression testing.'
@@ -214,11 +214,11 @@ const NOTES = {
     eyebrow: 'Engineering Note · Agentic Systems · 6 min read',
     title: 'Why Static Routing Fails: RL-Driven Model Selection in Enterprise Agents',
     callout:
-      'The highest-leverage optimization in production agentic platforms is rarely a better prompt — it is structuring the harness into explicit phases and routing each step to the smallest model capable of succeeding.',
+      'The highest-leverage optimization in production agentic platforms is rarely a better prompt — it is routing each reasoning step to the smallest model capable of succeeding.',
     paragraphs: [
-      'When teams move an autonomous agent from prototype to enterprise scale, cost, reliability, and latency curves quickly dominate. Sending every file discovery step, schema lookup, or lint check to a frontier reasoning model burns budget and stretches P95 latency into tens of seconds — while an unconstrained loop without repetition breakers or context compression quietly stalls.',
-      'Structuring the harness into explicit lifecycle phases — Discovery, Planning, Execution, and Verification — gives both humans and routing policies crisp state boundaries. Early supervised classifiers (like BERT routers) work well for single-turn dispatch, as we proved in on-device inference, but multi-turn agent trajectories compound early mistakes across shifting tool ecosystems.',
-      'Framing model routing as a reinforcement learning problem changes the equation. Instead of predicting static labels, the router learns a policy over phase, task complexity, context length, and trajectory outcomes. Every verified build, passing test suite, or accepted PR supplies concrete reward signal.',
+      'When teams move an autonomous agent from prototype to enterprise scale, cost, reliability, and latency curves quickly dominate. Sending every tool lookup, formatting pass, or lint check to a frontier reasoning model burns budget and stretches P95 latency into tens of seconds — while an unconstrained loop without repetition breakers or context compression quietly stalls.',
+      'Early supervised classifiers (like BERT routers) work well for single-turn dispatch, as we proved in on-device inference, but multi-turn agent trajectories compound early mistakes across shifting tool ecosystems and model releases.',
+      'Framing model routing as a reinforcement learning problem changes the equation. Instead of predicting static labels, the router learns a policy over task complexity, context length, tool state, and trajectory outcomes. Every verified build, passing test suite, or accepted PR supplies concrete reward signal.',
       'Combined with isolated sandbox execution (containers or ephemeral Kubernetes pods with durable workspace snapshots) and automated benchmark evals, RL routing turns model selection into a continuously self-tuning layer — reserving frontier intelligence for architectural planning while offloading high-frequency execution steps to fast, cost-efficient, or local NPU models.'
     ]
   },
