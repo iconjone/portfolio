@@ -36,9 +36,12 @@
   <script>
     (() => {
       try {
-        const saved = localStorage.getItem('js-portfolio-theme-v2');
-        const resolved = saved === 'dark' ? 'dark' : 'light';
+        const mode = localStorage.getItem('js-portfolio-theme-v3') || 'auto';
+        const resolved = mode === 'dark'
+          ? 'dark'
+          : (mode === 'light' ? 'light' : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
         document.documentElement.dataset.theme = resolved;
+        document.documentElement.dataset.themeMode = mode;
         document.documentElement.style.colorScheme = resolved;
       } catch {}
     })();
@@ -61,8 +64,8 @@
       </nav>
 
       <div class="flex items-center gap-2.5">
-        <button type="button" class="theme-toggle theme-toggle-trigger" id="theme-toggle-nav" aria-label="Switch to dark mode">
-          <span class="theme-label">Dark</span>
+        <button type="button" class="theme-toggle theme-toggle-trigger" id="theme-toggle-nav" aria-label="Theme: Auto (click to switch)">
+          <span class="theme-label">Auto</span>
         </button>
 
         <button type="button" class="btn-ink hidden md:inline-flex" data-open-resume>
@@ -117,19 +120,15 @@
             <a href="https://github.com/iconjone" target="_blank" rel="noopener noreferrer" class="px-3 py-2 text-sm font-medium text-ink-muted hover:text-ink transition-colors">
               GitHub &nearr;
             </a>
-            <a href="https://x.com/currycing" target="_blank" rel="noopener noreferrer" class="px-3 py-2 text-sm font-medium text-ink-muted hover:text-ink transition-colors">
-              @currycing &nearr;
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="px-3 py-2 text-sm font-medium text-ink-muted hover:text-ink transition-colors">
+              LinkedIn &nearr;
             </a>
           </div>
 
           <!-- Open Metric Strip -->
-          <div class="grid grid-cols-3 gap-6 pt-8 border-t border-line-subtle max-w-lg">
+          <div class="flex flex-wrap gap-10 pt-8 border-t border-line-subtle max-w-lg">
             <div>
-              <div class="text-2xl font-bold tracking-tight text-ink tabular-nums">23+</div>
-              <div class="text-xs text-ink-muted mt-0.5">Patents (3 granted)</div>
-            </div>
-            <div>
-              <div class="text-2xl font-bold tracking-tight text-ink">Dell AI</div>
+              <div class="text-2xl font-bold tracking-tight text-ink">Applied AI @ Dell</div>
               <div class="text-xs text-ink-muted mt-0.5">Platform Tech Lead</div>
             </div>
             <div>

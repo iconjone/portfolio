@@ -12,47 +12,64 @@ if (legacyWritingMatch && (window.location.pathname === '/' || window.location.p
 }
 
 // ------------------------------------------------------------------------
-// Theme Controller (Light-First Crisp Monochrome Editorial + Dark Mode)
+// Theme Controller (Auto System Default + Explicit Light / Dark Override)
 // ------------------------------------------------------------------------
-const THEME_KEY = 'js-portfolio-theme-v2';
+const THEME_KEY = 'js-portfolio-theme-v3';
+const THEME_MODES = ['auto', 'light', 'dark'];
+const THEME_LABELS = { auto: 'Auto', light: 'Light', dark: 'Dark' };
+const mediaDark = window.matchMedia('(prefers-color-scheme: dark)');
 
-function getStoredTheme() {
+function getStoredThemeMode() {
   try {
     const saved = localStorage.getItem(THEME_KEY);
-    if (saved === 'dark' || saved === 'light') return saved;
+    if (THEME_MODES.includes(saved)) return saved;
   } catch {
     // Ignore storage access errors
   }
-  return 'light';
+  return 'auto';
 }
 
-function applyTheme(theme) {
-  const resolved = theme === 'dark' ? 'dark' : 'light';
+function resolveTheme(mode) {
+  if (mode === 'dark') return 'dark';
+  if (mode === 'light') return 'light';
+  return mediaDark.matches ? 'dark' : 'light';
+}
+
+function applyTheme(mode) {
+  const resolved = resolveTheme(mode);
   document.documentElement.dataset.theme = resolved;
+  document.documentElement.dataset.themeMode = mode;
   document.documentElement.style.colorScheme = resolved;
 
-  const nextLabel = resolved === 'dark' ? 'Light' : 'Dark';
+  const label = THEME_LABELS[mode] || 'Auto';
   document.querySelectorAll('.theme-toggle-trigger').forEach((btn) => {
     const labelSlot = btn.querySelector('.theme-label');
-    if (labelSlot) labelSlot.textContent = nextLabel;
-    btn.setAttribute('aria-label', `Switch to ${nextLabel.toLowerCase()} mode`);
-    btn.setAttribute('title', `Switch to ${nextLabel.toLowerCase()} mode`);
+    if (labelSlot) labelSlot.textContent = label;
+    btn.setAttribute('aria-label', `Theme: ${label} (click to switch)`);
+    btn.setAttribute('title', `Theme: ${label} · click to switch`);
   });
 }
 
-let currentTheme = getStoredTheme();
-applyTheme(currentTheme);
+let currentThemeMode = getStoredThemeMode();
+applyTheme(currentThemeMode);
 
 document.querySelectorAll('.theme-toggle-trigger').forEach((btn) => {
   btn.addEventListener('click', () => {
-    currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    const nextIdx = (THEME_MODES.indexOf(currentThemeMode) + 1) % THEME_MODES.length;
+    currentThemeMode = THEME_MODES[nextIdx];
     try {
-      localStorage.setItem(THEME_KEY, currentTheme);
+      localStorage.setItem(THEME_KEY, currentThemeMode);
     } catch {
       // Ignore storage write errors
     }
-    applyTheme(currentTheme);
+    applyTheme(currentThemeMode);
   });
+});
+
+mediaDark.addEventListener('change', () => {
+  if (currentThemeMode === 'auto') {
+    applyTheme('auto');
+  }
 });
 
 // ------------------------------------------------------------------------

@@ -54,9 +54,12 @@ function renderPostPage(post, prevPost, nextPost) {
   <script>
     (() => {
       try {
-        const saved = localStorage.getItem('js-portfolio-theme-v2');
-        const resolved = saved === 'dark' ? 'dark' : 'light';
+        const mode = localStorage.getItem('js-portfolio-theme-v3') || 'auto';
+        const resolved = mode === 'dark'
+          ? 'dark'
+          : (mode === 'light' ? 'light' : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
         document.documentElement.dataset.theme = resolved;
+        document.documentElement.dataset.themeMode = mode;
         document.documentElement.style.colorScheme = resolved;
       } catch {}
     })();
@@ -79,8 +82,8 @@ function renderPostPage(post, prevPost, nextPost) {
       </nav>
 
       <div class="flex items-center gap-2.5">
-        <button type="button" class="theme-toggle theme-toggle-trigger" id="theme-toggle-nav" aria-label="Switch to dark mode">
-          <span class="theme-label">Dark</span>
+        <button type="button" class="theme-toggle theme-toggle-trigger" id="theme-toggle-nav" aria-label="Theme: Auto (click to switch)">
+          <span class="theme-label">Auto</span>
         </button>
 
         <button type="button" class="btn-ink hidden md:inline-flex" data-open-resume>
