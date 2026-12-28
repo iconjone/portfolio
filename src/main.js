@@ -2,6 +2,7 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/jetbrains-mono';
 import './style.css';
+import { POSTS } from './posts.js';
 
 // ------------------------------------------------------------------------
 // Theme Controller (Dark | Light | Auto, Zero-Flash Synced with <head>)
@@ -207,46 +208,6 @@ const PROJECTS = {
 };
 
 // ------------------------------------------------------------------------
-// Data: Technical Notes / Writing
-// ------------------------------------------------------------------------
-const NOTES = {
-  'rl-routing': {
-    eyebrow: 'Engineering Note · Agentic Systems · 6 min read',
-    title: 'Why Static Routing Fails: RL-Driven Model Selection in Enterprise Agents',
-    callout:
-      'The highest-leverage optimization in production agentic platforms is rarely a better prompt — it is routing each reasoning step to the smallest model capable of succeeding.',
-    paragraphs: [
-      'When teams move an autonomous agent from prototype to enterprise scale, cost, reliability, and latency curves quickly dominate. Sending every tool lookup, formatting pass, or lint check to a frontier reasoning model burns budget and stretches P95 latency into tens of seconds — while an unconstrained loop without repetition breakers or context compression quietly stalls.',
-      'Early supervised classifiers (like BERT routers) work well for single-turn dispatch, as we proved in on-device inference, but multi-turn agent trajectories compound early mistakes across shifting tool ecosystems and model releases.',
-      'Framing model routing as a reinforcement learning problem changes the equation. Instead of predicting static labels, the router learns a policy over task complexity, context length, tool state, and trajectory outcomes. Every verified build, passing test suite, or accepted PR supplies concrete reward signal.',
-      'Combined with isolated sandbox execution (containers or ephemeral Kubernetes pods with durable workspace snapshots) and automated benchmark evals, RL routing turns model selection into a continuously self-tuning layer — reserving frontier intelligence for architectural planning while offloading high-frequency execution steps to fast, cost-efficient, or local NPU models.'
-    ]
-  },
-  'npu-inference': {
-    eyebrow: 'Engineering Note · Edge AI · 7 min read',
-    title: 'Local LLM Inference on NPU Silicon: Architecture Notes from the Edge',
-    callout:
-      'On-device AI flips the cloud mental model: compute is free once shipped, privacy is default, and memory bandwidth becomes your primary architectural constraint.',
-    paragraphs: [
-      'Shipping a local LLM server with NPU acceleration inside Dell Pro AI Studio forced a return to fundamentals. In the datacenter, you scale horizontally around latency spikes. On a user laptop, you share thermals, RAM, and battery with the rest of the operating system.',
-      'Three architectural patterns made the biggest difference in production: first, treating quantization and KV-cache footprint as first-class design metrics rather than afterthoughts; second, introducing a lightweight BERT-based routing tier in front of generation so trivial or out-of-domain requests never spin up heavy weights unnecessarily; and third, designing clean OpenAI-compatible local serving interfaces so enterprise agent frameworks can swap seamlessly between local NPU execution and cloud endpoints.',
-      'As NPU silicon matures, hybrid execution — sensitive context and fast sub-tasks locally, complex synthesis in the cloud — is rapidly becoming the standard topology for enterprise AI software.'
-    ]
-  },
-  'silicon-to-service': {
-    eyebrow: 'Engineering Note · Hardware & Systems · 5 min read',
-    title: 'From Custom PCB to Production Cloud: Why Hardware Thinking Improves AI',
-    callout:
-      'When a bug in firmware bricks a board or a PCB spin costs three weeks, you learn to design systems with clear failure boundaries, deterministic verification, and minimal bloat.',
-    paragraphs: [
-      'My path into Principal AI architecture started in UEFI/BIOS firmware, hardware security, and designing a custom wearable PCB for Rogo Fit. At first glance, laying out copper traces and validating BIOS golden hashes feels worlds apart from orchestrating autonomous AI agents.',
-      'In practice, the mental models transfer directly. Hardware engineering teaches you to respect physical budgets — watts, milliseconds, bytes — and to assume components will fail unpredictably unless explicitly guarded.',
-      'Modern agentic AI systems suffer from the exact same failure modes as early distributed hardware: non-deterministic peripherals (LLMs), noisy telemetry, and cascading retries. Applying hardware discipline — strict interface contracts, sandboxed execution boundaries, automated fault-log root-cause analysis, and end-to-end eval harnesses — is what turns impressive AI demos into dependable production infrastructure.'
-    ]
-  }
-};
-
-// ------------------------------------------------------------------------
 // Interactive Stack Explorer (Hero)
 // ------------------------------------------------------------------------
 const stackButtons = document.querySelectorAll('.stack-layer-btn');
@@ -304,11 +265,15 @@ const modalEyebrow = document.getElementById('modal-eyebrow');
 const modalBody = document.getElementById('modal-body');
 const modalCloseBtn = document.getElementById('modal-close');
 let lastFocusedElement = null;
+let activeNoteSlug = null;
 
 function openModal(eyebrow, htmlContent) {
-  lastFocusedElement = document.activeElement;
+  if (!modalBackdrop.classList.contains('open')) {
+    lastFocusedElement = document.activeElement;
+  }
   modalEyebrow.textContent = eyebrow;
   modalBody.innerHTML = htmlContent;
+  modalBody.scrollTop = 0;
   modalBackdrop.classList.add('open');
   document.body.style.overflow = 'hidden';
   modalCloseBtn.focus();
@@ -317,6 +282,12 @@ function openModal(eyebrow, htmlContent) {
 function closeModal() {
   modalBackdrop.classList.remove('open');
   document.body.style.overflow = '';
+  if (activeNoteSlug) {
+    activeNoteSlug = null;
+    if (window.location.hash.startsWith('#writing/')) {
+      history.replaceState(null, '', '#writing');
+    }
+  }
   if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
     lastFocusedElement.focus();
   }
@@ -336,6 +307,7 @@ document.addEventListener('keydown', (e) => {
 function openProjectModal(projectId) {
   const p = PROJECTS[projectId];
   if (!p) return;
+  activeNoteSlug = null;
 
   const archList = p.architecture.map((item) => `<li>${item}</li>`).join('');
   const stackList = p.stack.map((tech) => `<span class="skill-tag">${tech}</span>`).join('');
@@ -371,33 +343,74 @@ projectCards.forEach((card) => {
   });
 });
 
-// Technical Note Reader Modal
+// Blog / Writing Essay Reader Modal (with cross-post links & #writing/<slug> deep linking)
 const noteCards = document.querySelectorAll('.note-card');
 
-function openNoteModal(noteId) {
-  const n = NOTES[noteId];
-  if (!n) return;
+function openNoteModal(slug, updateHash = true) {
+  const post = POSTS[slug];
+  if (!post) return;
+  activeNoteSlug = slug;
 
-  const bodyParagraphs = n.paragraphs.map((para) => `<p class="mb-3.5 text-ink-body">${para}</p>`).join('');
+  if (updateHash) {
+    history.replaceState(null, '', `#writing/${slug}`);
+  }
+
   openModal(
-    n.eyebrow,
+    post.eyebrow,
     `
-      <h2 class="font-display text-2xl sm:text-[1.7rem] font-semibold tracking-tight text-ink leading-tight mb-3" id="modal-title">${n.title}</h2>
-      <div class="modal-callout">${n.callout}</div>
-      ${bodyParagraphs}
+      <div class="flex flex-wrap items-start justify-between gap-3 mb-5 pb-4 border-b border-line-subtle">
+        <h2 class="font-display text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-ink leading-tight m-0 flex-1 min-w-[220px]" id="modal-title">${post.title}</h2>
+        <button type="button" class="btn-ghost shrink-0" id="copy-post-link" aria-label="Copy link to this essay">Copy link</button>
+      </div>
+      <article class="prose-article">
+        ${post.html}
+      </article>
     `
   );
+
+  const copyBtn = document.getElementById('copy-post-link');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const shareUrl = `${window.location.origin}${window.location.pathname}#writing/${slug}`;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+      } catch {
+        // Fallback ignored if clipboard blocked
+      }
+      copyBtn.textContent = 'Link copied';
+      setTimeout(() => {
+        if (copyBtn) copyBtn.textContent = 'Copy link';
+      }, 2000);
+    });
+  }
+
+  modalBody.querySelectorAll('[data-open-note]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      openNoteModal(link.dataset.openNote, true);
+    });
+  });
 }
 
 noteCards.forEach((card) => {
-  card.addEventListener('click', () => openNoteModal(card.dataset.note));
+  card.addEventListener('click', () => openNoteModal(card.dataset.note, true));
   card.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      openNoteModal(card.dataset.note);
+      openNoteModal(card.dataset.note, true);
     }
   });
 });
+
+function handleWritingDeepLink() {
+  const match = window.location.hash.match(/^#writing\/([a-z0-9-]+)$/i);
+  if (match && POSTS[match[1]]) {
+    openNoteModal(match[1], false);
+  }
+}
+
+window.addEventListener('hashchange', handleWritingDeepLink);
+handleWritingDeepLink();
 
 // Interactive Resume Modal
 function openResumeModal() {

@@ -470,21 +470,106 @@
   }
 
   .modal-callout {
-    @apply my-4 px-4 py-3.5 border-l-2 rounded-r-md text-ink text-[0.94rem];
+    @apply my-5 px-4 py-3.5 border-l-2 rounded-r-md text-ink text-[0.95rem] leading-relaxed;
     border-color: var(--accent-primary);
     background-color: var(--accent-primary-tint);
   }
 
-  .toast {
-    @apply fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl text-sm opacity-0 translate-y-2.5 pointer-events-none;
-    background-color: var(--surface-toast);
-    color: #f2f4f8;
-    box-shadow: var(--shadow-overlay);
-    transition: opacity 180ms cubic-bezier(0.22, 0.61, 0.36, 1), transform 180ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  /* Publication-grade Essay Typography inside Reader Modal */
+  .prose-article {
+    @apply text-[0.96rem] leading-[1.75] text-ink-body;
   }
 
-  .toast.show {
-    @apply opacity-100 translate-y-0;
+  .prose-article h3 {
+    @apply font-display text-lg sm:text-[1.22rem] font-semibold tracking-tight text-ink mt-7 mb-2.5 leading-snug;
+  }
+
+  .prose-article h4 {
+    @apply font-display text-base font-semibold tracking-tight text-ink mt-6 mb-2;
+  }
+
+  .prose-article p {
+    @apply mt-0 mb-3.5;
+  }
+
+  .prose-article strong {
+    @apply text-ink font-semibold;
+  }
+
+  .prose-article a {
+    color: var(--accent-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .prose-article a:hover {
+    opacity: 0.85;
+  }
+
+  .prose-article ul {
+    @apply list-disc pl-5 mt-0 mb-4 space-y-2;
+  }
+
+  .prose-article ol {
+    @apply list-decimal pl-5 mt-0 mb-4 space-y-2;
+  }
+
+  .prose-article code {
+    @apply font-mono text-[0.83rem] px-1.5 py-0.5 rounded;
+    background-color: var(--surface-chip);
+    border: 1px solid var(--line-subtle);
+    color: var(--text-main);
+  }
+
+  .prose-article pre {
+    @apply my-4 p-4 rounded-xl overflow-x-auto leading-relaxed;
+    background-color: var(--surface-input);
+    border: 1px solid var(--line-subtle);
+  }
+
+  .prose-article pre code {
+    @apply p-0 border-0 bg-transparent text-[0.82rem] block;
+  }
+
+  .prose-article .article-table-wrap {
+    @apply my-5 overflow-x-auto rounded-xl;
+    border: 1px solid var(--line-subtle);
+  }
+
+  .prose-article table {
+    @apply w-full border-collapse text-left text-[0.88rem];
+  }
+
+  .prose-article th {
+    @apply font-mono text-xs uppercase tracking-wider text-ink-subtle px-4 py-2.5;
+    background-color: var(--surface-chip);
+    border-bottom: 1px solid var(--line-subtle);
+  }
+
+  .prose-article td {
+    @apply px-4 py-2.5 align-top text-ink-body;
+    border-bottom: 1px solid var(--line-subtle);
+  }
+
+  .prose-article tr:last-child td {
+    border-bottom: none;
+  }
+
+  .prose-article .article-figure {
+    @apply my-5 mx-0;
+  }
+
+  .prose-article .article-figure-compact {
+    @apply max-w-[520px] mx-auto;
+  }
+
+  .prose-article .article-figure svg {
+    @apply w-full h-auto rounded-xl;
+    border: 1px solid var(--line-subtle);
+  }
+
+  .prose-article figcaption {
+    @apply mt-2 text-xs text-ink-subtle italic leading-relaxed;
   }
 
   /* Scroll Reveal (Transform + Opacity only) */

@@ -741,54 +741,90 @@
       </div>
     </section>
 
-    <!-- Engineering Writing / Technical Notes -->
+    <!-- Writing / Blog -->
     <section class="py-20 md:py-28 border-t border-line-subtle" id="writing">
       <div class="max-w-[1180px] mx-auto px-5 md:px-7">
         <div class="flex flex-col gap-3.5 mb-12 max-w-[720px] reveal">
-          <span class="eyebrow">05 / Engineering Notes</span>
+          <span class="eyebrow">05 / Writing</span>
           <h2 class="m-0 font-display text-[clamp(1.85rem,3.2vw,2.55rem)] font-semibold leading-[1.15] tracking-[-0.028em] text-ink">
-            Architectural notes on agents, inference, and silicon.
+            Notes on agents, context, and production AI.
           </h2>
           <p class="m-0 text-[1.02rem] text-ink-muted leading-relaxed">
-            Technical essays exploring production tradeoffs across RL routing, NPU execution, and full-stack hardware engineering.
+            Essays from building and operating enterprise AI agent harnesses — context economics, tool runtimes, and asynchronous workflows.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
-          <article class="note-card group surface-card-interactive rounded-xl p-6 flex flex-col gap-3.5 cursor-pointer hover:-translate-y-1" data-note="rl-routing" tabindex="0" role="button" aria-label="Read note on RL-Driven Model Routing">
+          <article class="note-card group surface-card-interactive rounded-xl p-6 flex flex-col gap-3.5 cursor-pointer hover:-translate-y-1" data-note="renting-skis" tabindex="0" role="button" aria-label="Read Renting vs. Buying Skis: How Our Agents Decide When to Forget">
             <div class="flex items-center justify-between font-mono text-xs text-ink-subtle uppercase tracking-[0.08em] tabular-nums">
-              <span class="text-brass">Agentic Systems</span>
-              <span>6 min read</span>
+              <span class="text-brass">Context &amp; Algorithms</span>
+              <span>Nov 2026 · 4m</span>
             </div>
-            <h3 class="m-0 font-display text-[1.16rem] font-semibold leading-snug tracking-tight text-ink">Why Static Routing Fails: RL-Driven Model Selection in Enterprise Agents</h3>
+            <h3 class="m-0 font-display text-[1.14rem] font-semibold leading-snug tracking-tight text-ink">Renting vs. Buying Skis: How Our Agents Decide When to Forget</h3>
             <p class="m-0 text-[0.9rem] text-ink-body leading-relaxed flex-1">
-              Balancing cost, P95 latency, and reasoning accuracy across heterogeneous enterprise workloads by framing model routing as a continuous reinforcement learning policy.
+              Framing agent context pruning as the classic Ski Rental online algorithm — trading prompt-cache rewrites against per-turn re-reads for a 2x worst-case guarantee with zero magic thresholds.
             </p>
-            <span class="font-mono text-xs text-ink group-hover:text-brass pt-2 transition-colors">Read note &rarr;</span>
+            <span class="font-mono text-xs text-ink group-hover:text-brass pt-2 transition-colors">Read essay &rarr;</span>
           </article>
 
-          <article class="note-card group surface-card-interactive rounded-xl p-6 flex flex-col gap-3.5 cursor-pointer hover:-translate-y-1" data-note="npu-inference" tabindex="0" role="button" aria-label="Read note on NPU Local LLM Inference">
+          <article class="note-card group surface-card-interactive rounded-xl p-6 flex flex-col gap-3.5 cursor-pointer hover:-translate-y-1" data-note="we-messed-up" tabindex="0" role="button" aria-label="Read We Messed Up (Context)">
             <div class="flex items-center justify-between font-mono text-xs text-ink-subtle uppercase tracking-[0.08em] tabular-nums">
-              <span class="text-brass">Edge AI</span>
-              <span>7 min read</span>
+              <span class="text-brass">Harness Engineering</span>
+              <span>Oct 2026 · 10m</span>
             </div>
-            <h3 class="m-0 font-display text-[1.16rem] font-semibold leading-snug tracking-tight text-ink">Local LLM Inference on NPU Silicon: Architecture Notes from the Edge</h3>
+            <h3 class="m-0 font-display text-[1.14rem] font-semibold leading-snug tracking-tight text-ink">We Messed Up (Context)</h3>
             <p class="m-0 text-[0.9rem] text-ink-body leading-relaxed flex-1">
-              Practical lessons from shipping local LLM servers on client NPUs — memory bandwidth ceilings, BERT-based request routing, and hybrid cloud-client fallback strategies.
+              How an 85k compaction ceiling caused sawtooth amnesia in long agent runs — and how we replaced it with deterministic pruning, a file ledger, working-set reinjection, and state pinning.
             </p>
-            <span class="font-mono text-xs text-ink group-hover:text-brass pt-2 transition-colors">Read note &rarr;</span>
+            <span class="font-mono text-xs text-ink group-hover:text-brass pt-2 transition-colors">Read essay &rarr;</span>
           </article>
 
-          <article class="note-card group surface-card-interactive rounded-xl p-6 flex flex-col gap-3.5 cursor-pointer hover:-translate-y-1" data-note="silicon-to-service" tabindex="0" role="button" aria-label="Read note on Silicon to Service Engineering">
+          <article class="note-card group surface-card-interactive rounded-xl p-6 flex flex-col gap-3.5 cursor-pointer hover:-translate-y-1" data-note="code-mode" tabindex="0" role="button" aria-label="Read Code Mode: Why One Script Beats Ten Tool Calls">
             <div class="flex items-center justify-between font-mono text-xs text-ink-subtle uppercase tracking-[0.08em] tabular-nums">
-              <span class="text-brass">Hardware &amp; Systems</span>
-              <span>5 min read</span>
+              <span class="text-brass">Agent Runtime</span>
+              <span>Dec 2026 · 5m</span>
             </div>
-            <h3 class="m-0 font-display text-[1.16rem] font-semibold leading-snug tracking-tight text-ink">From Custom PCB to Production Cloud: Why Hardware Thinking Improves AI</h3>
+            <h3 class="m-0 font-display text-[1.14rem] font-semibold leading-snug tracking-tight text-ink">Code Mode: Why One Script Beats Ten Tool Calls</h3>
             <p class="m-0 text-[0.9rem] text-ink-body leading-relaxed flex-1">
-              How constraints from UEFI firmware and designing a wearable PCB from scratch instill the discipline required to build reliable, observable AI infrastructure.
+              Replacing turn-by-turn tool loops with an in-process sandboxed JavaScript execute tool so agents fan out parallel reads, filter locally, and keep raw noise out of context.
             </p>
-            <span class="font-mono text-xs text-ink group-hover:text-brass pt-2 transition-colors">Read note &rarr;</span>
+            <span class="font-mono text-xs text-ink group-hover:text-brass pt-2 transition-colors">Read essay &rarr;</span>
+          </article>
+
+          <article class="note-card group surface-card-interactive rounded-xl p-6 flex flex-col gap-3.5 cursor-pointer hover:-translate-y-1" data-note="context-is-everything" tabindex="0" role="button" aria-label="Read Context Is Everything">
+            <div class="flex items-center justify-between font-mono text-xs text-ink-subtle uppercase tracking-[0.08em] tabular-nums">
+              <span class="text-brass">Context Engineering</span>
+              <span>Mar 2026 · 5m</span>
+            </div>
+            <h3 class="m-0 font-display text-[1.14rem] font-semibold leading-snug tracking-tight text-ink">Context Is Everything</h3>
+            <p class="m-0 text-[0.9rem] text-ink-body leading-relaxed flex-1">
+              Context is RAM. You don't win agentic engineering by stuffing giant PRDs and bloated skill packs into a window — you win by maximizing relevance density so every token earns its place.
+            </p>
+            <span class="font-mono text-xs text-ink group-hover:text-brass pt-2 transition-colors">Read essay &rarr;</span>
+          </article>
+
+          <article class="note-card group surface-card-interactive rounded-xl p-6 flex flex-col gap-3.5 cursor-pointer hover:-translate-y-1" data-note="pr-reviews" tabindex="0" role="button" aria-label="Read AI Solved Coding. PR Reviews Are the Next Bottleneck.">
+            <div class="flex items-center justify-between font-mono text-xs text-ink-subtle uppercase tracking-[0.08em] tabular-nums">
+              <span class="text-brass">Developer Workflows</span>
+              <span>Jun 2026 · 3m</span>
+            </div>
+            <h3 class="m-0 font-display text-[1.14rem] font-semibold leading-snug tracking-tight text-ink">AI Solved Coding. PR Reviews Are the Next Bottleneck.</h3>
+            <p class="m-0 text-[0.9rem] text-ink-body leading-relaxed flex-1">
+              Code generation is cheap now, but every PR still needs review, CI triage, and merge conflict resolution. The fastest teams will be the ones that validate and ship code faster.
+            </p>
+            <span class="font-mono text-xs text-ink group-hover:text-brass pt-2 transition-colors">Read essay &rarr;</span>
+          </article>
+
+          <article class="note-card group surface-card-interactive rounded-xl p-6 flex flex-col gap-3.5 cursor-pointer hover:-translate-y-1" data-note="cloud-agents" tabindex="0" role="button" aria-label="Read Cloud Agents Don't Need Your Laptop Open">
+            <div class="flex items-center justify-between font-mono text-xs text-ink-subtle uppercase tracking-[0.08em] tabular-nums">
+              <span class="text-brass">Cloud Agents</span>
+              <span>Jun 2026 · 3m</span>
+            </div>
+            <h3 class="m-0 font-display text-[1.14rem] font-semibold leading-snug tracking-tight text-ink">Cloud Agents Don't Need Your Laptop Open</h3>
+            <p class="m-0 text-[0.9rem] text-ink-body leading-relaxed flex-1">
+              When an agent runs asynchronously in the cloud, your presence and your progress stop being the same thing — close your laptop, pick up your kid, and come back to a green build.
+            </p>
+            <span class="font-mono text-xs text-ink group-hover:text-brass pt-2 transition-colors">Read essay &rarr;</span>
           </article>
         </div>
       </div>
