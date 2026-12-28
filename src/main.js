@@ -145,6 +145,61 @@ const PROJECTS = {
     repoLabel: 'iconjone/dell-pro-ai-studio',
     stack: ['NPU Acceleration', 'LLM Inference', 'BERT Routing', 'Python', 'C/C++', 'C#', 'TensorFlow', 'CI/CD']
   },
+  'i-was-here': {
+    eyebrow: 'iOS App Store · iwashere.now · 2026',
+    title: 'HERE — I WAS HERE. (iwashere.now)',
+    summary:
+      'A physical-world social graph and permanent census of human presence. Shipped on the Apple App Store with zero accounts, zero tracking, and cryptographic presence anchored to real-world NFC & QR Nodes.',
+    challenge:
+      'Modern social feeds optimize for endless couch scrolling and algorithmic churn while harvesting user identity. HERE. flips the model: you cannot interact remotely — you must physically stand at a location, authenticate without creating an account, and leave an immutable artifact even in spotty dead-zone connectivity.',
+    architecture: [
+      'Accountless Cryptographic Identity (The Signet): Generates a hardware-backed UUID v4 Signet stored directly in the iOS Secure Enclave via keychain — zero emails, passwords, profiles, or tracking, with a 12-word Deep Archive Key for device migration.',
+      'Physical Presence Lock: Combines native NFC NDEF URI tapping and live vision-camera QR scanning with a 30-meter PostGIS geodetic verification check before unlocking a location’s Index.',
+      'Immutable Artifacts & Local-First Sync: Supports five constrained artifacts (Signature, 140-char Statement, live camera-only watermarked Vision with coordinates & timestamp, 15s Frequency audio, and binary Query polls) with a local-first Dead Zone queue that commits automatically once signal returns.',
+      'Spatial Discovery & Ghost Protocol: Built a live camera pass-through Lens with Nearby Nodes radar, a 3D spatial map + heading compass, an Epoch timeline scrubber, and delayed Ghost Protocol notifications ("Someone is standing where you once stood").'
+    ],
+    impact:
+      'Shipped live on the Apple App Store (iPhone, Apple Silicon Mac, and Apple Vision) with Apple’s "Data Not Collected" privacy label and live web presence at iwashere.now.',
+    links: [
+      { label: 'Visit iwashere.now', url: 'https://iwashere.now', primary: true },
+      { label: 'Download on App Store', url: 'https://apps.apple.com/us/app/here-i-was-here/id6758072985' }
+    ],
+    stack: ['React Native', 'iOS / Secure Enclave', 'NFC & Vision Camera', 'PostGIS', 'Node.js', 'S3 / Local-First'],
+    gallery: [
+      {
+        src: '/images/here/panorama.webp',
+        label: 'Full Spread',
+        title: 'HERE — I WAS HERE. · Complete App Flow',
+        caption:
+          'End-to-end "Translucent Absolute" interface: live QR/NFC Node scanning, Geodetic Lock card deck, radial Aperture capture menu, and 3D spatial Node compass.',
+        alt: 'HERE — I WAS HERE. panoramic App Store showcase showing Lens, Index, Aperture, and Node Radar screens'
+      },
+      {
+        src: '/images/here/lens-index.webp',
+        label: 'Lens & Index',
+        title: 'The Lens, Signet Identity & Location Index',
+        caption:
+          'Pass-through camera reticle scanning physical QR/NFC Nodes, hardware-backed Signet UUID, Nearby Nodes list, Geodetic Lock coordinates, and swipeable Statement & Vision cards.',
+        alt: 'HERE — I WAS HERE. Lens scanner, Nearby Nodes, and Geodetic Lock Index screens'
+      },
+      {
+        src: '/images/here/aperture-vision.webp',
+        label: 'The Aperture',
+        title: 'The Aperture & Live Vision Capture',
+        caption:
+          'Radial input selector for etching immutable Artifacts (Vision, Statement, Frequency, Signature, Drop) with a camera-only capture constraint — no gallery uploads or filters.',
+        alt: 'HERE — I WAS HERE. radial Aperture menu and live Vision camera screen'
+      },
+      {
+        src: '/images/here/node-radar.webp',
+        label: 'Node Radar',
+        title: '3D Spatial Map, Heading Compass & Class Hierarchy',
+        caption:
+          'Real-time distance and bearing compass guiding users on foot to nearby physical Nodes alongside progression across discovered Nodes and Marks.',
+        alt: 'HERE — I WAS HERE. 3D Node map and live heading compass showing 59 ft to nearest Node'
+      }
+    ]
+  },
   'rogo-fit': {
     eyebrow: 'Hardware Startup · Founder · 2022–2025',
     title: 'Rogo Fit — AI-Powered Fitness Tracker',
@@ -363,13 +418,27 @@ function openProjectModal(projectId) {
 
   const archList = p.architecture.map((item) => `<li>${item}</li>`).join('');
   const stackList = p.stack.map((tech) => `<span class="skill-tag">${tech}</span>`).join('');
-  const repoBlock = p.repoUrl
-    ? `<div class="mt-6"><a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn-secondary">View on GitHub (${p.repoLabel}) &nearr;</a></div>`
+  const actionLinks = [];
+  if (Array.isArray(p.links)) {
+    p.links.forEach((link) => {
+      actionLinks.push(
+        `<a href="${link.url}" target="_blank" rel="noopener noreferrer" class="${link.primary ? 'btn-primary' : 'btn-secondary'}">${link.label} &nearr;</a>`
+      );
+    });
+  }
+  if (p.repoUrl) {
+    actionLinks.push(
+      `<a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn-secondary">View on GitHub (${p.repoLabel}) &nearr;</a>`
+    );
+  }
+  const repoBlock = actionLinks.length
+    ? `<div class="mt-6 flex flex-wrap gap-2.5">${actionLinks.join('')}</div>`
     : '';
 
   let galleryBlock = '';
   if (Array.isArray(p.gallery) && p.gallery.length > 0) {
     const first = p.gallery[0];
+    const thumbGridCols = p.gallery.length === 4 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3 sm:grid-cols-5';
     const thumbs = p.gallery
       .map(
         (item, idx) => `
@@ -409,7 +478,7 @@ function openProjectModal(projectId) {
           >Open full resolution &nearr;</a>
         </div>
         <p class="mt-1 mb-3 text-xs text-ink-muted leading-relaxed" id="modal-gallery-caption">${first.caption}</p>
-        <div class="grid grid-cols-3 sm:grid-cols-5 gap-2" role="group" aria-label="Hardware visuals">
+        <div class="grid ${thumbGridCols} gap-2" role="group" aria-label="Project visuals">
           ${thumbs}
         </div>
       </div>

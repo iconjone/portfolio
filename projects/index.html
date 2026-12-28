@@ -91,10 +91,10 @@
         </div>
 
         <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category" data-filter-group="#projects-grid .project-card">
-          <button type="button" class="filter-btn active" data-filter="all" id="filter-all">All (6)</button>
+          <button type="button" class="filter-btn active" data-filter="all" id="filter-all">All (7)</button>
           <button type="button" class="filter-btn" data-filter="ai" id="filter-ai">AI &amp; Systems (3)</button>
           <button type="button" class="filter-btn" data-filter="hardware" id="filter-hardware">Hardware &amp; Embedded (2)</button>
-          <button type="button" class="filter-btn" data-filter="web" id="filter-web">Consumer &amp; Web (1)</button>
+          <button type="button" class="filter-btn" data-filter="web" id="filter-web">Consumer &amp; Web (2)</button>
         </div>
       </div>
 
@@ -190,7 +190,38 @@
           </div>
         </article>
 
-        <!-- Project 3: Rogo Fit -->
+        <!-- Project 3: HERE — I WAS HERE. -->
+        <article class="project-card group surface-card-interactive rounded-2xl overflow-hidden flex flex-col cursor-pointer hover:-translate-y-1" data-category="web" data-project="i-was-here" tabindex="0" role="button" aria-label="Inspect HERE — I WAS HERE. case study">
+          <div class="bg-[#0a0c10] border-b border-line-subtle h-[236px] flex items-center justify-center overflow-hidden relative">
+            <img
+              src="/images/here/panorama.webp"
+              alt="HERE — I WAS HERE. iOS app panoramic showcase featuring NFC/QR Node scanning, Signet identity, radial Aperture menu, and 3D Node compass"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
+            />
+          </div>
+          <div class="p-6 sm:p-7 flex flex-col flex-1">
+            <div class="flex items-center justify-between gap-3 font-mono text-xs text-ink-subtle uppercase tracking-[0.08em] mb-3 tabular-nums">
+              <span class="text-brass">iOS App Store · iwashere.now</span>
+              <span>2026</span>
+            </div>
+            <h2 class="m-0 mb-2.5 font-display text-[1.35rem] font-semibold tracking-tight text-ink leading-snug">HERE — I WAS HERE.</h2>
+            <p class="m-0 mb-5 text-[0.94rem] text-ink-body leading-relaxed flex-1">
+              Physical-world social graph and permanent census of human presence. Accountless Secure Enclave identity (Signet), NFC/QR Nodes with 30m PostGIS presence locks, and immutable location-anchored artifacts — shipped live on the App Store.
+            </p>
+            <div class="flex items-end justify-between gap-4 pt-4 border-t border-line-subtle">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="chip-mini">iOS / React Native</span>
+                <span class="chip-mini">NFC &amp; QR</span>
+                <span class="chip-mini">PostGIS</span>
+              </div>
+              <span class="font-mono text-xs text-ink group-hover:text-brass whitespace-nowrap shrink-0 transition-colors">Case study &rarr;</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4: Rogo Fit -->
         <article class="project-card group surface-card-interactive rounded-2xl overflow-hidden flex flex-col cursor-pointer hover:-translate-y-1" data-category="hardware" data-project="rogo-fit" tabindex="0" role="button" aria-label="Inspect Rogo Fit hardware startup case study">
           <div class="bg-visual border-b border-line-subtle min-h-[210px] flex items-center justify-center p-6 overflow-hidden" aria-hidden="true">
             <svg class="w-full h-auto max-h-[230px] transition-transform duration-300 group-hover:scale-[1.02]" viewBox="0 0 380 180" fill="none" xmlns="http://www.w3.org/2000/svg">
