@@ -510,51 +510,6 @@ if (mobileMenuBtn && mobileNav) {
 }
 
 // ------------------------------------------------------------------------
-// Toast Notification Utility
-// ------------------------------------------------------------------------
-const toastEl = document.getElementById('toast');
-let toastTimer = null;
-
-function showToast(message) {
-  toastEl.textContent = message;
-  toastEl.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
-}
-
-// ------------------------------------------------------------------------
-// Contact Form Validation & Interactive Submission
-// ------------------------------------------------------------------------
-const contactForm = document.getElementById('contact-form');
-const formStatus = document.getElementById('form-status');
-
-if (contactForm) {
-  contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('contact-name').value.trim();
-    const email = document.getElementById('contact-email').value.trim();
-    const message = document.getElementById('contact-message').value.trim();
-
-    if (!name || !email || !message) {
-      formStatus.style.color = 'var(--accent-err)';
-      formStatus.textContent = 'Please complete your name, email, and message.';
-      return;
-    }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      formStatus.style.color = 'var(--accent-err)';
-      formStatus.textContent = 'Please enter a valid email address.';
-      return;
-    }
-
-    formStatus.style.color = 'var(--accent-ok)';
-    formStatus.textContent = 'Thanks for reaching out — your message has been noted.';
-    showToast('Message received — thanks for reaching out');
-    contactForm.reset();
-  });
-}
-
-// ------------------------------------------------------------------------
 // Scroll-Spy Navigation & Subtle Reveal Observer
 // ------------------------------------------------------------------------
 const navLinks = document.querySelectorAll('#desktop-nav a[href^="#"]');
