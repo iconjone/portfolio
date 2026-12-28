@@ -217,22 +217,6 @@ const PROJECTS = {
       'Took an original hardware concept end-to-end from blank schematic to functioning wearable product and mobile ecosystem.',
     stack: ['PCB Design', 'Embedded C/C++', 'Firmware', 'Enclosure Prototyping', 'React Native', 'AI Telemetry']
   },
-  'dell-nyx': {
-    eyebrow: 'Dell Hackathon Winner · Agentic AI',
-    title: 'Dell Nyx — Agentic AI Support Assistant',
-    summary:
-      'Hackathon-winning autonomous agentic AI support assistant designed to diagnose system issues and guide or execute remediation autonomously.',
-    challenge:
-      'Traditional IT and customer support relies on slow manual log collection and multi-step escalation trees. Nyx was built to show how structured agentic tool use can collapse time-to-resolution.',
-    architecture: [
-      'Combined structured diagnostic tool invocation with multi-step LLM reasoning to interpret client telemetry and fault logs.',
-      'Designed safe, verifiable action execution flows allowing the assistant to isolate root causes and propose or execute targeted remediation.',
-      'Built a clean operator interface highlighting reasoning steps and confidence checkpoints.'
-    ],
-    impact:
-      'Awarded Dell Hackathon Winner and directly influenced subsequent enterprise agentic serviceability initiatives.',
-    stack: ['AI Agents', 'LLM Tool Calling', 'Diagnostics', 'Python', 'Node.js']
-  },
   'zoom-utils': {
     eyebrow: 'Consumer Software · Browser Extension · 10,000+ Users',
     title: 'Zoom Utils (ZoomUtils.com)',
