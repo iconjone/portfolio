@@ -1,4 +1,75 @@
+import '@fontsource-variable/inter';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/jetbrains-mono';
 import './style.css';
+
+// ------------------------------------------------------------------------
+// Theme Controller (Dark | Light | Auto, Zero-Flash Synced with <head>)
+// ------------------------------------------------------------------------
+const THEME_KEY = 'js-portfolio-theme';
+const THEME_MODES = ['dark', 'light', 'auto'];
+const mediaDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+function getStoredThemeMode() {
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (THEME_MODES.includes(saved)) return saved;
+  } catch {
+    // Ignore storage access errors in restricted contexts
+  }
+  return 'dark';
+}
+
+function resolveTheme(mode) {
+  if (mode === 'auto') return mediaDark.matches ? 'dark' : 'light';
+  return mode;
+}
+
+const THEME_ICONS = {
+  dark: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+  light: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
+  auto: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>'
+};
+
+const THEME_LABELS = { dark: 'Dark', light: 'Light', auto: 'Auto' };
+
+function applyTheme(mode) {
+  const resolved = resolveTheme(mode);
+  document.documentElement.dataset.theme = resolved;
+  document.documentElement.dataset.themeMode = mode;
+  document.documentElement.style.colorScheme = resolved;
+
+  document.querySelectorAll('.theme-toggle-trigger').forEach((btn) => {
+    const iconSlot = btn.querySelector('.theme-icon');
+    const labelSlot = btn.querySelector('.theme-label');
+    if (iconSlot) iconSlot.innerHTML = THEME_ICONS[mode];
+    if (labelSlot) labelSlot.textContent = THEME_LABELS[mode];
+    btn.setAttribute('aria-label', `Theme: ${THEME_LABELS[mode]} (click to switch)`);
+    btn.setAttribute('title', `Theme: ${THEME_LABELS[mode]} · click to switch`);
+  });
+}
+
+let currentThemeMode = getStoredThemeMode();
+applyTheme(currentThemeMode);
+
+document.querySelectorAll('.theme-toggle-trigger').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const nextIndex = (THEME_MODES.indexOf(currentThemeMode) + 1) % THEME_MODES.length;
+    currentThemeMode = THEME_MODES[nextIndex];
+    try {
+      localStorage.setItem(THEME_KEY, currentThemeMode);
+    } catch {
+      // Ignore storage write errors
+    }
+    applyTheme(currentThemeMode);
+  });
+});
+
+mediaDark.addEventListener('change', () => {
+  if (currentThemeMode === 'auto') {
+    applyTheme('auto');
+  }
+});
 
 // ------------------------------------------------------------------------
 // Data: Interactive Silicon-to-Service Architecture Layers
@@ -6,8 +77,8 @@ import './style.css';
 const STACK_LAYERS = {
   agents: {
     label: 'Applied AI Platform · Dell Technologies (2026–Present)',
-    text: "Architected Dell's custom agentic harness powering coding, board design, supply chain, finance, legal, and engineering workflows — paired with a reinforcement-learning model router optimizing cost, latency, and quality alongside enterprise ML evaluation frameworks.",
-    chips: ['Agent Harnesses', 'RL Model Routing', 'ML Evals', 'Python', 'Go']
+    text: "Architected Dell's enterprise agentic orchestration platform — structured multi-stage execution harnesses (Discovery → Plan → Execute → Verify), isolated container/Kubernetes worker sandboxes, RL-driven model routing, and automated benchmark evaluation infrastructure.",
+    chips: ['Agent Harnesses', 'RL Model Routing', 'K8s Sandboxes', 'ACP / A2A', 'ML Evals']
   },
   inference: {
     label: 'Dell Pro AI Studio · On-Device Gen AI (2023–2026)',
@@ -27,24 +98,25 @@ const STACK_LAYERS = {
 };
 
 // ------------------------------------------------------------------------
-// Data: Project Case Studies
+// Data: Project Case Studies (Deepened, Public-Safe Architecture)
 // ------------------------------------------------------------------------
 const PROJECTS = {
   'applied-ai-platform': {
     eyebrow: 'Enterprise AI Architecture · Dell Technologies · 2026–Present',
     title: 'Applied AI Orchestration Platform',
     summary:
-      "Tech Lead and architect of Dell's enterprise agentic AI orchestration platform — the core execution layer powering Dell's AI-native product and internal engineering strategy.",
+      "Tech Lead and architect of Dell's enterprise agentic AI orchestration platform — a multi-surface control plane and execution harness powering autonomous workflows across software engineering, board design, supply chain, finance, and legal.",
     challenge:
-      'Enterprise AI adoption breaks down when teams build isolated prompt scripts with brittle static model bindings. Supporting domains as varied as software engineering, PCB board design, supply chain, finance, and legal required a unified, observable harness capable of dynamic model selection and rigorous evaluation.',
+      'Enterprise agentic AI fails when teams rely on brittle single-loop prompt scripts with static model bindings and shared mutable hosts. Running autonomous engineering and operational jobs safely at scale requires deterministic phase transitions, isolated execution sandboxes, real-time streaming telemetry, adaptive model routing, and reproducible evaluations.',
     architecture: [
-      'Architected a custom agent harness abstracting tool execution, state management, safety guardrails, and domain workflows across engineering and business units.',
-      'Built a reinforcement learning (RL) model routing system that dynamically selects optimal foundation or specialized models per step to optimize cost, latency, and response quality.',
-      'Led ML research and infrastructure for automated evaluation frameworks and reproducible model deployment at enterprise scale.'
+      '<strong>Structured Agent Execution Harness:</strong> Designed an explicit multi-stage runtime (<em>Discovery → Planning → Execution → Verification</em>, plus persistent <em>Orchestrate</em> delegation for hierarchical sub-jobs) with parallel tool calls, context compression, repetition loop-breakers, guided human-in-the-loop pauses, and automatic telemetry secret redaction.',
+      '<strong>Sandboxed Multi-Runtime Workers:</strong> Built a unified control plane dispatching jobs over persistent WebSocket streams to isolated execution runtimes — spanning native local harnesses, containerized workers, and ephemeral Kubernetes job pods backed by durable per-job persistent workspaces and lifecycle snapshotting.',
+      '<strong>RL-Driven Model Routing &amp; Multi-Provider Layer:</strong> Built a reinforcement learning model routing policy across frontier reasoning models, domain-specialized endpoints, and local models to jointly optimize cost, latency, and task accuracy — complete with streaming, fallbacks, prompt caching, and native tool calling.',
+      '<strong>Multi-Surface &amp; Open Protocol Reach:</strong> Exposed a single backend across Web, Mobile, CLI, desktop IDE, chat bots, and open agent protocols (ACP / A2A), paired with automated terminal-benchmark evaluation harnesses for continuous regression testing.'
     ],
     impact:
-      'Established a unified production backbone for agentic automation across Dell, driving multiple pending patent filings across agentic harnesses, inference optimization, and RL environments.',
-    stack: ['AI Agents', 'Custom Agent Harness', 'Reinforcement Learning', 'Model Routing', 'ML Evals', 'Python', 'Go', 'Docker', 'Linux']
+      'Established Dell’s production backbone for autonomous enterprise AI workflows across engineering and business units, driving a broad portfolio of 20+ pending patent filings across agentic harnesses, inference optimization, and RL environments.',
+    stack: ['Agent Harnesses', 'RL Model Routing', 'Kubernetes Sandboxes', 'ACP / A2A Protocols', 'ML Evals', 'Python', 'C# / .NET', 'Go', 'Docker', 'PostgreSQL']
   },
   'dell-pro-ai-studio': {
     eyebrow: 'On-Device Gen AI · Dell Technologies · 2023–2026',
@@ -142,12 +214,12 @@ const NOTES = {
     eyebrow: 'Engineering Note · Agentic Systems · 6 min read',
     title: 'Why Static Routing Fails: RL-Driven Model Selection in Enterprise Agents',
     callout:
-      'The highest-leverage optimization in production agentic platforms is rarely a better prompt — it is routing each reasoning step to the smallest model capable of succeeding.',
+      'The highest-leverage optimization in production agentic platforms is rarely a better prompt — it is structuring the harness into explicit phases and routing each step to the smallest model capable of succeeding.',
     paragraphs: [
-      'When teams move an agent from prototype to enterprise scale, cost and latency curves quickly dominate. Sending every tool verification, formatting step, or schema lookup to a frontier reasoning model burns budget and stretches P95 latency into tens of seconds.',
-      'Early routing solutions rely on static heuristics or supervised classifiers (like BERT routers) trained on offline benchmarks. Supervised routing is a strong starting point — we used it effectively for on-device inference — but enterprise agentic harnesses operate across shifting tool ecosystems, new model releases, and multi-turn trajectories where early mistakes compound.',
-      'Framing model routing as a reinforcement learning problem changes the equation. Instead of predicting static labels, the router learns a policy over task features, context length, tool state, and historical trajectory rewards. Each completed workflow provides verifiable signal: did the tests pass, did the user accept the diff, did the latency stay within budget?',
-      'Paired with a disciplined evaluation harness, RL routing turns model selection into a continuously self-tuning layer — preserving frontier intelligence for hard architectural planning while offloading high-frequency sub-tasks to fast, inexpensive, or even local NPU models.'
+      'When teams move an autonomous agent from prototype to enterprise scale, cost, reliability, and latency curves quickly dominate. Sending every file discovery step, schema lookup, or lint check to a frontier reasoning model burns budget and stretches P95 latency into tens of seconds — while an unconstrained loop without repetition breakers or context compression quietly stalls.',
+      'Structuring the harness into explicit lifecycle phases — Discovery, Planning, Execution, and Verification — gives both humans and routing policies crisp state boundaries. Early supervised classifiers (like BERT routers) work well for single-turn dispatch, as we proved in on-device inference, but multi-turn agent trajectories compound early mistakes across shifting tool ecosystems.',
+      'Framing model routing as a reinforcement learning problem changes the equation. Instead of predicting static labels, the router learns a policy over phase, task complexity, context length, and trajectory outcomes. Every verified build, passing test suite, or accepted PR supplies concrete reward signal.',
+      'Combined with isolated sandbox execution (containers or ephemeral Kubernetes pods with durable workspace snapshots) and automated benchmark evals, RL routing turns model selection into a continuously self-tuning layer — reserving frontier intelligence for architectural planning while offloading high-frequency execution steps to fast, cost-efficient, or local NPU models.'
     ]
   },
   'npu-inference': {
@@ -275,11 +347,11 @@ function openProjectModal(projectId) {
     p.eyebrow,
     `
       <h2 class="font-display text-2xl sm:text-[1.7rem] font-semibold tracking-tight text-ink leading-tight mb-3" id="modal-title">${p.title}</h2>
-      <p class="mb-3.5">${p.summary}</p>
+      <p class="mb-3.5 text-ink-body">${p.summary}</p>
       <div class="modal-section-heading">The Engineering Challenge</div>
-      <p class="mb-3.5">${p.challenge}</p>
+      <p class="mb-3.5 text-ink-body">${p.challenge}</p>
       <div class="modal-section-heading">Architecture &amp; Execution</div>
-      <ul class="list-disc pl-5 space-y-2 mb-3.5">${archList}</ul>
+      <ul class="list-disc pl-5 space-y-2.5 mb-3.5 text-ink-body">${archList}</ul>
       <div class="modal-section-heading">Impact &amp; Outcomes</div>
       <div class="modal-callout">${p.impact}</div>
       <div class="modal-section-heading">Technologies</div>
@@ -306,7 +378,7 @@ function openNoteModal(noteId) {
   const n = NOTES[noteId];
   if (!n) return;
 
-  const bodyParagraphs = n.paragraphs.map((para) => `<p class="mb-3.5">${para}</p>`).join('');
+  const bodyParagraphs = n.paragraphs.map((para) => `<p class="mb-3.5 text-ink-body">${para}</p>`).join('');
   openModal(
     n.eyebrow,
     `
@@ -332,8 +404,8 @@ function openResumeModal() {
   openModal(
     'Curriculum Vitae · Print Ready',
     `
-      <div class="flex flex-col gap-5">
-        <div class="flex flex-wrap justify-between items-start gap-4 pb-4 border-b border-white/[0.075]">
+      <div class="flex flex-col gap-5 text-ink-body">
+        <div class="flex flex-wrap justify-between items-start gap-4 pb-4 border-b border-line-subtle">
           <div>
             <h2 class="resume-sheet-name font-display text-2xl font-semibold tracking-tight text-ink m-0" id="modal-title">Jonathan Samuel</h2>
             <p class="font-mono text-xs uppercase tracking-wider text-brass mt-1 mb-0">Principal Software Engineer · Applied AI</p>
@@ -353,25 +425,25 @@ function openResumeModal() {
 
         <div>
           <div class="modal-section-heading">Work Experience</div>
-          <p class="mb-2"><strong class="text-ink font-medium">Dell Technologies — Senior, Principal Software Engineer, Applied AI</strong> (2026–Present)</p>
+          <p class="mb-2 tabular-nums"><strong class="text-ink font-medium">Dell Technologies — Senior, Principal Software Engineer, Applied AI</strong> (2026–Present)</p>
           <ul class="list-disc pl-5 space-y-1.5 mb-3.5">
             <li>Tech Lead for Dell's Applied AI Platform — agentic AI orchestration powering Dell's AI-native product strategy.</li>
             <li>Architected custom agent harness for coding, board design, model routing, and workflows across supply chain, finance, legal, and engineering.</li>
             <li>Built reinforcement learning model routing system optimizing cost, latency, and response quality; led ML research &amp; eval infrastructure.</li>
           </ul>
 
-          <p class="mt-3.5 mb-2"><strong class="text-ink font-medium">Dell Technologies — Software Engineer 2, Gen AI</strong> (2023–2026)</p>
+          <p class="mt-3.5 mb-2 tabular-nums"><strong class="text-ink font-medium">Dell Technologies — Software Engineer 2, Gen AI</strong> (2023–2026)</p>
           <ul class="list-disc pl-5 space-y-1.5 mb-3.5">
             <li><strong class="text-ink font-medium">Dell Pro AI Studio:</strong> Tech lead for local LLM server with NPU acceleration; built BERT-based smart inference router; deployed Automated Serviceability (self-healing PCs) and Automated Developer (SCA remediation, feature generation).</li>
             <li><strong class="text-ink font-medium">Dell Trusted Device:</strong> Cloud/Client development &amp; led AI Trusted Profile (user anomaly detection).</li>
           </ul>
 
-          <p class="mt-3.5 mb-2"><strong class="text-ink font-medium">Rogo Fit — Founder</strong> (2022–2025)</p>
+          <p class="mt-3.5 mb-2 tabular-nums"><strong class="text-ink font-medium">Rogo Fit — Founder</strong> (2022–2025)</p>
           <ul class="list-disc pl-5 space-y-1.5 mb-3.5">
             <li>Founded hardware startup — designed custom PCB, firmware, enclosure, and React Native mobile app for AI-powered fitness tracker; led team from prototype to product.</li>
           </ul>
 
-          <p class="mt-3.5 mb-2"><strong class="text-ink font-medium">Dell Technologies — Intern x3</strong> (2019–2022) &amp; <strong class="text-ink font-medium">TAMU Web Dev</strong> (2018–2022)</p>
+          <p class="mt-3.5 mb-2 tabular-nums"><strong class="text-ink font-medium">Dell Technologies — Intern x3</strong> (2019–2022) &amp; <strong class="text-ink font-medium">TAMU Web Dev</strong> (2018–2022)</p>
           <ul class="list-disc pl-5 space-y-1.5">
             <li>UEFI (BIOS) automated fault-log RCA, secure BIOS messaging encryption, BitLocker HW/SW verification, and Texas A&amp;M University websites (C#, CSS, JS).</li>
           </ul>
@@ -379,7 +451,7 @@ function openResumeModal() {
 
         <div>
           <div class="modal-section-heading">Patents, Awards &amp; Education</div>
-          <ul class="list-disc pl-5 space-y-1.5">
+          <ul class="list-disc pl-5 space-y-1.5 tabular-nums">
             <li><strong class="text-ink font-medium">Secure USB (2 Patents):</strong> Hardware firewall for USB HID injection attacks &amp; AI anomaly detection for data exfiltration prevention.</li>
             <li><strong class="text-ink font-medium">Level Ordering System (Patent):</strong> BIOS driver loading with golden hash validation.</li>
             <li><strong class="text-ink font-medium">20+ Patents Pending:</strong> Agentic harnesses, inference, and RL/environments.</li>
@@ -464,18 +536,18 @@ if (contactForm) {
     const message = document.getElementById('contact-message').value.trim();
 
     if (!name || !email || !message) {
-      formStatus.style.color = '#f87171';
+      formStatus.style.color = 'var(--accent-err)';
       formStatus.textContent = 'Please complete your name, email, and message.';
       return;
     }
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      formStatus.style.color = '#f87171';
+      formStatus.style.color = 'var(--accent-err)';
       formStatus.textContent = 'Please enter a valid email address.';
       return;
     }
 
-    formStatus.style.color = 'var(--color-emerald-ok)';
+    formStatus.style.color = 'var(--accent-ok)';
     formStatus.textContent = 'Thanks for reaching out — your message has been noted.';
     showToast('Message received — thanks for reaching out');
     contactForm.reset();
