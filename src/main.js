@@ -196,21 +196,65 @@ const PROJECTS = {
     stack: ['JavaScript', 'Browser Extension APIs', 'HTML / CSS', 'Product Distribution']
   },
   'vibin-capstone': {
-    eyebrow: 'Texas A&M ESET Capstone · Embedded Hardware',
+    eyebrow: 'Texas A&M ESET Capstone · 4-Layer PCB & Embedded DSP',
     title: 'Vibin — Tactile Haptic Audio Chair',
     summary:
-      'End-to-end embedded hardware and software system embedding acoustic transducers into seating to convert low-frequency audio into physical vibrations.',
+      'End-to-end embedded hardware and software system integrating 6 acoustic tactile transducers into an office chair to deliver vibroacoustic therapy — converting low-frequency audio streams into synchronized physical vibration.',
     challenge:
-      'Delivering synchronized, responsive haptic immersion from arbitrary audio sources requires clean low-frequency isolation, impedance-matched amplification, and thoughtful mechanical coupling into furniture.',
+      'Delivering clean, responsive haptic immersion from wireless audio sources required an integrated mixed-signal board: low-noise isolation between switching power rails and audio paths, matched I2S digital buses between dual wireless MCUs and a dedicated DSP, high-efficiency Class-D amplification with thermal dissipation, and clean mechanical coupling into furniture without audible rattle.',
     architecture: [
-      'Engineered the hardware signal path and embedded control software to isolate low-frequency bands and drive chair-mounted tactile transducers.',
-      'Integrated mechanical mounting and thermal/power considerations to sustain clear haptic response without audible rattle.'
+      'Designed a custom 4-layer PCB (Vibin Engineering Rev 1.0) in Altium with split ground/power planes, USB-C PD + dual-UART programming interface, and four dedicated switching buck regulators (5V analog, 5V digital, 3.3V, and 1.2V DSP core).',
+      'Built the mixed-signal audio pipeline around dual ESP32-WROVER modules (Bluetooth sink + wireless control/output), an Analog Devices ADAU1452 SigmaDSP placed at 45° for matched I2S bus routing, and three Infineon Merus Audio (MA12070P) stereo Class-D amplifiers driving 6 transducer channels.',
+      'Developed PlatformIO embedded firmware (Wi-Fi/Bluetooth control, I2S routing, I2C DSP register control), SigmaStudio crossover/EQ profiles, a 3D-printed PCB enclosure, and a React Native / Expo companion app for 6-zone chair control.'
     ],
     impact:
-      'Delivered a complete, functional electro-mechanical tactile audio chair as a Texas A&M Embedded Systems Engineering Technology capstone.',
+      'Delivered a complete, fabricated electro-mechanical tactile audio chair — from 4-layer Altium schematics and Gerbers to embedded firmware and mobile app — as a Texas A&M Embedded Systems Engineering Technology capstone.',
     repoUrl: 'https://github.com/iconjone/Vibin',
     repoLabel: 'iconjone/Vibin',
-    stack: ['Embedded Systems', 'Audio DSP', 'Transducers', 'Hardware Integration', 'C/C++']
+    stack: ['Altium Designer', '4-Layer PCB', 'ADAU1452 DSP', 'Merus Class-D Amp', 'ESP32 / I2S', 'React Native / Expo', 'C/C++'],
+    gallery: [
+      {
+        src: '/images/vibin/pcb-top.webp',
+        label: 'PCB Top (Rev 1.0)',
+        title: '4-Layer PCB Top — Vibin Engineering Rev 1.0',
+        caption:
+          'Rendered directly from the Altium fabrication Gerbers: dual ESP32-WROVER modules (top), 45°-rotated ADAU1452 DSP (center), 3× Merus Audio Class-D amplifiers (right), USB-C PD + dual-UART (left), and 3 switching buck regulators (bottom).',
+        alt: 'Vibin Engineering Rev 1.0 custom 4-layer PCB top Gerber render with ENIG gold pads and silkscreen'
+      },
+      {
+        src: '/images/vibin/pcb-stackup.webp',
+        label: '4-Layer Stackup',
+        title: '4-Layer Copper Stackup & Signal Routing',
+        caption:
+          'All four fabricated copper layers composited together — Top Signal (brass), Inner Plane 1 (cyan), Inner Plane 2 (amber), and Bottom Signal (emerald) — showing split analog/digital power pours and multi-layer I2S routing.',
+        alt: 'Four-layer copper stackup visualization of the Vibin PCB showing all four signal and power planes'
+      },
+      {
+        src: '/images/vibin/pcb-bottom.webp',
+        label: 'PCB Bottom',
+        title: 'Bottom Layer & Thermal Via Arrays',
+        caption:
+          'Back-side board view showing dense thermal via stitching underneath the three Class-D amplifiers and switching power regulators, bottom-side decoupling capacitors, and secondary I2S traces.',
+        alt: 'Vibin Rev 1.0 PCB bottom layer Gerber render showing thermal via arrays and decoupling components'
+      },
+      {
+        src: '/images/vibin/schematic-dsp.webp',
+        label: 'DSP Schematic',
+        title: 'Altium Schematic — ADAU1452 Digital Signal Processor',
+        caption:
+          'Multi-sheet schematic excerpt for the ADAU1452WBCPZ150 SigmaDSP: 12.288 MHz crystal clock, four I2S serial audio buses feeding the three stereo Class-D amplifier stages, power bypass network, and sequenced 3.3V/1.2V load switches.',
+        alt: 'Altium schematic of the Vibin ADAU1452 Digital Signal Processor and I2S audio buses',
+        lightSurface: true
+      },
+      {
+        src: '/images/vibin/chair-zones.webp',
+        label: 'Chair Zones',
+        title: '6-Zone Tactile Transducer Chair Layout',
+        caption:
+          'Physical transducer placement mapped across six independent zones (upper back, lumbar, and seat) controlled wirelessly from the React Native companion app.',
+        alt: 'Vibin office chair diagram highlighting six tactile transducer zones across upper back, lumbar, and seat'
+      }
+    ]
   }
 };
 
@@ -323,11 +367,61 @@ function openProjectModal(projectId) {
     ? `<div class="mt-6"><a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn-secondary">View on GitHub (${p.repoLabel}) &nearr;</a></div>`
     : '';
 
+  let galleryBlock = '';
+  if (Array.isArray(p.gallery) && p.gallery.length > 0) {
+    const first = p.gallery[0];
+    const thumbs = p.gallery
+      .map(
+        (item, idx) => `
+          <button
+            type="button"
+            class="modal-gallery-thumb${idx === 0 ? ' active' : ''}"
+            data-gallery-idx="${idx}"
+            aria-pressed="${idx === 0 ? 'true' : 'false'}"
+          >
+            <div class="w-full h-14 sm:h-16 overflow-hidden ${item.lightSurface ? 'bg-[#fcfcf8]' : 'bg-[#0a0c10]'} flex items-center justify-center p-1">
+              <img src="${item.src}" alt="" class="w-full h-full object-contain" loading="lazy" />
+            </div>
+            <span class="px-2 py-1.5 font-mono text-[0.68rem] text-ink-muted leading-tight truncate w-full border-t border-line-subtle">${item.label}</span>
+          </button>
+        `
+      )
+      .join('');
+
+    galleryBlock = `
+      <div class="my-5" data-modal-gallery>
+        <div class="modal-gallery-stage${first.lightSurface ? ' modal-gallery-stage-light' : ''}" id="modal-gallery-stage">
+          <img
+            id="modal-gallery-img"
+            src="${first.src}"
+            alt="${first.alt}"
+            class="w-full max-h-[380px] object-contain mx-auto block"
+          />
+        </div>
+        <div class="mt-2.5 flex flex-wrap items-baseline justify-between gap-2">
+          <div class="font-mono text-xs text-ink font-medium" id="modal-gallery-title">${first.title}</div>
+          <a
+            id="modal-gallery-full"
+            href="${first.src}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-mono text-[0.72rem] text-brass hover:underline whitespace-nowrap"
+          >Open full resolution &nearr;</a>
+        </div>
+        <p class="mt-1 mb-3 text-xs text-ink-muted leading-relaxed" id="modal-gallery-caption">${first.caption}</p>
+        <div class="grid grid-cols-3 sm:grid-cols-5 gap-2" role="group" aria-label="Hardware visuals">
+          ${thumbs}
+        </div>
+      </div>
+    `;
+  }
+
   openModal(
     p.eyebrow,
     `
       <h2 class="font-display text-2xl sm:text-[1.7rem] font-semibold tracking-tight text-ink leading-tight mb-3" id="modal-title">${p.title}</h2>
       <p class="mb-3.5 text-ink-body">${p.summary}</p>
+      ${galleryBlock}
       <div class="modal-section-heading">The Engineering Challenge</div>
       <p class="mb-3.5 text-ink-body">${p.challenge}</p>
       <div class="modal-section-heading">Architecture &amp; Execution</div>
@@ -339,6 +433,36 @@ function openProjectModal(projectId) {
       ${repoBlock}
     `
   );
+
+  if (Array.isArray(p.gallery) && p.gallery.length > 0) {
+    const stage = document.getElementById('modal-gallery-stage');
+    const imgEl = document.getElementById('modal-gallery-img');
+    const titleEl = document.getElementById('modal-gallery-title');
+    const captionEl = document.getElementById('modal-gallery-caption');
+    const fullEl = document.getElementById('modal-gallery-full');
+    const thumbBtns = modalBody.querySelectorAll('[data-gallery-idx]');
+
+    thumbBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.galleryIdx);
+        const item = p.gallery[idx];
+        if (!item || !imgEl || !stage || !titleEl || !captionEl || !fullEl) return;
+
+        imgEl.src = item.src;
+        imgEl.alt = item.alt;
+        stage.classList.toggle('modal-gallery-stage-light', Boolean(item.lightSurface));
+        titleEl.textContent = item.title;
+        captionEl.textContent = item.caption;
+        fullEl.href = item.src;
+
+        thumbBtns.forEach((b) => {
+          const isActive = b === btn;
+          b.classList.toggle('active', isActive);
+          b.setAttribute('aria-pressed', String(isActive));
+        });
+      });
+    });
+  }
 }
 
 document.querySelectorAll('.project-card[data-project]').forEach((card) => {
