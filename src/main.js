@@ -256,21 +256,61 @@ const PROJECTS = {
     ]
   },
   'zoom-utils': {
-    eyebrow: 'Consumer Software · Browser Extension · 10,000+ Users',
+    eyebrow: 'Browser Extension · Chrome / Firefox / Edge · 10,000+ Users',
     title: 'Zoom Utils (ZoomUtils.com)',
     summary:
-      'A lightweight browser extension built during COVID-19 to eliminate repetitive friction joining scheduled Zoom classes and meetings.',
+      'A cross-browser extension built during COVID-19 to organize recurring Zoom meetings, detect links on any page, send reminders, and auto-join classes hands-free.',
     challenge:
-      'When universities and schools abruptly shifted online, students juggled dozens of scattered meeting links, passcodes, and schedules across LMS portals every day.',
+      'When universities and schools abruptly shifted online, students, educators, and elderly users had to dig through scattered emails and LMS portals every day for meeting links, passcodes, and schedules.',
     architecture: [
-      'Built a fast, privacy-respecting browser extension that organized recurring class schedules with one-click launching and streamlined Zoom web redirects.',
-      'Iterated rapidly on user feedback to keep onboarding instantaneous and overhead near zero.'
+      'Built a lightweight WebExtension shipping across Chrome, Firefox, and Microsoft Edge with recurring day/time scheduling, desktop launch notifications, and optional hands-free auto-join.',
+      'Added automatic in-page Zoom URL detection ("+ Add Zoom Link From Page") so users could save meeting links directly from Gmail or course portals in one click.',
+      'Designed both Light and Dark mode popup interfaces with drag-and-drop class ordering, notes, and instant zero-account local storage.'
     ],
     impact:
-      'Grew organically to 10,000+ active users across students and educators during peak remote learning.',
+      'Scaled organically to 10,000+ active users across students, educators, essential workers, and elderly users — featured by The Harvard Crimson, Texas A&M Engineering, Fox 7 Austin, KENS 5, ABC 25, and KAGS.',
+    links: [
+      { label: 'Watch Promo Video', url: 'https://www.youtube.com/watch?v=5y7kuCwwaDo', primary: true }
+    ],
     repoUrl: 'https://github.com/iconjone/ZoomUtils',
     repoLabel: 'iconjone/ZoomUtils',
-    stack: ['JavaScript', 'Browser Extension APIs', 'HTML / CSS', 'Product Distribution']
+    stack: ['JavaScript', 'Chrome / Firefox / Edge APIs', 'HTML / CSS', 'Product Distribution'],
+    gallery: [
+      {
+        src: '/images/zoomutils/schedule-notify.webp',
+        label: 'Schedule & Notify',
+        title: 'Recurring Class Schedule & Auto-Join Alerts (Dark Mode)',
+        caption:
+          'Configure weekly recurring meeting days and times (e.g., MWF 8:00 AM, TTh 1:30 PM) with desktop browser notifications and optional hands-free auto-join.',
+        alt: 'Zoom Utils dark mode schedule editor and Chrome notification toast for CSCE 222'
+      },
+      {
+        src: '/images/zoomutils/auto-detect.webp',
+        label: 'Auto-Detect Link',
+        title: 'One-Click Zoom Link Detection from Any Webpage',
+        caption:
+          'Automatically spots Zoom URLs open in Gmail or course portals and surfaces "+ ADD ZOOM LINK FROM PAGE" inside the popup header.',
+        alt: 'Zoom Utils dark mode popup detecting a Zoom meeting link inside Gmail'
+      },
+      {
+        src: '/images/zoomutils/one-click-join.webp',
+        label: 'One-Click Join',
+        title: 'Instant Meeting Launcher & Notes (Light Mode)',
+        caption:
+          'Keep recurring classes (ESET 210, CSCE 222, PHYS 207) with meeting IDs and quick reminders one click away from the browser toolbar.',
+        alt: 'Zoom Utils light mode popup showing saved classes with Join Now tooltip',
+        lightSurface: true
+      },
+      {
+        src: '/images/zoomutils/drag-reorder.webp',
+        label: 'Drag & Reorder',
+        title: 'Drag-and-Drop Organization & Toolbar Badge',
+        caption:
+          'Reorder classes visually by priority or daily schedule, paired with an automatic toolbar "ADD" badge whenever a Zoom link is detected on the active tab.',
+        alt: 'Zoom Utils drag-and-drop class reordering with toolbar ADD badge',
+        lightSurface: true
+      }
+    ]
   },
   'vibin-capstone': {
     eyebrow: 'Texas A&M ESET Capstone · 4-Layer PCB & Embedded DSP',
