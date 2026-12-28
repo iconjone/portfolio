@@ -337,7 +337,7 @@
 
   /* Architecture Explorer Layers */
   .stack-layer-btn {
-    @apply w-full text-left px-4 py-3.5 rounded-xl cursor-pointer grid grid-cols-[32px_minmax(0,1fr)_auto] items-center gap-3;
+    @apply w-full text-left px-4 py-3.5 rounded-xl cursor-pointer grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3;
     border: 1px solid var(--line-subtle);
     background-color: transparent;
     transition: background-color 150ms cubic-bezier(0.22, 0.61, 0.36, 1), border-color 150ms cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -351,10 +351,6 @@
   .stack-layer-btn.active {
     background-color: var(--accent-primary-tint);
     border-color: var(--accent-primary-border);
-  }
-
-  .stack-layer-btn.active .layer-index {
-    color: var(--accent-primary);
   }
 
   .chip-mini {
