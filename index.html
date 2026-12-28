@@ -1,38 +1,25 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jonathan Samuel — Principal Software Engineer, Applied AI</title>
+  <title>Jonathan Samuel — Principal Software Engineer · Applied AI</title>
   <meta
     name="description"
-    content="Portfolio of Jonathan Samuel, Principal Software Engineer in Applied AI at Dell Technologies. Architecting enterprise agentic AI platforms, RL model routing, NPU local LLM inference, firmware security, and custom hardware."
+    content="Portfolio of Jonathan Samuel — Principal Software Engineer in Applied AI at Dell Technologies. Architecting agentic AI platforms, RL model routing, NPU inference, and custom hardware."
   />
-  <meta property="og:title" content="Jonathan Samuel — Principal Software Engineer, Applied AI" />
+  <meta property="og:title" content="Jonathan Samuel — Principal Software Engineer · Applied AI" />
   <meta
     property="og:description"
-    content="Tech lead and AI platform architect building production AI systems from silicon to service. 23+ granted and pending patents."
+    content="Production AI systems, from silicon to service. Tech Lead for Applied AI at Dell Technologies, 23+ patents, hardware founder."
   />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://jonathansamuel.dev/" />
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312151c' stroke='%23e0a958' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23e0a958' font-family='monospace' font-size='26' font-weight='700'%3EJS%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%232563eb'/%3E%3C/svg%3E"
   />
-  <script>
-    (() => {
-      try {
-        const mode = localStorage.getItem('js-portfolio-theme') || 'dark';
-        const resolved = mode === 'auto'
-          ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-          : (mode === 'light' ? 'light' : 'dark');
-        document.documentElement.dataset.theme = resolved;
-        document.documentElement.dataset.themeMode = mode;
-        document.documentElement.style.colorScheme = resolved;
-      } catch {}
-    })();
-  </script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -41,351 +28,424 @@
       "jobTitle": "Principal Software Engineer, Applied AI",
       "worksFor": { "@type": "Organization", "name": "Dell Technologies" },
       "alumniOf": { "@type": "CollegeOrUniversity", "name": "Texas A&M University" },
+      "address": { "@type": "PostalAddress", "addressLocality": "Austin", "addressRegion": "TX", "addressCountry": "US" },
       "url": "https://jonathansamuel.dev",
-      "sameAs": ["https://github.com/iconjone", "https://www.linkedin.com/", "https://x.com/currycing"],
-      "address": { "@type": "PostalAddress", "addressLocality": "Austin", "addressRegion": "TX", "addressCountry": "US" }
+      "sameAs": ["https://github.com/iconjone", "https://www.linkedin.com/", "https://x.com/currycing"]
     }
+  </script>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('js-portfolio-theme-v2');
+        const resolved = saved === 'dark' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = resolved;
+        document.documentElement.style.colorScheme = resolved;
+      } catch {}
+    })();
   </script>
 </head>
 <body>
-  <!-- Sticky Navigation -->
-  <header class="site-header sticky top-0 z-50 h-[72px]" id="site-header">
-    <div class="max-w-[1180px] mx-auto px-5 md:px-7 h-full flex items-center justify-between gap-4">
-      <a href="/" class="font-display font-semibold text-base tracking-tight text-ink rounded-md" aria-label="Jonathan Samuel Home">
-        Jonathan Samuel
+  <header class="site-header sticky top-0 z-40 h-16" id="site-header">
+    <div class="max-w-[1160px] mx-auto px-6 md:px-10 h-full flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-ink" aria-label="Jonathan Samuel Home">
+        <span class="w-2 h-2 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+        <span>Jonathan Samuel</span>
       </a>
 
-      <nav aria-label="Primary navigation" class="hidden md:block">
-        <ul class="flex items-center gap-1 list-none m-0 p-0" id="desktop-nav">
-          <li><a href="/" class="nav-link active" aria-current="page">Home</a></li>
-          <li><a href="/projects/" class="nav-link">Projects</a></li>
-          <li><a href="/experience/" class="nav-link">Experience</a></li>
-          <li><a href="/writing/" class="nav-link">Writing</a></li>
-          <li><a href="/contact/" class="nav-link">Contact</a></li>
-        </ul>
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-7">
+        <a href="/" class="nav-link active" aria-current="page">Home</a>
+        <a href="/projects/" class="nav-link">Projects</a>
+        <a href="/experience/" class="nav-link">Experience</a>
+        <a href="/writing/" class="nav-link">Writing</a>
+        <a href="/contact/" class="nav-link">Contact</a>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <button type="button" class="theme-toggle theme-toggle-trigger" id="theme-toggle-nav" aria-label="Toggle color theme">
-          <span class="theme-icon" aria-hidden="true"></span>
-          <span class="theme-label hidden sm:inline">Dark</span>
+      <div class="flex items-center gap-2.5">
+        <button type="button" class="theme-toggle theme-toggle-trigger" id="theme-toggle-nav" aria-label="Switch to dark mode">
+          <span class="theme-label">Dark</span>
         </button>
 
-        <button type="button" class="btn-secondary hidden md:inline-flex" data-open-resume>
-          <span>Resume</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <button type="button" class="btn-ink hidden md:inline-flex" data-open-resume>
+          Resume
         </button>
 
         <button type="button" class="btn-icon md:hidden" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
   <div class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
     <ul class="list-none m-0 p-0 flex flex-col gap-1">
-      <li><a href="/" class="block px-3 py-3 rounded-lg text-brass font-medium">Home</a></li>
-      <li><a href="/projects/" class="block px-3 py-3 rounded-lg text-ink-muted hover:text-ink font-medium">Projects</a></li>
-      <li><a href="/experience/" class="block px-3 py-3 rounded-lg text-ink-muted hover:text-ink font-medium">Experience</a></li>
-      <li><a href="/writing/" class="block px-3 py-3 rounded-lg text-ink-muted hover:text-ink font-medium">Writing</a></li>
-      <li><a href="/contact/" class="block px-3 py-3 rounded-lg text-ink-muted hover:text-ink font-medium">Contact</a></li>
-      <li><a href="#" data-open-resume class="block px-3 py-3 rounded-lg text-ink-muted hover:text-ink font-medium">View Resume</a></li>
+      <li><a href="/" class="block px-3 py-2.5 rounded-lg text-primary font-semibold text-sm">Home</a></li>
+      <li><a href="/projects/" class="block px-3 py-2.5 rounded-lg text-ink-muted hover:text-ink font-medium text-sm">Projects</a></li>
+      <li><a href="/experience/" class="block px-3 py-2.5 rounded-lg text-ink-muted hover:text-ink font-medium text-sm">Experience</a></li>
+      <li><a href="/writing/" class="block px-3 py-2.5 rounded-lg text-ink-muted hover:text-ink font-medium text-sm">Writing</a></li>
+      <li><a href="/contact/" class="block px-3 py-2.5 rounded-lg text-ink-muted hover:text-ink font-medium text-sm">Contact</a></li>
+      <li><a href="#" data-open-resume class="block px-3 py-2.5 rounded-lg text-ink-muted hover:text-ink font-medium text-sm">View Resume</a></li>
     </ul>
   </div>
 
-  <main id="top">
-    <!-- Hero Section -->
-    <section class="pt-14 pb-16 md:pt-20 md:pb-24">
-      <div class="max-w-[1180px] mx-auto px-5 md:px-7 grid grid-cols-1 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,0.88fr)] gap-10 lg:gap-14 items-center">
-        <div>
-          <div class="font-mono text-[0.72rem] sm:text-xs tracking-[0.08em] sm:tracking-[0.12em] uppercase text-ink-subtle mb-5 flex flex-wrap items-center gap-2 sm:gap-2.5">
-            <span class="text-brass">Principal Software Engineer · Applied&nbsp;AI</span>
-            <span aria-hidden="true">/</span>
-            <span>Austin, TX</span>
+  <main id="top" class="max-w-[1160px] w-full mx-auto px-6 md:px-10 flex-1">
+    <!-- Hero: Asymmetric Editorial Split -->
+    <section class="py-16 md:py-24 border-b border-line-subtle">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <!-- Left: Headline & Signal -->
+        <div class="lg:col-span-7 space-y-7">
+          <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-ink-muted">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-ok" aria-hidden="true"></span>
+            <span>Principal Engineer · Applied AI · Austin, TX</span>
           </div>
 
-          <h1 class="m-0 mb-6 font-display text-[clamp(2.5rem,4.9vw,3.95rem)] font-semibold leading-[1.07] tracking-[-0.036em] text-ink">
-            Building production AI systems from silicon to service.
+          <h1 class="m-0 font-display text-[clamp(2.35rem,4.6vw,3.5rem)] font-bold tracking-[-0.03em] leading-[1.09] text-ink">
+            Production AI systems, from silicon to service.
           </h1>
 
-          <p class="m-0 mb-8 text-[1.08rem] leading-[1.7] text-ink-body max-w-[580px]">
-            Tech lead and AI platform architect at Dell Technologies — designing enterprise agentic AI orchestration, reinforcement-learning model routers, NPU-accelerated local LLM servers, firmware security, and custom hardware.
+          <p class="m-0 text-[1.08rem] text-ink-muted leading-relaxed max-w-xl">
+            Tech Lead at Dell Technologies. Architecting enterprise agentic orchestration, RL model routing, NPU inference, and custom hardware.
           </p>
 
-          <div class="flex flex-wrap items-center gap-2.5 mb-12">
-            <a href="/projects/" class="btn-primary" id="hero-cta-work">
-              <span>Explore Selected Work</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="/projects/" class="btn-primary">
+              <span>Selected work</span>
+              <span aria-hidden="true">&rarr;</span>
             </a>
             <button type="button" class="btn-secondary" data-open-resume>
-              <span>Interactive Resume</span>
+              <span>View resume</span>
             </button>
-            <a href="https://github.com/iconjone" target="_blank" rel="noopener noreferrer" class="btn-icon" aria-label="GitHub profile iconjone" title="GitHub (@iconjone)">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            <a href="https://github.com/iconjone" target="_blank" rel="noopener noreferrer" class="px-3 py-2 text-sm font-medium text-ink-muted hover:text-ink transition-colors">
+              GitHub &nearr;
             </a>
-            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="btn-icon" aria-label="LinkedIn" title="LinkedIn">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/></svg>
-            </a>
-            <a href="https://x.com/currycing" target="_blank" rel="noopener noreferrer" class="btn-icon" aria-label="X profile @currycing" title="X (@currycing)">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <a href="https://x.com/currycing" target="_blank" rel="noopener noreferrer" class="px-3 py-2 text-sm font-medium text-ink-muted hover:text-ink transition-colors">
+              @currycing &nearr;
             </a>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 pt-7 border-t border-line-subtle tabular-nums" aria-label="Career highlights">
+          <!-- Open Metric Strip -->
+          <div class="grid grid-cols-3 gap-6 pt-8 border-t border-line-subtle max-w-lg">
             <div>
-              <div class="font-display text-xl sm:text-2xl font-semibold tracking-tight text-ink leading-tight">23+ Patents</div>
-              <div class="mt-1 text-[0.82rem] text-ink-subtle leading-snug">3 granted, 20+ pending across AI, RL &amp; security</div>
+              <div class="text-2xl font-bold tracking-tight text-ink tabular-nums">23+</div>
+              <div class="text-xs text-ink-muted mt-0.5">Patents (3 granted)</div>
             </div>
             <div>
-              <div class="font-display text-xl sm:text-2xl font-semibold tracking-tight text-ink leading-tight">Enterprise Scale</div>
-              <div class="mt-1 text-[0.82rem] text-ink-subtle leading-snug">Architect of Dell's Applied AI orchestration platform</div>
+              <div class="text-2xl font-bold tracking-tight text-ink">Dell AI</div>
+              <div class="text-xs text-ink-muted mt-0.5">Platform Tech Lead</div>
             </div>
             <div>
-              <div class="font-display text-xl sm:text-2xl font-semibold tracking-tight text-ink leading-tight">10,000+ Users</div>
-              <div class="mt-1 text-[0.82rem] text-ink-subtle leading-snug">Consumer &amp; hardware products shipped end-to-end</div>
+              <div class="text-2xl font-bold tracking-tight text-ink tabular-nums">10k+</div>
+              <div class="text-xs text-ink-muted mt-0.5">Shipped users</div>
             </div>
           </div>
         </div>
 
-        <!-- Interactive Full-Stack Silicon-to-Service Explorer -->
-        <aside class="surface-card rounded-2xl p-6 flex flex-col gap-4" aria-label="Silicon to Service Architecture Explorer">
-          <div class="flex items-center justify-between gap-3 pb-3.5 border-b border-line-subtle">
-            <span class="font-mono text-[0.74rem] tracking-[0.1em] uppercase text-ink-muted">Architecture Scope · Silicon to Service</span>
-            <span class="font-mono text-[0.72rem] text-ink-subtle">Select layer</span>
-          </div>
+        <!-- Right: Interactive Silicon-to-Service Stack Explorer -->
+        <aside class="lg:col-span-5" aria-label="Interactive silicon-to-service architecture explorer">
+          <div class="surface-panel rounded-xl overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-line-subtle flex items-center justify-between">
+              <span class="font-mono text-xs uppercase tracking-wider text-ink-muted">Stack Explorer</span>
+              <span class="font-mono text-xs text-primary">Select layer</span>
+            </div>
 
-          <div class="flex flex-col gap-2" role="tablist" aria-label="Engineering layers">
-            <button type="button" class="stack-layer-btn active" role="tab" aria-selected="true" data-layer="agents" id="layer-btn-agents">
-              <span>
-                <span class="font-display text-[0.95rem] font-medium text-ink block">Agentic Platforms &amp; RL Routing</span>
-                <span class="text-[0.8rem] text-ink-subtle block mt-0.5">Orchestration harnesses, sandboxes &amp; RL routing</span>
-              </span>
-              <span class="chip-mini">Cloud</span>
-            </button>
+            <div class="divide-y divide-line-subtle" role="tablist" aria-label="Engineering layers">
+              <button type="button" class="stack-layer-btn active" role="tab" aria-selected="true" data-layer="agents" id="layer-btn-agents">
+                <span>
+                  <span class="text-sm font-semibold text-ink block">Agentic Platforms &amp; RL</span>
+                  <span class="text-xs text-ink-muted block mt-0.5">Harnesses, K8s sandboxes &amp; RL routing</span>
+                </span>
+                <span class="layer-badge">Cloud</span>
+              </button>
 
-            <button type="button" class="stack-layer-btn" role="tab" aria-selected="false" data-layer="inference" id="layer-btn-inference">
-              <span>
-                <span class="font-display text-[0.95rem] font-medium text-ink block">Edge LLM Inference &amp; NPU Silicon</span>
-                <span class="text-[0.8rem] text-ink-subtle block mt-0.5">Local inference servers &amp; BERT-based smart routing</span>
-              </span>
-              <span class="chip-mini">On-Device</span>
-            </button>
+              <button type="button" class="stack-layer-btn" role="tab" aria-selected="false" data-layer="inference" id="layer-btn-inference">
+                <span>
+                  <span class="text-sm font-semibold text-ink block">Edge LLM &amp; NPU Silicon</span>
+                  <span class="text-xs text-ink-muted block mt-0.5">Local inference &amp; BERT routing</span>
+                </span>
+                <span class="layer-badge">On-Device</span>
+              </button>
 
-            <button type="button" class="stack-layer-btn" role="tab" aria-selected="false" data-layer="firmware" id="layer-btn-firmware">
-              <span>
-                <span class="font-display text-[0.95rem] font-medium text-ink block">UEFI Firmware &amp; Hardware Security</span>
-                <span class="text-[0.8rem] text-ink-subtle block mt-0.5">BIOS driver validation, encrypted messaging, USB firewall</span>
-              </span>
-              <span class="chip-mini">Firmware</span>
-            </button>
+              <button type="button" class="stack-layer-btn" role="tab" aria-selected="false" data-layer="firmware" id="layer-btn-firmware">
+                <span>
+                  <span class="text-sm font-semibold text-ink block">UEFI &amp; Hardware Security</span>
+                  <span class="text-xs text-ink-muted block mt-0.5">BIOS validation &amp; USB firewalls</span>
+                </span>
+                <span class="layer-badge">Firmware</span>
+              </button>
 
-            <button type="button" class="stack-layer-btn" role="tab" aria-selected="false" data-layer="hardware" id="layer-btn-hardware">
-              <span>
-                <span class="font-display text-[0.95rem] font-medium text-ink block">Custom PCBs, Embedded &amp; Mobile</span>
-                <span class="text-[0.8rem] text-ink-subtle block mt-0.5">Board design, enclosures, C/C++ firmware &amp; React Native</span>
-              </span>
-              <span class="chip-mini">Hardware</span>
-            </button>
-          </div>
+              <button type="button" class="stack-layer-btn" role="tab" aria-selected="false" data-layer="hardware" id="layer-btn-hardware">
+                <span>
+                  <span class="text-sm font-semibold text-ink block">Custom PCBs &amp; Embedded</span>
+                  <span class="text-xs text-ink-muted block mt-0.5">Boards, C/C++ firmware &amp; mobile</span>
+                </span>
+                <span class="layer-badge">Hardware</span>
+              </button>
+            </div>
 
-          <div class="p-4 rounded-xl bg-input-bg border border-line-subtle min-h-[124px]" id="stack-detail" role="tabpanel" aria-live="polite">
-            <div class="font-mono text-[0.72rem] uppercase tracking-[0.09em] text-brass mb-1.5 tabular-nums" id="stack-detail-label">Applied AI Platform · Dell Technologies (2026–Present)</div>
-            <p class="m-0 mb-3 text-[0.88rem] text-ink-body leading-relaxed" id="stack-detail-text">
-              Architected Dell's enterprise agentic orchestration platform — custom agent execution harnesses, isolated container/Kubernetes worker sandboxes, RL-driven model routing, and automated benchmark evaluation infrastructure.
-            </p>
-            <div class="flex flex-wrap gap-1.5" id="stack-detail-chips">
-              <span class="chip-mini">Agent Harnesses</span>
-              <span class="chip-mini">RL Model Routing</span>
-              <span class="chip-mini">K8s Sandboxes</span>
-              <span class="chip-mini">ACP / A2A</span>
-              <span class="chip-mini">ML Evals</span>
+            <div class="p-5 bg-canvas border-t border-line-subtle min-h-[148px]" id="stack-detail" role="tabpanel" aria-live="polite">
+              <div class="font-mono text-xs uppercase tracking-wider text-primary mb-1.5 tabular-nums" id="stack-detail-label">Applied AI Platform · Dell Technologies (2026–Present)</div>
+              <p class="m-0 text-sm text-ink-muted leading-relaxed" id="stack-detail-text">
+                Architected Dell's enterprise agentic orchestration platform — custom agent execution harnesses, isolated container/Kubernetes worker sandboxes, RL-driven model routing, and automated benchmark evaluation infrastructure.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mt-3" id="stack-detail-chips">
+                <span class="chip-mini">Agent Harnesses</span>
+                <span class="chip-mini">RL Model Routing</span>
+                <span class="chip-mini">K8s Sandboxes</span>
+                <span class="chip-mini">ACP / A2A</span>
+                <span class="chip-mini">ML Evals</span>
+              </div>
             </div>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- Selected Work Preview -->
-    <section class="py-20 md:py-24 border-t border-line-subtle">
-      <div class="max-w-[1180px] mx-auto px-5 md:px-7">
-        <div class="flex flex-wrap items-end justify-between gap-6 mb-10 reveal">
-          <div class="flex flex-col gap-3 max-w-[660px]">
-            <span class="eyebrow">Selected Work</span>
-            <h2 class="m-0 font-display text-[clamp(1.8rem,3vw,2.4rem)] font-semibold leading-[1.15] tracking-[-0.028em] text-ink">
-              Systems shipped across AI, silicon, and products.
-            </h2>
-          </div>
-          <a href="/projects/" class="btn-secondary">All 6 Projects &rarr;</a>
+    <!-- Architecture: Interactive Applied AI Control Plane Strip -->
+    <section id="architecture" class="py-16 border-b border-line-subtle">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="eyebrow">Architecture · Click stage</div>
+          <h2 class="m-0 mt-1 text-2xl md:text-3xl font-bold tracking-tight text-ink">Applied AI Control Plane</h2>
+        </div>
+        <div class="font-mono text-xs text-ink-muted tabular-nums">Dell Technologies · 2026–Present</div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 surface-panel rounded-xl overflow-hidden divide-y md:divide-y-0 md:divide-x divide-line-subtle" role="tablist" aria-label="Control plane stages">
+        <button type="button" role="tab" aria-selected="true" data-node="ingress" class="arch-btn active">
+          <div class="arch-stage-label">Ingress</div>
+          <div class="text-base font-semibold text-ink mt-1.5">Web · CLI · IDE · ACP</div>
+          <div class="text-xs text-ink-muted mt-1">Unified multi-surface protocol.</div>
+        </button>
+
+        <button type="button" role="tab" aria-selected="false" data-node="control" class="arch-btn">
+          <div class="arch-stage-label">Control Plane</div>
+          <div class="text-base font-semibold text-ink mt-1.5">Harness &amp; RL Router</div>
+          <div class="text-xs text-ink-muted mt-1">Cost, latency &amp; quality routing.</div>
+        </button>
+
+        <button type="button" role="tab" aria-selected="false" data-node="exec" class="arch-btn">
+          <div class="arch-stage-label">Execution</div>
+          <div class="text-base font-semibold text-ink mt-1.5">LLMs · K8s · NPU</div>
+          <div class="text-xs text-ink-muted mt-1">Sandboxed tools &amp; local SLMs.</div>
+        </button>
+
+        <button type="button" role="tab" aria-selected="false" data-node="evals" class="arch-btn">
+          <div class="arch-stage-label">Feedback</div>
+          <div class="text-base font-semibold text-ink mt-1.5">Benchmark Evals</div>
+          <div class="text-xs text-ink-muted mt-1">Continuous RL policy tuning.</div>
+        </button>
+      </div>
+
+      <div class="mt-4 px-5 py-4 rounded-xl surface-panel flex flex-col sm:flex-row sm:items-center justify-between gap-3" aria-live="polite">
+        <div>
+          <div id="arch-title" class="text-sm font-semibold text-ink">Multi-Surface Ingress (Web · CLI · IDE · ACP)</div>
+          <p id="arch-desc" class="m-0 text-xs text-ink-muted mt-0.5">Normalizes streaming tool calls, context state, and permissions across every client surface.</p>
+        </div>
+        <span id="arch-badge" class="chip-emerald self-start sm:self-center shrink-0">ACP / A2A Compliant</span>
+      </div>
+    </section>
+
+    <!-- Selected Work: Open Editorial Index -->
+    <section id="work" class="py-16 border-b border-line-subtle">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="eyebrow">Selected Work</div>
+          <h2 class="m-0 mt-1 text-2xl md:text-3xl font-bold tracking-tight text-ink">Systems shipped across AI, silicon, and products.</h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Flagship Card -->
-          <article class="project-card group surface-card-interactive rounded-2xl overflow-hidden cursor-pointer hover:-translate-y-1 md:col-span-2 grid grid-cols-1 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] reveal" data-project="applied-ai-platform" tabindex="0" role="button" aria-label="Inspect Applied AI Platform case study">
-            <div class="bg-visual border-b lg:border-b-0 lg:border-r border-line-subtle min-h-[225px] lg:min-h-[290px] flex items-center justify-center p-6 overflow-hidden" aria-hidden="true">
-              <svg class="w-full h-auto max-h-[240px] transition-transform duration-300 group-hover:scale-[1.02]" viewBox="0 0 460 250" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="16" y="20" width="122" height="48" rx="8" fill="#141820" stroke="rgba(255,255,255,0.16)"/>
-                <text x="77" y="40" text-anchor="middle" fill="#a1a8b8" font-family="monospace" font-size="8.5">MULTI-SURFACE</text>
-                <text x="77" y="55" text-anchor="middle" fill="#f2f4f8" font-family="sans-serif" font-size="10.5" font-weight="600">Web · CLI · IDE · ACP</text>
-                <rect x="166" y="64" width="144" height="106" rx="10" fill="#181c26" stroke="#e0a958" stroke-width="1.4"/>
-                <text x="238" y="86" text-anchor="middle" fill="#e0a958" font-family="monospace" font-size="9">AGENT HARNESS</text>
-                <text x="238" y="104" text-anchor="middle" fill="#f2f4f8" font-family="sans-serif" font-size="11.5" font-weight="600">RL Model Router</text>
-                <rect x="178" y="114" width="120" height="22" rx="4" fill="rgba(224,169,88,0.1)" stroke="rgba(224,169,88,0.32)"/>
-                <text x="238" y="129" text-anchor="middle" fill="#e0a958" font-family="monospace" font-size="8">Tools · Context · Evals</text>
-                <text x="238" y="155" text-anchor="middle" fill="#8993a8" font-family="monospace" font-size="8.5">Cost · Latency · Quality</text>
-                <rect x="338" y="20" width="106" height="42" rx="7" fill="#141820" stroke="rgba(125,211,252,0.38)"/>
-                <text x="391" y="45" text-anchor="middle" fill="#7dd3fc" font-family="monospace" font-size="9.5">Frontier LLMs</text>
-                <rect x="338" y="96" width="106" height="42" rx="7" fill="#141820" stroke="rgba(255,255,255,0.18)"/>
-                <text x="391" y="121" text-anchor="middle" fill="#f2f4f8" font-family="monospace" font-size="9.5">K8s / Sandboxes</text>
-                <rect x="338" y="172" width="106" height="42" rx="7" fill="#141820" stroke="rgba(224,169,88,0.38)"/>
-                <text x="391" y="197" text-anchor="middle" fill="#e0a958" font-family="monospace" font-size="9.5">Local NPU SLMs</text>
-                <rect x="16" y="178" width="122" height="46" rx="8" fill="#141820" stroke="rgba(52,211,153,0.34)"/>
-                <text x="77" y="197" text-anchor="middle" fill="#a1a8b8" font-family="monospace" font-size="8.5">RL FEEDBACK LOOP</text>
-                <text x="77" y="212" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="10.5" font-weight="600">Benchmark Evals</text>
-                <path d="M138 44 H152 V108 H166" stroke="rgba(255,255,255,0.28)" stroke-width="1.3"/>
-                <path d="M310 117 H324 V41 H338" stroke="rgba(125,211,252,0.45)" stroke-width="1.3"/>
-                <path d="M310 117 H338" stroke="rgba(255,255,255,0.28)" stroke-width="1.3"/>
-                <path d="M310 117 H324 V193 H338" stroke="rgba(224,169,88,0.48)" stroke-width="1.3"/>
-                <path d="M238 170 V201 H138" stroke="rgba(52,211,153,0.45)" stroke-width="1.3" stroke-dasharray="4 4"/>
-              </svg>
-            </div>
-            <div class="p-6 sm:p-7 flex flex-col flex-1">
-              <div class="flex items-center justify-between gap-3 font-mono text-xs text-ink-subtle uppercase tracking-[0.08em] mb-3 tabular-nums">
-                <span class="text-brass">Dell Technologies · Flagship</span>
-                <span>2026–Present</span>
-              </div>
-              <h3 class="m-0 mb-2.5 font-display text-2xl font-semibold tracking-tight text-ink leading-snug">Applied AI Orchestration Platform</h3>
-              <p class="m-0 mb-5 text-[0.94rem] text-ink-body leading-relaxed flex-1">
-                Enterprise-scale agentic orchestration control plane powering Dell's AI-native strategy. Architected a custom agent execution harness, isolated container &amp; Kubernetes sandboxes, RL-driven model routing, and multi-surface protocol tooling across Web, CLI, IDE, and ACP/A2A.
-              </p>
-              <div class="flex items-end justify-between gap-4 pt-4 border-t border-line-subtle">
-                <div class="flex flex-wrap gap-1.5">
-                  <span class="chip-mini">Agent Harness</span>
-                  <span class="chip-mini">RL Routing</span>
-                  <span class="chip-mini">K8s Sandboxes</span>
-                </div>
-                <span class="font-mono text-xs text-ink group-hover:text-brass whitespace-nowrap shrink-0 transition-colors">Deep case study &rarr;</span>
-              </div>
-            </div>
-          </article>
+        <div class="flex flex-wrap items-center gap-1.5 shrink-0" role="group" aria-label="Filter selected work" data-filter-group="#home-work-rows .work-row">
+          <button type="button" data-filter="all" class="filter-btn active">All (6)</button>
+          <button type="button" data-filter="ai" class="filter-btn">AI &amp; Systems</button>
+          <button type="button" data-filter="hardware" class="filter-btn">Hardware</button>
+          <button type="button" data-filter="web" class="filter-btn">Apps &amp; Web</button>
+        </div>
+      </div>
 
-          <article class="project-card group surface-card-interactive rounded-2xl p-6 sm:p-7 flex flex-col cursor-pointer hover:-translate-y-1 reveal" data-project="dell-pro-ai-studio" tabindex="0" role="button">
-            <div class="flex items-center justify-between gap-3 font-mono text-xs text-ink-subtle uppercase tracking-[0.08em] mb-3 tabular-nums">
-              <span class="text-brass">Dell Technologies</span>
-              <span>2023–2026</span>
-            </div>
-            <h3 class="m-0 mb-2.5 font-display text-[1.3rem] font-semibold tracking-tight text-ink leading-snug">Dell Pro AI Studio &amp; Agent Frameworks</h3>
-            <p class="m-0 mb-5 text-[0.93rem] text-ink-body leading-relaxed flex-1">
-              Local LLM server with NPU acceleration, BERT-based smart routing, Automated Serviceability (self-healing PCs), and Automated Developer SCA remediation.
-            </p>
-            <div class="flex items-end justify-between gap-4 pt-4 border-t border-line-subtle">
-              <div class="flex flex-wrap gap-1.5"><span class="chip-mini">NPU Inference</span><span class="chip-mini">BERT Router</span></div>
-              <span class="font-mono text-xs text-ink group-hover:text-brass whitespace-nowrap shrink-0 transition-colors">Case study &rarr;</span>
-            </div>
-          </article>
+      <div class="divide-y divide-line-subtle border-t border-b border-line-subtle" id="home-work-rows">
+        <div class="work-row editorial-row py-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-center px-3 -mx-3 rounded-lg cursor-pointer" data-category="ai" data-project="applied-ai-platform" tabindex="0" role="button" aria-label="Inspect Applied AI Orchestration Platform case study">
+          <div class="md:col-span-4">
+            <div class="text-base font-semibold text-ink">Applied AI Orchestration Platform</div>
+            <div class="font-mono text-xs text-ink-muted mt-0.5 tabular-nums">Dell · Tech Lead · 2026–Present</div>
+          </div>
+          <div class="md:col-span-5 text-sm text-ink-muted">
+            Enterprise agentic control plane with custom harnesses, K8s sandboxes, and RL model routing.
+          </div>
+          <div class="md:col-span-3 flex items-center md:justify-end gap-2">
+            <span class="chip-primary">Flagship</span>
+            <span class="text-sm font-medium text-ink">&rarr;</span>
+          </div>
+        </div>
 
-          <article class="project-card group surface-card-interactive rounded-2xl p-6 sm:p-7 flex flex-col cursor-pointer hover:-translate-y-1 reveal" data-project="rogo-fit" tabindex="0" role="button">
-            <div class="flex items-center justify-between gap-3 font-mono text-xs text-ink-subtle uppercase tracking-[0.08em] mb-3 tabular-nums">
-              <span class="text-brass">Founder · rogo.fit</span>
-              <span>2022–2025</span>
+        <div class="work-row editorial-row py-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-center px-3 -mx-3 rounded-lg cursor-pointer" data-category="ai" data-project="dell-pro-ai-studio" tabindex="0" role="button" aria-label="Inspect Dell Pro AI Studio case study">
+          <div class="md:col-span-4">
+            <div class="text-base font-semibold text-ink">Dell Pro AI Studio &amp; Agents</div>
+            <div class="font-mono text-xs text-ink-muted mt-0.5 tabular-nums">Dell · Gen AI · 2023–2026</div>
+          </div>
+          <div class="md:col-span-5 text-sm text-ink-muted">
+            On-device NPU LLM server, BERT smart routing, self-healing PCs, and automated SCA remediation.
+          </div>
+          <div class="md:col-span-3 flex items-center md:justify-end gap-2">
+            <span class="chip-mini">NPU Inference</span>
+            <span class="text-sm font-medium text-ink">&rarr;</span>
+          </div>
+        </div>
+
+        <div class="work-row editorial-row py-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-center px-3 -mx-3 rounded-lg cursor-pointer" data-category="web" data-project="i-was-here" tabindex="0" role="button" aria-label="Inspect HERE — I WAS HERE. case study">
+          <div class="md:col-span-4">
+            <div class="text-base font-semibold text-ink">HERE — I WAS HERE.</div>
+            <div class="font-mono text-xs text-ink-muted mt-0.5 tabular-nums">iOS App Store · iwashere.now · 2026</div>
+          </div>
+          <div class="md:col-span-5 text-sm text-ink-muted">
+            Physical-world social graph with accountless Secure Enclave Signets, NFC/QR Nodes, and 30m PostGIS locks.
+          </div>
+          <div class="md:col-span-3 flex items-center md:justify-end gap-2">
+            <span class="chip-mini">iOS · NFC/QR</span>
+            <span class="text-sm font-medium text-ink">&rarr;</span>
+          </div>
+        </div>
+
+        <div class="work-row editorial-row py-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-center px-3 -mx-3 rounded-lg cursor-pointer" data-category="hardware" data-project="rogo-fit" tabindex="0" role="button" aria-label="Inspect Rogo Fit case study">
+          <div class="md:col-span-4">
+            <div class="text-base font-semibold text-ink">Rogo Fit — Smart Gyms Anywhere</div>
+            <div class="font-mono text-xs text-ink-muted mt-0.5 tabular-nums">Founder · rogo.fit · 2022–2025</div>
+          </div>
+          <div class="md:col-span-5 text-sm text-ink-muted">
+            Hardware startup from blank schematic to custom ESP32 + ToF/9-DOF PCB, clip-on enclosure, and iOS app.
+          </div>
+          <div class="md:col-span-3 flex items-center md:justify-end gap-2">
+            <span class="chip-mini">Custom PCB</span>
+            <span class="text-sm font-medium text-ink">&rarr;</span>
+          </div>
+        </div>
+
+        <div class="work-row editorial-row py-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-center px-3 -mx-3 rounded-lg cursor-pointer" data-category="web" data-project="zoom-utils" tabindex="0" role="button" aria-label="Inspect Zoom Utils case study">
+          <div class="md:col-span-4">
+            <div class="text-base font-semibold text-ink">Zoom Utils Extension</div>
+            <div class="font-mono text-xs text-ink-muted mt-0.5 tabular-nums">10,000+ Users · Chrome / Firefox / Edge</div>
+          </div>
+          <div class="md:col-span-5 text-sm text-ink-muted">
+            Recurring class scheduler, in-page link detection, and hands-free auto-join scaled to 10,000+ users.
+          </div>
+          <div class="md:col-span-3 flex items-center md:justify-end gap-2">
+            <span class="chip-mini">WebExtensions</span>
+            <span class="text-sm font-medium text-ink">&rarr;</span>
+          </div>
+        </div>
+
+        <div class="work-row editorial-row py-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-center px-3 -mx-3 rounded-lg cursor-pointer" data-category="hardware" data-project="vibin-capstone" tabindex="0" role="button" aria-label="Inspect Vibin Capstone case study">
+          <div class="md:col-span-4">
+            <div class="text-base font-semibold text-ink">Vibin — Tactile Haptic Audio Chair</div>
+            <div class="font-mono text-xs text-ink-muted mt-0.5">Texas A&amp;M Capstone · Hardware</div>
+          </div>
+          <div class="md:col-span-5 text-sm text-ink-muted">
+            Custom 4-layer PCB, ADAU1452 DSP, triple Class-D amps, and 6 tactile transducers embedded into a chair.
+          </div>
+          <div class="md:col-span-3 flex items-center md:justify-end gap-2">
+            <span class="chip-mini">4-Layer PCB</span>
+            <span class="text-sm font-medium text-ink">&rarr;</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 flex justify-end">
+        <a href="/projects/" class="font-mono text-xs text-primary hover:underline">Explore all 6 projects with visuals &rarr;</a>
+      </div>
+    </section>
+
+    <!-- Writing & Background: Compact 2-Column Editorial Split -->
+    <section id="writing" class="py-16 border-b border-line-subtle">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-7">
+          <div class="flex items-end justify-between mb-6">
+            <div>
+              <div class="eyebrow">Latest Writing</div>
+              <h2 class="m-0 mt-1 text-2xl font-bold tracking-tight text-ink">Notes on agents &amp; context.</h2>
             </div>
-            <h3 class="m-0 mb-2.5 font-display text-[1.3rem] font-semibold tracking-tight text-ink leading-snug">Rogo Fit — Smart Gyms Anywhere</h3>
-            <p class="m-0 mb-5 text-[0.93rem] text-ink-body leading-relaxed flex-1">
-              Founded hardware startup retrofitting AI-powered workout tracking onto any gym equipment — custom ESP32 + ToF/9-DOF PCB, firmware, clip-on enclosure, and iOS App Store product.
-            </p>
-            <div class="flex items-end justify-between gap-4 pt-4 border-t border-line-subtle">
-              <div class="flex flex-wrap gap-1.5"><span class="chip-mini">Custom PCB</span><span class="chip-mini">ToF + 9-DOF</span><span class="chip-mini">React Native</span></div>
-              <span class="font-mono text-xs text-ink group-hover:text-brass whitespace-nowrap shrink-0 transition-colors">Case study &rarr;</span>
+            <a href="/writing/" class="font-mono text-xs text-primary hover:underline">All 6 &rarr;</a>
+          </div>
+
+          <div class="divide-y divide-line-subtle border-t border-b border-line-subtle">
+            <a href="/writing/renting-skis/" class="py-4 flex items-start justify-between gap-4 group">
+              <div>
+                <div class="text-base font-semibold text-ink group-hover:text-primary transition-colors">Renting vs. Buying Skis: How Our Agents Decide When to Forget</div>
+                <div class="text-sm text-ink-muted mt-0.5">Online Ski Rental algorithms for agent context pruning with a 2x worst-case guarantee.</div>
+              </div>
+              <span class="font-mono text-xs text-ink-muted shrink-0 pt-1 tabular-nums">Nov 2026 · 4m</span>
+            </a>
+
+            <a href="/writing/we-messed-up/" class="py-4 flex items-start justify-between gap-4 group">
+              <div>
+                <div class="text-base font-semibold text-ink group-hover:text-primary transition-colors">We Messed Up (Context)</div>
+                <div class="text-sm text-ink-muted mt-0.5">Fixing sawtooth compaction amnesia via deterministic pruning, file ledgers, and state pinning.</div>
+              </div>
+              <span class="font-mono text-xs text-ink-muted shrink-0 pt-1 tabular-nums">Oct 2026 · 10m</span>
+            </a>
+
+            <a href="/writing/code-mode/" class="py-4 flex items-start justify-between gap-4 group">
+              <div>
+                <div class="text-base font-semibold text-ink group-hover:text-primary transition-colors">Code Mode vs. Tool Calls: Why We Let Our Agents Write Code</div>
+                <div class="text-sm text-ink-muted mt-0.5">Sandboxed JS execution cuts turn-by-turn loops, context bloat, and token spend.</div>
+              </div>
+              <span class="font-mono text-xs text-ink-muted shrink-0 pt-1 tabular-nums">Dec 2026 · 5m</span>
+            </a>
+          </div>
+        </div>
+
+        <div id="background" class="lg:col-span-5">
+          <div class="flex items-end justify-between mb-6">
+            <div>
+              <div class="eyebrow">Background &amp; IP</div>
+              <h2 class="m-0 mt-1 text-2xl font-bold tracking-tight text-ink">Experience &amp; 23+ Patents.</h2>
             </div>
-          </article>
+            <a href="/experience/" class="font-mono text-xs text-primary hover:underline">Full timeline &rarr;</a>
+          </div>
+
+          <div class="space-y-3.5">
+            <div class="p-4 rounded-xl surface-panel">
+              <div class="flex items-center justify-between text-xs font-mono text-ink-muted">
+                <span>DELL TECHNOLOGIES</span>
+                <span class="tabular-nums text-primary">2026–PRESENT</span>
+              </div>
+              <div class="text-sm font-semibold text-ink mt-1">Principal SWE, Applied AI</div>
+              <div class="text-xs text-ink-muted mt-0.5">Tech Lead for agent harnesses, RL model routing, and evals.</div>
+            </div>
+
+            <div class="p-4 rounded-xl surface-panel">
+              <div class="flex items-center justify-between text-xs font-mono text-ink-muted">
+                <span>DELL TECHNOLOGIES</span>
+                <span class="tabular-nums">2023–2026</span>
+              </div>
+              <div class="text-sm font-semibold text-ink mt-1">Software Engineer 2, Gen AI</div>
+              <div class="text-xs text-ink-muted mt-0.5">Dell Pro AI Studio local NPU LLM server &amp; BERT smart routing.</div>
+            </div>
+
+            <div class="p-4 rounded-xl surface-panel">
+              <div class="flex items-center justify-between text-xs font-mono text-ink-muted">
+                <span>PATENTS</span>
+                <span class="tabular-nums text-emerald-ok">3 GRANTED · 20+ PENDING</span>
+              </div>
+              <div class="text-sm font-semibold text-ink mt-1">USB Firewall, UEFI &amp; Agentic RL</div>
+              <div class="text-xs text-ink-muted mt-0.5">Hardware security, golden-hash BIOS validation, and RL routing.</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Latest Writing Preview -->
-    <section class="py-20 md:py-24 border-t border-line-subtle">
-      <div class="max-w-[1180px] mx-auto px-5 md:px-7">
-        <div class="flex flex-wrap items-end justify-between gap-6 mb-10 reveal">
-          <div class="flex flex-col gap-3 max-w-[660px]">
-            <span class="eyebrow">Latest Writing</span>
-            <h2 class="m-0 font-display text-[clamp(1.8rem,3vw,2.4rem)] font-semibold leading-[1.15] tracking-[-0.028em] text-ink">
-              Notes on agents, context, and production AI.
-            </h2>
-          </div>
-          <a href="/writing/" class="btn-secondary">All 6 Essays &rarr;</a>
+    <!-- Contact Strip -->
+    <section id="contact" class="py-16">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <div class="eyebrow">Connect</div>
+          <h2 class="m-0 mt-1 text-2xl md:text-3xl font-bold tracking-tight text-ink">Let's talk systems, AI, or hard engineering problems.</h2>
+          <p class="m-0 text-sm text-ink-muted mt-1.5">Austin, TX · Advisory, technical collaborations, speaking, and engineering.</p>
         </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 reveal">
-          <a href="/writing/renting-skis/" class="group surface-card-interactive rounded-xl p-6 flex flex-col gap-3.5 hover:-translate-y-1">
-            <div class="flex items-center justify-between font-mono text-xs text-ink-subtle uppercase tracking-[0.08em] tabular-nums">
-              <span class="text-brass">Context &amp; Algorithms</span>
-              <span>Nov 2026 · 4m</span>
-            </div>
-            <h3 class="m-0 font-display text-[1.14rem] font-semibold leading-snug tracking-tight text-ink">Renting vs. Buying Skis: How Our Agents Decide When to Forget</h3>
-            <p class="m-0 text-[0.9rem] text-ink-body leading-relaxed flex-1">
-              Framing agent context pruning as the Ski Rental online algorithm for a 2x worst-case guarantee with zero magic thresholds.
-            </p>
-            <span class="font-mono text-xs text-ink group-hover:text-brass pt-2 transition-colors">Read essay &rarr;</span>
-          </a>
-
-          <a href="/writing/we-messed-up/" class="group surface-card-interactive rounded-xl p-6 flex flex-col gap-3.5 hover:-translate-y-1">
-            <div class="flex items-center justify-between font-mono text-xs text-ink-subtle uppercase tracking-[0.08em] tabular-nums">
-              <span class="text-brass">Harness Engineering</span>
-              <span>Oct 2026 · 10m</span>
-            </div>
-            <h3 class="m-0 font-display text-[1.14rem] font-semibold leading-snug tracking-tight text-ink">We Messed Up (Context)</h3>
-            <p class="m-0 text-[0.9rem] text-ink-body leading-relaxed flex-1">
-              Fixing sawtooth compaction amnesia with deterministic pruning, a file ledger, working-set reinjection, and state pinning.
-            </p>
-            <span class="font-mono text-xs text-ink group-hover:text-brass pt-2 transition-colors">Read essay &rarr;</span>
-          </a>
-
-          <a href="/writing/code-mode/" class="group surface-card-interactive rounded-xl p-6 flex flex-col gap-3.5 hover:-translate-y-1">
-            <div class="flex items-center justify-between font-mono text-xs text-ink-subtle uppercase tracking-[0.08em] tabular-nums">
-              <span class="text-brass">Agent Runtime</span>
-              <span>Dec 2026 · 5m</span>
-            </div>
-            <h3 class="m-0 font-display text-[1.14rem] font-semibold leading-snug tracking-tight text-ink">Code Mode: Why One Script Beats Ten Tool Calls</h3>
-            <p class="m-0 text-[0.9rem] text-ink-body leading-relaxed flex-1">
-              Replacing turn-by-turn tool loops with an in-process sandboxed JS execute tool to cut turns, context bloat, and spend.
-            </p>
-            <span class="font-mono text-xs text-ink group-hover:text-brass pt-2 transition-colors">Read essay &rarr;</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience & Contact Bridge -->
-    <section class="py-16 md:py-20 border-t border-line-subtle">
-      <div class="max-w-[1180px] mx-auto px-5 md:px-7 grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
-        <a href="/experience/" class="group surface-card-interactive rounded-2xl p-7 flex flex-col justify-between gap-4 hover:-translate-y-1">
-          <div>
-            <span class="font-mono text-xs uppercase tracking-[0.12em] text-brass">Background &amp; IP</span>
-            <h2 class="mt-2.5 mb-2 font-display text-2xl font-semibold tracking-tight text-ink">Experience, Skills &amp; 23+ Patents</h2>
-            <p class="m-0 text-[0.95rem] text-ink-muted leading-relaxed">
-              From UEFI firmware security and founding Rogo Fit to leading Dell's Applied AI platform — plus 3 granted patents and 20+ pending.
-            </p>
-          </div>
-          <span class="font-mono text-xs text-ink group-hover:text-brass transition-colors">View experience &rarr;</span>
-        </a>
-
-        <a href="/contact/" class="group surface-card-interactive rounded-2xl p-7 flex flex-col justify-between gap-4 hover:-translate-y-1">
-          <div>
-            <span class="font-mono text-xs uppercase tracking-[0.12em] text-brass">Connect</span>
-            <h2 class="mt-2.5 mb-2 font-display text-2xl font-semibold tracking-tight text-ink">Let's talk systems, AI, or hard engineering problems.</h2>
-            <p class="m-0 text-[0.95rem] text-ink-muted leading-relaxed">
-              Based in Austin, TX. Find me on GitHub, LinkedIn, or X (@currycing).
-            </p>
-          </div>
-          <span class="font-mono text-xs text-ink group-hover:text-brass transition-colors">Get in touch &rarr;</span>
-        </a>
+        <a href="/contact/" class="btn-ink-lg self-start md:self-center shrink-0">Get in touch &rarr;</a>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer border-t border-line-subtle py-9 text-ink-subtle text-sm tabular-nums">
-    <div class="max-w-[1180px] mx-auto px-5 md:px-7 flex flex-wrap items-center justify-between gap-4">
+  <footer class="site-footer border-t border-line-subtle">
+    <div class="max-w-[1160px] mx-auto px-6 md:px-10 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-ink-muted tabular-nums">
       <span>&copy; 2026 Jonathan Samuel · Austin, TX</span>
       <div class="flex items-center gap-5">
         <a href="https://github.com/iconjone" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">GitHub</a>
@@ -396,13 +456,13 @@
     </div>
   </footer>
 
-  <!-- Unified Accessible Modal (Case Studies & Interactive Resume) -->
+  <!-- Unified Modal (Case Studies & Interactive Resume) -->
   <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-dialog">
-      <div class="modal-header px-6 py-5 border-b border-line-subtle flex items-center justify-between gap-4">
-        <span class="font-mono text-xs tracking-[0.1em] uppercase text-brass" id="modal-eyebrow">Details</span>
-        <button type="button" class="btn-icon w-9 h-9" id="modal-close" aria-label="Close modal">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      <div class="modal-header px-6 py-4 border-b border-line-subtle flex items-center justify-between gap-4">
+        <span class="font-mono text-xs tracking-wider uppercase text-primary" id="modal-eyebrow">Details</span>
+        <button type="button" class="btn-icon" id="modal-close" aria-label="Close modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <div class="modal-body p-6 sm:p-8 overflow-y-auto text-ink-body leading-relaxed" id="modal-body"></div>

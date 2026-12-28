@@ -12,71 +12,47 @@ if (legacyWritingMatch && (window.location.pathname === '/' || window.location.p
 }
 
 // ------------------------------------------------------------------------
-// Theme Controller (Dark | Light | Auto, Zero-Flash Synced with <head>)
+// Theme Controller (Light-First Crisp Monochrome Editorial + Dark Mode)
 // ------------------------------------------------------------------------
-const THEME_KEY = 'js-portfolio-theme';
-const THEME_MODES = ['dark', 'light', 'auto'];
-const mediaDark = window.matchMedia('(prefers-color-scheme: dark)');
+const THEME_KEY = 'js-portfolio-theme-v2';
 
-function getStoredThemeMode() {
+function getStoredTheme() {
   try {
     const saved = localStorage.getItem(THEME_KEY);
-    if (THEME_MODES.includes(saved)) return saved;
+    if (saved === 'dark' || saved === 'light') return saved;
   } catch {
     // Ignore storage access errors
   }
-  return 'dark';
+  return 'light';
 }
 
-function resolveTheme(mode) {
-  if (mode === 'auto') return mediaDark.matches ? 'dark' : 'light';
-  return mode;
-}
-
-const THEME_ICONS = {
-  dark: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
-  light: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
-  auto: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>'
-};
-
-const THEME_LABELS = { dark: 'Dark', light: 'Light', auto: 'Auto' };
-
-function applyTheme(mode) {
-  const resolved = resolveTheme(mode);
+function applyTheme(theme) {
+  const resolved = theme === 'dark' ? 'dark' : 'light';
   document.documentElement.dataset.theme = resolved;
-  document.documentElement.dataset.themeMode = mode;
   document.documentElement.style.colorScheme = resolved;
 
+  const nextLabel = resolved === 'dark' ? 'Light' : 'Dark';
   document.querySelectorAll('.theme-toggle-trigger').forEach((btn) => {
-    const iconSlot = btn.querySelector('.theme-icon');
     const labelSlot = btn.querySelector('.theme-label');
-    if (iconSlot) iconSlot.innerHTML = THEME_ICONS[mode];
-    if (labelSlot) labelSlot.textContent = THEME_LABELS[mode];
-    btn.setAttribute('aria-label', `Theme: ${THEME_LABELS[mode]} (click to switch)`);
-    btn.setAttribute('title', `Theme: ${THEME_LABELS[mode]} · click to switch`);
+    if (labelSlot) labelSlot.textContent = nextLabel;
+    btn.setAttribute('aria-label', `Switch to ${nextLabel.toLowerCase()} mode`);
+    btn.setAttribute('title', `Switch to ${nextLabel.toLowerCase()} mode`);
   });
 }
 
-let currentThemeMode = getStoredThemeMode();
-applyTheme(currentThemeMode);
+let currentTheme = getStoredTheme();
+applyTheme(currentTheme);
 
 document.querySelectorAll('.theme-toggle-trigger').forEach((btn) => {
   btn.addEventListener('click', () => {
-    const nextIndex = (THEME_MODES.indexOf(currentThemeMode) + 1) % THEME_MODES.length;
-    currentThemeMode = THEME_MODES[nextIndex];
+    currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
     try {
-      localStorage.setItem(THEME_KEY, currentThemeMode);
+      localStorage.setItem(THEME_KEY, currentTheme);
     } catch {
       // Ignore storage write errors
     }
-    applyTheme(currentThemeMode);
+    applyTheme(currentTheme);
   });
-});
-
-mediaDark.addEventListener('change', () => {
-  if (currentThemeMode === 'auto') {
-    applyTheme('auto');
-  }
 });
 
 // ------------------------------------------------------------------------
@@ -407,6 +383,54 @@ if (stackButtons.length && stackLabel && stackText && stackChips) {
 }
 
 // ------------------------------------------------------------------------
+// Interactive Applied AI Control Plane Strip (Home)
+// ------------------------------------------------------------------------
+const ARCH_STAGES = {
+  ingress: {
+    title: 'Multi-Surface Ingress (Web · CLI · IDE · ACP)',
+    desc: 'Normalizes streaming tool calls, context state, and permissions across every client surface.',
+    badge: 'ACP / A2A Compliant'
+  },
+  control: {
+    title: 'Harness & RL Policy Router',
+    desc: 'Selects frontier vs. local models per step using live cost, latency, and quality rewards.',
+    badge: 'RL Policy Engine'
+  },
+  exec: {
+    title: 'Sandboxed Execution (K8s · NPU)',
+    desc: 'Ephemeral Kubernetes containers for code & tools paired with on-device NPU inference.',
+    badge: 'Isolated Runtime'
+  },
+  evals: {
+    title: 'Continuous Benchmark Evals',
+    desc: 'Automated trajectory scoring feeds back into router weights and prompt/tool harnesses.',
+    badge: 'Closed Loop'
+  }
+};
+
+const archButtons = document.querySelectorAll('.arch-btn');
+const archTitle = document.getElementById('arch-title');
+const archDesc = document.getElementById('arch-desc');
+const archBadge = document.getElementById('arch-badge');
+
+if (archButtons.length && archTitle && archDesc && archBadge) {
+  archButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const stage = ARCH_STAGES[btn.dataset.node];
+      if (!stage) return;
+      archButtons.forEach((b) => {
+        const isMatch = b === btn;
+        b.classList.toggle('active', isMatch);
+        b.setAttribute('aria-selected', String(isMatch));
+      });
+      archTitle.textContent = stage.title;
+      archDesc.textContent = stage.desc;
+      archBadge.textContent = stage.badge;
+    });
+  });
+}
+
+// ------------------------------------------------------------------------
 // Category Filtering (Projects & Writing index pages)
 // ------------------------------------------------------------------------
 document.querySelectorAll('[data-filter-group]').forEach((group) => {
@@ -596,7 +620,7 @@ function openProjectModal(projectId) {
   }
 }
 
-document.querySelectorAll('.project-card[data-project]').forEach((card) => {
+document.querySelectorAll('[data-project]').forEach((card) => {
   card.addEventListener('click', () => openProjectModal(card.dataset.project));
   card.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') {

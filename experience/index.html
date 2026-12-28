@@ -1,66 +1,63 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Experience, Skills &amp; Patents — Jonathan Samuel</title>
+  <title>Experience — Jonathan Samuel</title>
   <meta
     name="description"
-    content="Career history, technical capabilities, education, and 23+ granted and pending patents of Jonathan Samuel — Principal Software Engineer, Applied AI at Dell Technologies."
+    content="Technical stack, career timeline, education, and 23+ patents of Jonathan Samuel — Principal Software Engineer in Applied AI."
   />
-  <meta property="og:title" content="Experience, Skills &amp; Patents — Jonathan Samuel" />
-  <meta property="og:description" content="Career trajectory from UEFI firmware security and hardware startup founder to Principal AI Engineer, plus 23+ granted and pending patents." />
+  <meta property="og:title" content="Experience — Jonathan Samuel" />
+  <meta
+    property="og:description"
+    content="From UEFI security and custom PCBs to leading Dell's Applied AI orchestration platform."
+  />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://jonathansamuel.dev/experience/" />
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312151c' stroke='%23e0a958' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23e0a958' font-family='monospace' font-size='26' font-weight='700'%3EJS%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%232563eb'/%3E%3C/svg%3E"
   />
   <script>
     (() => {
       try {
-        const mode = localStorage.getItem('js-portfolio-theme') || 'dark';
-        const resolved = mode === 'auto'
-          ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-          : (mode === 'light' ? 'light' : 'dark');
+        const saved = localStorage.getItem('js-portfolio-theme-v2');
+        const resolved = saved === 'dark' ? 'dark' : 'light';
         document.documentElement.dataset.theme = resolved;
-        document.documentElement.dataset.themeMode = mode;
         document.documentElement.style.colorScheme = resolved;
       } catch {}
     })();
   </script>
 </head>
 <body>
-  <header class="site-header sticky top-0 z-50 h-[72px]" id="site-header">
-    <div class="max-w-[1180px] mx-auto px-5 md:px-7 h-full flex items-center justify-between gap-4">
-      <a href="/" class="font-display font-semibold text-base tracking-tight text-ink rounded-md" aria-label="Jonathan Samuel Home">
-        Jonathan Samuel
+  <header class="site-header sticky top-0 z-40 h-16" id="site-header">
+    <div class="max-w-[1160px] mx-auto px-6 md:px-10 h-full flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-ink" aria-label="Jonathan Samuel Home">
+        <span class="w-2 h-2 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+        <span>Jonathan Samuel</span>
       </a>
 
-      <nav aria-label="Primary navigation" class="hidden md:block">
-        <ul class="flex items-center gap-1 list-none m-0 p-0" id="desktop-nav">
-          <li><a href="/" class="nav-link">Home</a></li>
-          <li><a href="/projects/" class="nav-link">Projects</a></li>
-          <li><a href="/experience/" class="nav-link active" aria-current="page">Experience</a></li>
-          <li><a href="/writing/" class="nav-link">Writing</a></li>
-          <li><a href="/contact/" class="nav-link">Contact</a></li>
-        </ul>
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-7">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/projects/" class="nav-link">Projects</a>
+        <a href="/experience/" class="nav-link active" aria-current="page">Experience</a>
+        <a href="/writing/" class="nav-link">Writing</a>
+        <a href="/contact/" class="nav-link">Contact</a>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <button type="button" class="theme-toggle theme-toggle-trigger" id="theme-toggle-nav" aria-label="Toggle color theme">
-          <span class="theme-icon" aria-hidden="true"></span>
-          <span class="theme-label hidden sm:inline">Dark</span>
+      <div class="flex items-center gap-2.5">
+        <button type="button" class="theme-toggle theme-toggle-trigger" id="theme-toggle-nav" aria-label="Switch to dark mode">
+          <span class="theme-label">Dark</span>
         </button>
 
-        <button type="button" class="btn-secondary hidden md:inline-flex" data-open-resume>
-          <span>Resume</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <button type="button" class="btn-ink hidden md:inline-flex" data-open-resume>
+          Resume
         </button>
 
         <button type="button" class="btn-icon md:hidden" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
       </div>
     </div>
@@ -68,265 +65,179 @@
 
   <div class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
     <ul class="list-none m-0 p-0 flex flex-col gap-1">
-      <li><a href="/" class="block px-3 py-3 rounded-lg text-ink-muted hover:text-ink font-medium">Home</a></li>
-      <li><a href="/projects/" class="block px-3 py-3 rounded-lg text-ink-muted hover:text-ink font-medium">Projects</a></li>
-      <li><a href="/experience/" class="block px-3 py-3 rounded-lg text-brass font-medium">Experience</a></li>
-      <li><a href="/writing/" class="block px-3 py-3 rounded-lg text-ink-muted hover:text-ink font-medium">Writing</a></li>
-      <li><a href="/contact/" class="block px-3 py-3 rounded-lg text-ink-muted hover:text-ink font-medium">Contact</a></li>
-      <li><a href="#" data-open-resume class="block px-3 py-3 rounded-lg text-ink-muted hover:text-ink font-medium">View Resume</a></li>
+      <li><a href="/" class="block px-3 py-2.5 rounded-lg text-ink-muted hover:text-ink font-medium text-sm">Home</a></li>
+      <li><a href="/projects/" class="block px-3 py-2.5 rounded-lg text-ink-muted hover:text-ink font-medium text-sm">Projects</a></li>
+      <li><a href="/experience/" class="block px-3 py-2.5 rounded-lg text-primary font-semibold text-sm">Experience</a></li>
+      <li><a href="/writing/" class="block px-3 py-2.5 rounded-lg text-ink-muted hover:text-ink font-medium text-sm">Writing</a></li>
+      <li><a href="/contact/" class="block px-3 py-2.5 rounded-lg text-ink-muted hover:text-ink font-medium text-sm">Contact</a></li>
+      <li><a href="#" data-open-resume class="block px-3 py-2.5 rounded-lg text-ink-muted hover:text-ink font-medium text-sm">View Resume</a></li>
     </ul>
   </div>
 
-  <main id="top">
-    <!-- Profile & Technical Stack -->
-    <section class="pt-14 pb-16 md:pt-20 md:pb-24">
-      <div class="max-w-[1180px] mx-auto px-5 md:px-7">
-        <div class="flex flex-col gap-3.5 mb-12 max-w-[740px]">
-          <span class="eyebrow">Profile &amp; Capabilities</span>
-          <h1 class="m-0 font-display text-[clamp(2.15rem,4.2vw,3.15rem)] font-semibold leading-[1.1] tracking-[-0.032em] text-ink">
-            Full-stack systems engineering, grounded in hardware reality.
-          </h1>
+  <main id="top" class="max-w-[1160px] w-full mx-auto px-6 md:px-10 py-14 flex-1 space-y-16">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div class="space-y-3 max-w-2xl">
+        <div class="eyebrow">Profile &amp; Capabilities</div>
+        <h1 class="m-0 font-display text-4xl md:text-5xl font-bold tracking-[-0.03em] leading-[1.08] text-ink">
+          Systems engineering grounded in hardware reality.
+        </h1>
+        <p class="m-0 text-base text-ink-muted leading-relaxed">
+          From UEFI security and custom multi-layer PCBs to leading Dell's enterprise Applied AI orchestration platform.
+        </p>
+      </div>
+      <button type="button" class="btn-secondary self-start md:self-end shrink-0" data-open-resume>
+        Print-ready resume &rarr;
+      </button>
+    </div>
+
+    <!-- 4-Column Open Skills Matrix -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 py-8 border-t border-b border-line-subtle" aria-label="Technical stack">
+      <div class="space-y-3">
+        <div class="font-mono text-xs uppercase tracking-wider text-primary font-medium">AI &amp; Agentic</div>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="skill-tag">Agent Harnesses</span>
+          <span class="skill-tag">RL Model Routing</span>
+          <span class="skill-tag">LLM Inference</span>
+          <span class="skill-tag">ML Evals</span>
+          <span class="skill-tag">ACP / A2A</span>
         </div>
+      </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-10 lg:gap-14 items-start">
-          <div class="flex flex-col gap-4 text-ink-body text-[1.01rem] leading-[1.75]">
-            <p class="m-0">
-              I started my engineering career close to the metal — writing <strong class="text-ink font-semibold">UEFI/BIOS security tooling</strong>, validating hardware-backed disk encryption, and designing custom PCBs and embedded firmware. That systems foundation shapes how I build AI platforms today.
-            </p>
-            <p class="m-0">
-              As <strong class="text-ink font-semibold">Principal Software Engineer for Applied AI at Dell Technologies</strong>, I serve as Tech Lead for Dell's agentic AI orchestration platform. My work spans custom agent harnesses, reinforcement learning for dynamic model routing, NPU-accelerated on-device LLM inference, and enterprise evaluation pipelines.
-            </p>
-            <p class="m-0">
-              Beyond enterprise architecture, I've founded a hardware startup (<strong class="text-ink font-semibold">Rogo Fit</strong>) from custom PCB to React Native app, shipped browser tooling used by <strong class="text-ink font-semibold">10,000+ students</strong>, and authored <strong class="text-ink font-semibold">3 granted patents with 20+ pending</strong> across agentic harnesses, inference, RL environments, and hardware security.
-            </p>
-          </div>
+      <div class="space-y-3">
+        <div class="font-mono text-xs uppercase tracking-wider text-primary font-medium">Languages</div>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">C / C++</span>
+          <span class="skill-tag">Go</span>
+          <span class="skill-tag">TypeScript</span>
+          <span class="skill-tag">C#</span>
+        </div>
+      </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" aria-label="Technical skills by domain">
-            <div class="surface-card rounded-xl p-5">
-              <h2 class="m-0 mb-3.5 font-mono text-xs tracking-[0.1em] uppercase text-brass">AI &amp; Agentic Systems</h2>
-              <div class="flex flex-wrap gap-1.5">
-                <span class="skill-tag">AI Agents</span>
-                <span class="skill-tag">Agent Harnesses</span>
-                <span class="skill-tag">LLM Inference</span>
-                <span class="skill-tag">Model Routing</span>
-                <span class="skill-tag">Reinforcement Learning</span>
-                <span class="skill-tag">ML Infrastructure</span>
-                <span class="skill-tag">TensorFlow</span>
-              </div>
-            </div>
+      <div class="space-y-3">
+        <div class="font-mono text-xs uppercase tracking-wider text-primary font-medium">Platforms</div>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="skill-tag">Kubernetes</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">React Native</span>
+          <span class="skill-tag">PostGIS</span>
+          <span class="skill-tag">CI/CD</span>
+        </div>
+      </div>
 
-            <div class="surface-card rounded-xl p-5">
-              <h2 class="m-0 mb-3.5 font-mono text-xs tracking-[0.1em] uppercase text-brass">Languages</h2>
-              <div class="flex flex-wrap gap-1.5">
-                <span class="skill-tag">Python</span>
-                <span class="skill-tag">C / C++</span>
-                <span class="skill-tag">Go</span>
-                <span class="skill-tag">C#</span>
-                <span class="skill-tag">JavaScript</span>
-                <span class="skill-tag">SQL</span>
-              </div>
-            </div>
-
-            <div class="surface-card rounded-xl p-5">
-              <h2 class="m-0 mb-3.5 font-mono text-xs tracking-[0.1em] uppercase text-brass">Platforms &amp; DevOps</h2>
-              <div class="flex flex-wrap gap-1.5">
-                <span class="skill-tag">Node.js</span>
-                <span class="skill-tag">React &amp; React Native</span>
-                <span class="skill-tag">Vue</span>
-                <span class="skill-tag">Docker</span>
-                <span class="skill-tag">Kubernetes</span>
-                <span class="skill-tag">Linux</span>
-                <span class="skill-tag">NoSQL</span>
-                <span class="skill-tag">Jenkins / CI/CD</span>
-                <span class="skill-tag">Git</span>
-              </div>
-            </div>
-
-            <div class="surface-card rounded-xl p-5">
-              <h2 class="m-0 mb-3.5 font-mono text-xs tracking-[0.1em] uppercase text-brass">Hardware &amp; Security</h2>
-              <div class="flex flex-wrap gap-1.5">
-                <span class="skill-tag">PCB Design</span>
-                <span class="skill-tag">UEFI / BIOS</span>
-                <span class="skill-tag">NPU Acceleration</span>
-                <span class="skill-tag">Embedded Systems</span>
-                <span class="skill-tag">USB HID Firewalls</span>
-                <span class="skill-tag">Anomaly Detection</span>
-              </div>
-            </div>
-          </div>
+      <div class="space-y-3">
+        <div class="font-mono text-xs uppercase tracking-wider text-primary font-medium">Hardware &amp; Security</div>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="skill-tag">Altium PCB</span>
+          <span class="skill-tag">UEFI / BIOS</span>
+          <span class="skill-tag">NPU Acceleration</span>
+          <span class="skill-tag">Embedded DSP</span>
+          <span class="skill-tag">USB Security</span>
         </div>
       </div>
     </section>
 
     <!-- Work Experience Timeline -->
-    <section class="py-20 md:py-24 border-t border-line-subtle" id="timeline">
-      <div class="max-w-[1180px] mx-auto px-5 md:px-7">
-        <div class="flex flex-col gap-3.5 mb-12 max-w-[720px] reveal">
-          <span class="eyebrow">Work Experience</span>
-          <h2 class="m-0 font-display text-[clamp(1.8rem,3vw,2.4rem)] font-semibold leading-[1.15] tracking-[-0.028em] text-ink">
-            Career trajectory from firmware to Principal AI Architect.
-          </h2>
+    <section class="space-y-6">
+      <h2 class="m-0 text-2xl font-bold tracking-tight text-ink">Work Experience</h2>
+      <div class="divide-y divide-line-subtle border-t border-b border-line-subtle">
+        <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
+          <div class="md:col-span-3 font-mono text-xs text-primary font-medium tabular-nums pt-0.5">2026 — PRESENT</div>
+          <div class="md:col-span-9 space-y-2">
+            <div class="text-base font-semibold text-ink">Senior, Principal Software Engineer, Applied AI · Dell Technologies</div>
+            <p class="m-0 text-sm text-ink-muted leading-relaxed">
+              Tech Lead for Dell's Applied AI Platform — enterprise agentic orchestration powering Dell's AI-native product strategy. Architected custom agent execution harnesses, ephemeral Kubernetes worker sandboxes, RL-driven model routing optimizing cost/latency/quality, and production ML evaluation infrastructure across engineering, supply chain, finance, and legal workflows.
+            </p>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,0.75fr)] gap-12 items-start">
-          <div class="flex flex-col border-l border-line-subtle pl-7 reveal">
-            <div class="timeline-item current">
-              <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 mb-1.5">
-                <h3 class="m-0 font-display text-xl font-semibold tracking-tight text-ink">Senior to Principal Software Engineer, Applied AI</h3>
-                <span class="font-mono text-xs text-brass tracking-wide tabular-nums">2026 — Present</span>
-              </div>
-              <div class="text-[0.94rem] text-ink-muted mb-3.5 font-medium">Dell Technologies · Austin, TX</div>
-              <div class="font-mono text-xs uppercase tracking-[0.08em] text-ink mt-4 mb-2">Applied AI Platform</div>
-              <ul class="m-0 pl-4 list-disc text-ink-body text-[0.93rem] leading-relaxed space-y-1.5">
-                <li><strong class="text-ink font-semibold">Tech Lead for Dell's Applied AI Platform</strong> — enterprise agentic AI orchestration powering Dell's AI-native product strategy.</li>
-                <li>Architected a <strong class="text-ink font-semibold">custom agent harness</strong> for coding, board design, model routing, and workflows across Dell supply chain, finance, legal, and engineering.</li>
-                <li>Built a <strong class="text-ink font-semibold">reinforcement learning model routing system</strong> optimizing inference cost, latency, and response quality in production.</li>
-                <li>Led ML research &amp; infrastructure for evaluation frameworks and large-scale model deployment.</li>
-              </ul>
-            </div>
-
-            <div class="timeline-item">
-              <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 mb-1.5">
-                <h3 class="m-0 font-display text-xl font-semibold tracking-tight text-ink">Software Engineer 2, Gen AI</h3>
-                <span class="font-mono text-xs text-brass tracking-wide tabular-nums">2023 — 2026</span>
-              </div>
-              <div class="text-[0.94rem] text-ink-muted mb-3.5 font-medium">Dell Technologies · Austin, TX</div>
-              <div class="font-mono text-xs uppercase tracking-[0.08em] text-ink mt-4 mb-2">Dell Pro AI Studio</div>
-              <ul class="m-0 pl-4 list-disc text-ink-body text-[0.93rem] leading-relaxed space-y-1.5">
-                <li>Tech lead for developing a <strong class="text-ink font-semibold">local LLM server with NPU acceleration</strong> enabling low-latency on-device AI inference.</li>
-                <li>Built a <strong class="text-ink font-semibold">BERT-based smart routing model</strong> for LLM inference, balancing latency, compute cost, and output quality.</li>
-                <li>Defined the technical roadmap for model deployment and inference pipeline architecture.</li>
-                <li>Designed &amp; deployed cross-functional agentic AI frameworks: <strong class="text-ink font-semibold">Automated Serviceability</strong> (self-healing PCs) and <strong class="text-ink font-semibold">Automated Developer</strong> (SCA remediation &amp; feature generation).</li>
-              </ul>
-              <div class="font-mono text-xs uppercase tracking-[0.08em] text-ink mt-4 mb-2">Dell Trusted Device</div>
-              <ul class="m-0 pl-4 list-disc text-ink-body text-[0.93rem] leading-relaxed space-y-1.5">
-                <li>Built cloud &amp; client architecture for Dell's flagship security product and led <strong class="text-ink font-semibold">AI Trusted Profile</strong> (user anomaly detection).</li>
-              </ul>
-            </div>
-
-            <div class="timeline-item">
-              <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 mb-1.5">
-                <h3 class="m-0 font-display text-xl font-semibold tracking-tight text-ink">Founder</h3>
-                <span class="font-mono text-xs text-brass tracking-wide tabular-nums">2022 — 2025</span>
-              </div>
-              <div class="text-[0.94rem] text-ink-muted mb-3.5 font-medium">Rogo Fit · Hardware Startup</div>
-              <ul class="m-0 pl-4 list-disc text-ink-body text-[0.93rem] leading-relaxed space-y-1.5">
-                <li>Founded a hardware startup building an <strong class="text-ink font-semibold">AI-powered fitness tracker</strong> from concept to working product.</li>
-                <li>Engineered the <strong class="text-ink font-semibold">custom PCB, embedded firmware, enclosure, and React Native mobile app</strong> while leading a multidisciplinary team of engineers, designers, and marketers.</li>
-              </ul>
-            </div>
-
-            <div class="timeline-item">
-              <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 mb-1.5">
-                <h3 class="m-0 font-display text-xl font-semibold tracking-tight text-ink">Engineering Intern (3 Rotations)</h3>
-                <span class="font-mono text-xs text-brass tracking-wide tabular-nums">2019 — 2022</span>
-              </div>
-              <div class="text-[0.94rem] text-ink-muted mb-3.5 font-medium">Dell Technologies</div>
-              <ul class="m-0 pl-4 list-disc text-ink-body text-[0.93rem] leading-relaxed space-y-1.5">
-                <li><strong class="text-ink font-semibold">UEFI (BIOS) Intern:</strong> Automated root-cause analysis for failing drivers directly from BIOS fault logs.</li>
-                <li><strong class="text-ink font-semibold">UEFI (BIOS) Intern:</strong> Developed an encryption mechanism for secure BIOS messaging.</li>
-                <li><strong class="text-ink font-semibold">Software Intern:</strong> Built hardware/software verification tooling for disk encryption (BitLocker).</li>
-              </ul>
-            </div>
-
-            <div class="timeline-item">
-              <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 mb-1.5">
-                <h3 class="m-0 font-display text-xl font-semibold tracking-tight text-ink">Web Developer</h3>
-                <span class="font-mono text-xs text-brass tracking-wide tabular-nums">2018 — 2022</span>
-              </div>
-              <div class="text-[0.94rem] text-ink-muted mb-3.5 font-medium">Texas A&amp;M University</div>
-              <ul class="m-0 pl-4 list-disc text-ink-body text-[0.93rem] leading-relaxed space-y-1.5">
-                <li>Developed production web applications and departmental sites for Texas A&amp;M University using C#, CSS, and JavaScript.</li>
-              </ul>
-            </div>
+        <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
+          <div class="md:col-span-3 font-mono text-xs text-ink-muted tabular-nums pt-0.5">2023 — 2026</div>
+          <div class="md:col-span-9 space-y-2">
+            <div class="text-base font-semibold text-ink">Software Engineer 2, Gen AI · Dell Technologies</div>
+            <p class="m-0 text-sm text-ink-muted leading-relaxed">
+              Tech lead for Dell Pro AI Studio — built the local LLM inference server with NPU acceleration and a BERT-based smart inference router. Deployed cross-functional agentic frameworks for Automated Serviceability (self-healing PCs) and Automated Developer (SCA remediation and feature generation), alongside Cloud/Client AI Trusted Profile anomaly detection on Dell Trusted Device.
+            </p>
           </div>
+        </div>
 
-          <aside class="flex flex-col gap-5 lg:sticky lg:top-[96px] reveal">
-            <div class="surface-card rounded-xl p-6">
-              <h3 class="m-0 mb-3.5 font-mono text-xs tracking-[0.12em] uppercase text-brass">Education</h3>
-              <p class="font-display text-lg font-semibold text-ink m-0 mb-1">Texas A&amp;M University</p>
-              <p class="text-[0.92rem] text-ink-body m-0 mb-1.5">B.S. ESET (Embedded Systems)</p>
-              <p class="font-mono text-xs text-ink-subtle m-0 mb-3 tabular-nums">Minor: Cybersecurity · 2018–2022</p>
-              <p class="text-[0.86rem] text-ink-muted m-0 leading-relaxed">
-                Coursework spanning Computer Science, Software Engineering, Electrical Engineering, and Embedded Systems.
-              </p>
-            </div>
+        <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
+          <div class="md:col-span-3 font-mono text-xs text-ink-muted tabular-nums pt-0.5">2022 — 2025</div>
+          <div class="md:col-span-9 space-y-2">
+            <div class="text-base font-semibold text-ink">Founder · Rogo Fit (rogo.fit)</div>
+            <p class="m-0 text-sm text-ink-muted leading-relaxed">
+              Founded a hardware startup retrofitting AI-powered workout tracking onto any gym equipment. Designed the custom ESP32-PICO + ToF/9-DOF PCB, embedded firmware, clip-on enclosure, and shipped iOS/React Native mobile app while leading engineers, designers, and marketers from prototype to App Store launch.
+            </p>
+          </div>
+        </div>
 
-            <div class="surface-card rounded-xl p-6">
-              <h3 class="m-0 mb-3.5 font-mono text-xs tracking-[0.12em] uppercase text-brass">Resume &amp; CV</h3>
-              <p class="text-[0.9rem] text-ink-muted m-0 mb-4 leading-relaxed">
-                Inspect the interactive print-ready view or save a clean PDF copy directly from your browser.
-              </p>
-              <button type="button" class="btn-primary w-full" data-open-resume>
-                <span>Open Interactive Resume</span>
-              </button>
-            </div>
-          </aside>
+        <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
+          <div class="md:col-span-3 font-mono text-xs text-ink-muted tabular-nums pt-0.5">2019 — 2022</div>
+          <div class="md:col-span-9 space-y-2">
+            <div class="text-base font-semibold text-ink">UEFI &amp; Security Software Intern (3 Rotations) · Dell Technologies</div>
+            <p class="m-0 text-sm text-ink-muted leading-relaxed">
+              Automated UEFI (BIOS) fault-log root cause analysis, built secure BIOS messaging encryption, and engineered BitLocker hardware/software verification tooling.
+            </p>
+          </div>
+        </div>
+
+        <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
+          <div class="md:col-span-3 font-mono text-xs text-ink-muted tabular-nums pt-0.5">2018 — 2022</div>
+          <div class="md:col-span-9 space-y-2">
+            <div class="text-base font-semibold text-ink">Web Developer · Texas A&amp;M University</div>
+            <p class="m-0 text-sm text-ink-muted leading-relaxed">
+              Built and maintained production university web applications across C#, CSS, and JavaScript.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="space-y-6">
+      <h2 class="m-0 text-2xl font-bold tracking-tight text-ink">Education</h2>
+      <div class="border-t border-b border-line-subtle py-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
+        <div class="md:col-span-3 font-mono text-xs text-ink-muted tabular-nums pt-0.5">2018 — 2022</div>
+        <div class="md:col-span-9 space-y-1">
+          <div class="text-base font-semibold text-ink">Texas A&amp;M University · College Station, TX</div>
+          <p class="m-0 text-sm text-ink-muted">B.S. in Electronic Systems Engineering Technology (ESET · Embedded Systems), Minor in Cybersecurity.</p>
         </div>
       </div>
     </section>
 
     <!-- Patents & Recognition -->
-    <section class="py-20 md:py-24 border-t border-line-subtle" id="patents">
-      <div class="max-w-[1180px] mx-auto px-5 md:px-7">
-        <div class="flex flex-col gap-3.5 mb-12 max-w-[720px] reveal">
-          <span class="eyebrow">Patents &amp; Recognition</span>
-          <h2 class="m-0 font-display text-[clamp(1.8rem,3vw,2.4rem)] font-semibold leading-[1.15] tracking-[-0.028em] text-ink">
-            Intellectual property across AI systems and hardware security.
-          </h2>
+    <section class="space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <h2 class="m-0 text-2xl font-bold tracking-tight text-ink">Patents &amp; Recognition</h2>
+        <span class="font-mono text-xs text-ink-muted tabular-nums">3 Granted · 20+ Pending</span>
+      </div>
+      <div class="divide-y divide-line-subtle border-t border-b border-line-subtle">
+        <div class="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
+          <div class="md:col-span-3 font-mono text-xs text-emerald-ok font-medium">2 GRANTED · SECURITY</div>
+          <div class="md:col-span-4 text-sm font-semibold text-ink">Secure USB Hardware Firewall</div>
+          <div class="md:col-span-5 text-sm text-ink-muted">Real-time USB HID injection defense &amp; AI anomaly detection for data exfiltration prevention.</div>
         </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 reveal">
-          <article class="surface-card rounded-xl p-6 flex flex-col gap-2.5">
-            <div class="flex items-center justify-between gap-3">
-              <span class="patent-badge">2 Granted Patents</span>
-              <span class="font-mono text-xs text-ink-subtle">HARDWARE SECURITY</span>
-            </div>
-            <h3 class="mt-1 mb-0 font-display text-lg font-semibold tracking-tight text-ink">Secure USB</h3>
-            <p class="m-0 text-[0.92rem] text-ink-body leading-relaxed">
-              Hardware firewall architecture engineered to detect USB HID injection attacks in real time, combined with AI-based anomaly detection for data exfiltration prevention.
-            </p>
-          </article>
-
-          <article class="surface-card rounded-xl p-6 flex flex-col gap-2.5">
-            <div class="flex items-center justify-between gap-3">
-              <span class="patent-badge">Granted Patent</span>
-              <span class="font-mono text-xs text-ink-subtle">FIRMWARE / UEFI</span>
-            </div>
-            <h3 class="mt-1 mb-0 font-display text-lg font-semibold tracking-tight text-ink">Level Ordering System</h3>
-            <p class="m-0 text-[0.92rem] text-ink-body leading-relaxed">
-              BIOS driver loading mechanism utilizing cryptographic golden hash validation to enforce trusted execution ordering and prevent malicious driver injection.
-            </p>
-          </article>
-
-          <article class="surface-card rounded-xl p-6 flex flex-col gap-2.5">
-            <div class="flex items-center justify-between gap-3">
-              <span class="patent-badge">20+ Patents Pending</span>
-              <span class="font-mono text-xs text-ink-subtle">APPLIED AI &amp; RL</span>
-            </div>
-            <h3 class="mt-1 mb-0 font-display text-lg font-semibold tracking-tight text-ink">Agentic Harnesses, Inference &amp; RL Environments</h3>
-            <p class="m-0 text-[0.92rem] text-ink-body leading-relaxed">
-              Broad portfolio of pending filings covering custom agentic orchestration harnesses, adaptive LLM inference optimization, model routing, and reinforcement learning environments.
-            </p>
-          </article>
-
-          <article class="surface-card rounded-xl p-6 flex flex-col gap-2.5">
-            <div class="flex items-center justify-between gap-3">
-              <span class="patent-badge-award">Hackathon Winner</span>
-              <span class="font-mono text-xs text-ink-subtle">DELL TECHNOLOGIES</span>
-            </div>
-            <h3 class="mt-1 mb-0 font-display text-lg font-semibold tracking-tight text-ink">Dell Nyx — Agentic AI Support Assistant</h3>
-            <p class="m-0 text-[0.92rem] text-ink-body leading-relaxed">
-              Award-winning autonomous support agent recognized at the Dell Hackathon for end-to-end telemetry reasoning and self-service issue resolution.
-            </p>
-          </article>
+        <div class="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
+          <div class="md:col-span-3 font-mono text-xs text-emerald-ok font-medium">GRANTED · UEFI</div>
+          <div class="md:col-span-4 text-sm font-semibold text-ink">Level Ordering System</div>
+          <div class="md:col-span-5 text-sm text-ink-muted">Cryptographic golden-hash BIOS driver loading and boot-integrity validation.</div>
+        </div>
+        <div class="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
+          <div class="md:col-span-3 font-mono text-xs text-primary font-medium tabular-nums">20+ PENDING · AI &amp; RL</div>
+          <div class="md:col-span-4 text-sm font-semibold text-ink">Agent Harnesses, Inference &amp; RL</div>
+          <div class="md:col-span-5 text-sm text-ink-muted">Agentic orchestration harnesses, adaptive LLM inference, and RL routing environments.</div>
+        </div>
+        <div class="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
+          <div class="md:col-span-3 font-mono text-xs text-ink-muted">HACKATHON WINNER</div>
+          <div class="md:col-span-4 text-sm font-semibold text-ink">Dell Nyx Support Agent</div>
+          <div class="md:col-span-5 text-sm text-ink-muted">Autonomous telemetry reasoning &amp; end-to-end issue resolution recognized at the Dell Hackathon.</div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer border-t border-line-subtle py-9 text-ink-subtle text-sm tabular-nums">
-    <div class="max-w-[1180px] mx-auto px-5 md:px-7 flex flex-wrap items-center justify-between gap-4">
+  <footer class="site-footer border-t border-line-subtle">
+    <div class="max-w-[1160px] mx-auto px-6 md:px-10 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-ink-muted tabular-nums">
       <span>&copy; 2026 Jonathan Samuel · Austin, TX</span>
       <div class="flex items-center gap-5">
         <a href="https://github.com/iconjone" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">GitHub</a>
@@ -339,10 +250,10 @@
 
   <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-dialog">
-      <div class="modal-header px-6 py-5 border-b border-line-subtle flex items-center justify-between gap-4">
-        <span class="font-mono text-xs tracking-[0.1em] uppercase text-brass" id="modal-eyebrow">Details</span>
-        <button type="button" class="btn-icon w-9 h-9" id="modal-close" aria-label="Close modal">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      <div class="modal-header px-6 py-4 border-b border-line-subtle flex items-center justify-between gap-4">
+        <span class="font-mono text-xs tracking-wider uppercase text-primary" id="modal-eyebrow">Details</span>
+        <button type="button" class="btn-icon" id="modal-close" aria-label="Close modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <div class="modal-body p-6 sm:p-8 overflow-y-auto text-ink-body leading-relaxed" id="modal-body"></div>
