@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>We Messed Up (Context) — Jonathan Samuel</title>
+  <meta name="description" content="How an 85k compaction ceiling caused sawtooth amnesia in long agent runs — and how we replaced it with deterministic pruning, a file ledger, working-set reinjection, and state pinning." />
+  <meta property="og:title" content="We Messed Up (Context) — Jonathan Samuel" />
+  <meta property="og:description" content="How an 85k compaction ceiling caused sawtooth amnesia in long agent runs — and how we replaced it with deterministic pruning, a file ledger, working-set reinjection, and state pinning." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://jonathansamuel.dev/writing/we-messed-up/" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312151c' stroke='%23e0a958' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23e0a958' font-family='monospace' font-size='26' font-weight='700'%3EJS%3C/text%3E%3C/svg%3E"
+  />
+  <script>
+    (() => {
+      try {
+        const mode = localStorage.getItem('js-portfolio-theme') || 'dark';
+        const resolved = mode === 'auto'
+          ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+          : (mode === 'light' ? 'light' : 'dark');
+        document.documentElement.dataset.theme = resolved;
+        document.documentElement.dataset.themeMode = mode;
+        document.documentElement.style.colorScheme = resolved;
+      } catch {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header sticky top-0 z-50 h-[72px]" id="site-header">
+    <div class="max-w-[1180px] mx-auto px-5 md:px-7 h-full flex items-center justify-between gap-4">
+      <a href="/" class="font-display font-semibold text-base tracking-tight text-ink rounded-md" aria-label="Jonathan Samuel Home">
+        Jonathan Samuel
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:block">
+        <ul class="flex items-center gap-1 list-none m-0 p-0" id="desktop-nav">
+          <li><a href="/" class="nav-link">Home</a></li>
+          <li><a href="/projects/" class="nav-link">Projects</a></li>
+          <li><a href="/experience/" class="nav-link">Experience</a></li>
+          <li><a href="/writing/" class="nav-link active" aria-current="page">Writing</a></li>
+          <li><a href="/contact/" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button type="button" class="theme-toggle theme-toggle-trigger" id="theme-toggle-nav" aria-label="Toggle color theme">
+          <span class="theme-icon" aria-hidden="true"></span>
+          <span class="theme-label hidden sm:inline">Dark</span>
+        </button>
+
+        <button type="button" class="btn-secondary hidden md:inline-flex" data-open-resume>
+          <span>Resume</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </button>
+
+        <button type="button" class="btn-icon md:hidden" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <ul class="list-none m-0 p-0 flex flex-col gap-1">
+      <li><a href="/" class="block px-3 py-3 rounded-lg text-ink-muted hover:text-ink font-medium">Home</a></li>
+      <li><a href="/projects/" class="block px-3 py-3 rounded-lg text-ink-muted hover:text-ink font-medium">Projects</a></li>
+      <li><a href="/experience/" class="block px-3 py-3 rounded-lg text-ink-muted hover:text-ink font-medium">Experience</a></li>
+      <li><a href="/writing/" class="block px-3 py-3 rounded-lg text-brass font-medium">Writing</a></li>
+      <li><a href="/contact/" class="block px-3 py-3 rounded-lg text-ink-muted hover:text-ink font-medium">Contact</a></li>
+      <li><a href="#" data-open-resume class="block px-3 py-3 rounded-lg text-ink-muted hover:text-ink font-medium">View Resume</a></li>
+    </ul>
+  </div>
+
+  <main id="top" class="py-14 md:py-20">
+    <div class="max-w-[780px] mx-auto px-5 md:px-7">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+        <a href="/writing/" class="font-mono text-xs uppercase tracking-[0.1em] text-ink-muted hover:text-brass transition-colors">&larr; All Writing</a>
+        <button type="button" class="btn-ghost" data-copy-url>Copy link</button>
+      </div>
+
+      <header class="pb-8 mb-8 border-b border-line-subtle">
+        <div class="font-mono text-xs uppercase tracking-[0.1em] text-brass mb-3 tabular-nums">
+          Harness Engineering · Oct 2026 · 10 min read
+        </div>
+        <h1 class="m-0 font-display text-[clamp(2rem,4.2vw,3rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink">
+          We Messed Up (Context)
+        </h1>
+        <p class="mt-4 mb-0 text-[1.06rem] text-ink-muted leading-relaxed">
+          How an 85k compaction ceiling caused sawtooth amnesia in long agent runs — and how we replaced it with deterministic pruning, a file ledger, working-set reinjection, and state pinning.
+        </p>
+      </header>
+
+      <article class="prose-article">
+        
+      <h3>The sawtooth</h3>
+      <p>If you tailed a long agent job for a while, you'd eventually notice a rhythm. The agent reads a bunch of files, makes progress, hits the compaction threshold, gets summarized — and then immediately re-reads the same files it just read. Progress, compaction, amnesia, re-read. Over and over.</p>
+      <p>We called it the sawtooth, because that's exactly what the context graph looked like.</p>
+
+      <figure class="article-figure">
+        <svg viewBox="0 0 760 500" width="100%" role="img" aria-label="Context usage and cumulative spend, before and after">
+          <rect x="0" y="0" width="760" height="500" fill="#13161e" rx="12"/>
+          <text x="24" y="28" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#cfd4e0">context in the window</text>
+          <line x1="70" y1="40" x2="70" y2="190" stroke="#2c3142"/>
+          <line x1="70" y1="190" x2="724" y2="190" stroke="#2c3142"/>
+          <line x1="70" y1="111" x2="724" y2="111" stroke="#f85149" stroke-dasharray="5 4" stroke-width="1.1"/>
+          <text x="724" y="107" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="#f85149" text-anchor="end">old ceiling 85k</text>
+          <line x1="70" y1="59" x2="724" y2="59" stroke="#ff8a3d" stroke-dasharray="5 4" stroke-width="1.1"/>
+          <text x="724" y="54" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="#ff8a3d" text-anchor="end">new ceiling 0.70 x window</text>
+          <path d="M70,181 L163,111 L163,167 L256,111 L256,167 L349,111 L349,167 L442,111 L442,167 L535,111 L535,167 L628,111 L628,167 L720,111" fill="none" stroke="#f85149" stroke-width="2"/>
+          <path d="M70,181 L230,87 L245,101 L330,59 L330,157 L420,87 L435,101 L520,59 L520,157 L610,87 L625,101 L710,66" fill="none" stroke="#56d364" stroke-width="2.2"/>
+          <circle cx="245" cy="101" r="3.4" fill="#4fc3f7"/>
+          <circle cx="435" cy="101" r="3.4" fill="#4fc3f7"/>
+          <circle cx="625" cy="101" r="3.4" fill="#4fc3f7"/>
+          <text x="30" y="196" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#6c7382">0</text>
+          <text x="24" y="246" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#cfd4e0">cumulative spend on the same job</text>
+          <line x1="70" y1="258" x2="70" y2="408" stroke="#2c3142"/>
+          <line x1="70" y1="408" x2="724" y2="408" stroke="#2c3142"/>
+          <text x="30" y="413" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#6c7382">0</text>
+          <path d="M70,400 L163,388 L163,379 L256,369 L256,359 L349,349 L349,339 L442,329 L442,320 L535,309 L535,300 L628,290 L628,281 L720,272" fill="none" stroke="#f85149" stroke-width="2"/>
+          <path d="M70,400 L230,386 L230,384 L330,374 L330,366 L420,359 L420,357 L520,349 L520,340 L610,335 L610,332 L710,325" fill="none" stroke="#56d364" stroke-width="2.2"/>
+          <line x1="726" y1="272" x2="726" y2="325" stroke="#e3b341" stroke-width="1.4"/>
+          <line x1="722" y1="272" x2="730" y2="272" stroke="#e3b341" stroke-width="1.4"/>
+          <line x1="722" y1="325" x2="730" y2="325" stroke="#e3b341" stroke-width="1.4"/>
+          <text x="712" y="292" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#e3b341" text-anchor="end">gap keeps</text>
+          <text x="712" y="306" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#e3b341" text-anchor="end">widening</text>
+          <text x="397" y="432" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="#99a0b0" text-anchor="middle">turns, left to right</text>
+          <line x1="24" y1="452" x2="48" y2="452" stroke="#f85149" stroke-width="2"/>
+          <text x="56" y="456" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="#99a0b0">before: 7 compactions</text>
+          <line x1="230" y1="452" x2="254" y2="452" stroke="#56d364" stroke-width="2.2"/>
+          <text x="262" y="456" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="#99a0b0">after: 2 compactions</text>
+          <circle cx="440" cy="452" r="3.4" fill="#4fc3f7"/>
+          <text x="452" y="456" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="#99a0b0">prune (no LLM call)</text>
+          <text x="24" y="480" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#6c7382">each step up in the lower panel is a compaction: a full-price summarizer call plus a cache rewrite</text>
+        </svg>
+        <figcaption>Same job, same model. The top panel is the sawtooth. The bottom panel is why it matters: every tooth in the red line is a step up in spend, and they accumulate.</figcaption>
+      </figure>
+
+      <p>Two things were wrong, and they compounded each other.</p>
+      <p><strong>The threshold was far too low.</strong> We compacted at a flat 85,000 tokens. On a 200k model that's 42% of the window — the lowest trigger of any agent harness we surveyed, roughly half of what OpenCode, Pi, Claude Code, and Codex use. There was supposed to be an adaptive term (<code>3 x observed floor</code>), but the floor sits around 15–25k in practice, so <code>3 x floor</code> topped out near 75k and <em>never</em> beat the 85k constant.</p>
+      <p><strong>Compaction was the only tool we had.</strong> One move: call an LLM, turn the whole window into prose, throw the originals away. That's expensive — a full-price uncached summarizer call over the entire window, <em>plus</em> a complete prompt-cache rewrite afterward. And it's lossy in the worst way, because what it destroys is the agent's working set: the files it had open.</p>
+
+      <div class="modal-callout">
+        <strong>The key realization:</strong> most of what fills a context window isn't reasoning. It's bulk tool output — file dumps, grep results, command logs. That stuff is <em>reproducible</em>. If the agent needs it again, it can just call the tool again and get a fresher answer.
+      </div>
+
+      <h3>Two tiers instead of one</h3>
+      <p>So we split context management into a cheap deterministic tier and the existing expensive one, with separate thresholds.</p>
+
+      <figure class="article-figure">
+        <svg viewBox="0 0 760 240" width="100%" role="img" aria-label="Threshold bands">
+          <rect x="0" y="0" width="760" height="240" fill="#13161e" rx="12"/>
+          <rect x="60" y="56" width="640" height="54" rx="8" fill="#181c26" stroke="#262b38"/>
+          <rect x="60" y="56" width="352" height="54" rx="8" fill="#1d2a22"/>
+          <rect x="404" y="56" width="92" height="54" fill="#1b2733"/>
+          <rect x="496" y="56" width="36" height="54" fill="#2a2119"/>
+          <rect x="532" y="56" width="168" height="54" rx="8" fill="#2a1a1a"/>
+          <rect x="60" y="56" width="640" height="54" rx="8" fill="none" stroke="#262b38"/>
+          <line x1="404" y1="48" x2="404" y2="122" stroke="#4fc3f7" stroke-width="2"/>
+          <line x1="532" y1="48" x2="532" y2="122" stroke="#ff8a3d" stroke-width="2"/>
+          <line x1="580" y1="48" x2="580" y2="122" stroke="#f85149" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="236" y="88" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#7fd79a" text-anchor="middle">normal operation</text>
+          <text x="450" y="88" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#7cc7e8" text-anchor="middle">prune band</text>
+          <text x="640" y="88" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#e58a7a" text-anchor="middle">summarize</text>
+          <text x="404" y="150" font-family="ui-monospace,Consolas,monospace" font-size="12.5" fill="#4fc3f7" text-anchor="middle">0.55 x window</text>
+          <text x="404" y="168" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#6c7382" text-anchor="middle">soft threshold -- 110k</text>
+          <text x="532" y="150" font-family="ui-monospace,Consolas,monospace" font-size="12.5" fill="#ff8a3d" text-anchor="middle">0.70 x window</text>
+          <text x="532" y="168" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#6c7382" text-anchor="middle">hard ceiling -- 140k</text>
+          <text x="600" y="196" font-family="ui-monospace,Consolas,monospace" font-size="12.5" fill="#f85149" text-anchor="middle">0.75 x window</text>
+          <text x="600" y="214" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#6c7382" text-anchor="middle">absolute cap -- 150k</text>
+          <text x="60" y="38" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#6c7382">0</text>
+          <text x="700" y="38" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#6c7382" text-anchor="end">200k context window</text>
+        </svg>
+        <figcaption>Everything scales with the model's actual window now. A 1M-token model no longer compacts at 8.5% of capacity.</figcaption>
+      </figure>
+
+      <h4>Tier 1: deterministic pruning</h4>
+      <p>At 55% of the window, we run a prune pass. No LLM call, no prose, no hallucination risk — it just overwrites stale tool <em>results</em> with a placeholder:</p>
+      <pre><code>[Earlier read_file output cleared to free context. Call it again if you need it.]</code></pre>
+      <p>Note what it <em>doesn't</em> touch: the tool <strong>call</strong> — name plus arguments, on the preceding model message — stays completely intact. The agent keeps a full record of every command it ran, every path it opened, every query it issued. It only loses the bulky output. That's a very different kind of forgetting than summarization.</p>
+      <p>Nine tools are prunable (<code>read_file</code>, <code>smart_grep</code>, <code>list_files</code>, <code>run_command</code>, <code>web_search</code>, and friends) — all of them reproducible observations of durable state. <code>ask_user</code> is explicitly protected, because a user's answer can't be re-derived by calling the tool again. <code>write_file</code> and <code>apply_diff</code> aren't in the list either, for a different reason: their payload lives in the call <em>arguments</em>, where pruning can't reach, and their result is a ~10-token confirmation. Pruning them would reclaim nothing.</p>
+      <p>Three rules keep the prune pass from cutting into muscle.</p>
+
+      <figure class="article-figure article-figure-compact">
+        <svg viewBox="0 0 520 450" width="100%" role="img" aria-label="Which messages a prune pass touches">
+          <rect x="0" y="0" width="520" height="450" fill="#13161e" rx="12"/>
+          <text x="24" y="26" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#99a0b0">oldest</text>
+          <rect x="16" y="304" width="246" height="100" rx="8" fill="#211f16" stroke="#6b5a2a" stroke-dasharray="4 3"/>
+          <rect x="24" y="42" width="230" height="24" rx="4" fill="#1a1d27" stroke="#2f3547"/>
+          <text x="34" y="58" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#99a0b0">user: build the thing</text>
+          <rect x="24" y="72" width="230" height="24" rx="4" fill="#2a1a1a" stroke="#5a2b2b"/>
+          <text x="34" y="88" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#b08a8a">list_files /src</text>
+          <rect x="24" y="102" width="230" height="24" rx="4" fill="#2a1a1a" stroke="#5a2b2b"/>
+          <text x="34" y="118" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#b08a8a">read_file App.tsx</text>
+          <rect x="24" y="132" width="230" height="24" rx="4" fill="#1d2a22" stroke="#2f5a3b"/>
+          <text x="34" y="148" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#9fd4af">read_file Harness.cs</text>
+          <line x1="258" y1="144" x2="272" y2="144" stroke="#2f5a3b"/>
+          <text x="278" y="148" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#56d364">rule 3</text>
+          <rect x="24" y="162" width="230" height="24" rx="4" fill="#2a1a1a" stroke="#5a2b2b"/>
+          <text x="34" y="178" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#b08a8a">run_command build</text>
+          <rect x="24" y="192" width="230" height="24" rx="4" fill="#2a1a1a" stroke="#5a2b2b"/>
+          <text x="34" y="208" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#b08a8a">smart_grep TokenBudget</text>
+          <rect x="24" y="222" width="230" height="24" rx="4" fill="#1d2a22" stroke="#2f5a3b"/>
+          <text x="34" y="238" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#9fd4af">read_file App.tsx</text>
+          <line x1="258" y1="234" x2="272" y2="234" stroke="#2f5a3b"/>
+          <text x="278" y="238" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#56d364">rule 2</text>
+          <rect x="24" y="252" width="230" height="24" rx="4" fill="#2a1a1a" stroke="#5a2b2b"/>
+          <text x="34" y="268" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#b08a8a">run_command test</text>
+          <rect x="24" y="282" width="230" height="24" rx="4" fill="#1a1d27" stroke="#2f3547"/>
+          <text x="34" y="298" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#99a0b0">assistant: reasoning</text>
+          <rect x="24" y="312" width="230" height="24" rx="4" fill="#242938" stroke="#3a4256"/>
+          <text x="34" y="328" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#cfd4e0">smart_grep ceiling</text>
+          <rect x="24" y="342" width="230" height="24" rx="4" fill="#242938" stroke="#3a4256"/>
+          <text x="34" y="358" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#cfd4e0">read_file Pruning.cs</text>
+          <rect x="24" y="372" width="230" height="24" rx="4" fill="#242938" stroke="#3a4256"/>
+          <text x="34" y="388" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#cfd4e0">run_command test</text>
+          <line x1="266" y1="354" x2="280" y2="354" stroke="#6b5a2a"/>
+          <text x="286" y="350" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#e3b341">rule 1</text>
+          <text x="286" y="364" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#6c7382">protected tail</text>
+          <text x="24" y="418" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#99a0b0">newest</text>
+          <rect x="104" y="406" width="12" height="12" rx="3" fill="#2a1a1a" stroke="#5a2b2b"/>
+          <text x="122" y="417" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#99a0b0">pruned</text>
+          <rect x="186" y="406" width="12" height="12" rx="3" fill="#1d2a22" stroke="#2f5a3b"/>
+          <text x="204" y="417" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#99a0b0">kept by a rule</text>
+          <rect x="304" y="406" width="12" height="12" rx="3" fill="#1a1d27" stroke="#2f3547"/>
+          <text x="322" y="417" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#99a0b0">not prunable</text>
+        </svg>
+      </figure>
+
+      <ol>
+        <li><strong>The protected tail is never touched.</strong> The newest 20% of the window (minimum 15k) is the agent's live working set, so the pass simply stops there.</li>
+        <li><strong>Each tool keeps its 2 most recent distinct targets.</strong> Keyed on path / command / query, so re-reading one file ten times costs a single slot instead of ten.</li>
+        <li><strong>The top 3 most-read files keep their newest read.</strong> This rescues a file first opened hours ago but returned to constantly — read frequency is the best available signal for what is genuinely core.</li>
+      </ol>
+      <p>One more gate: the pass costs itself out <em>before</em> mutating anything. Rewriting history invalidates the provider's prompt cache from the first altered message onward, which means a full uncached re-read of the prompt. If the candidate set is worth less than the minimum (10% of window, floor 8k), nothing changes and history stays byte-identical. A trivial saving is a net loss due to cache invalidation.</p>
+
+      <h4>Tier 2: summarization, but with a memory</h4>
+      <p>Sometimes pruning isn't enough and you really do have to compact. The question we asked was: <em>why does the agent go amnesiac afterward, and what can we hand it so it doesn't?</em></p>
+      <p>Three answers, all of them deterministic — because the failure mode is a model forgetting, and you don't fix that with more prompting.</p>
+      <ol>
+        <li><strong>A file ledger.</strong> Every <code>read_file</code>, <code>write_file</code>, and <code>apply_diff</code> path gets recorded from the tool-call <em>arguments</em> — not from the model's recollection. The single most common summary defect is an incomplete or invented "Relevant Files" list, and no amount of prompt engineering fixes a model that simply didn't mention a file. The paths are already sitting in history as structured data, so we extract them. The ledger lives outside the history being compacted, so it survives every cycle.</li>
+        <li><strong>Working-set reinjection.</strong> After summarizing, we re-read the top 5 files from the ledger <em>fresh from disk</em> and inject them next to the summary, capped at 15k tokens total. The agent's very first instinct after a compaction is to rebuild its working set; doing it once, deterministically, beats letting it rediscover files one turn at a time — and re-reading fixes staleness if a file was edited after being read.</li>
+        <li><strong>State pinning.</strong> The most recent <code>update_tasks</code> and <code>update_document</code> call+response pairs are rescued verbatim. Unlike a file read, these carry <em>complete current state</em> — they don't describe the task list, they <em>are</em> the task list.</li>
+      </ol>
+
+      <figure class="article-figure">
+        <svg viewBox="0 0 760 380" width="100%" role="img" aria-label="History before and after compaction">
+          <rect x="0" y="0" width="760" height="380" fill="#13161e" rx="12"/>
+          <text x="20" y="22" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#99a0b0">BEFORE -- 140k tokens</text>
+          <rect x="20" y="36" width="720" height="30" rx="6" fill="#242938" stroke="#3a4256"/>
+          <text x="380" y="56" font-family="ui-monospace,Consolas,monospace" font-size="12.5" fill="#cfd4e0" text-anchor="middle">system prompt + initial user task</text>
+          <rect x="20" y="74" width="500" height="88" rx="8" fill="#2a1a1a" stroke="#5a2b2b"/>
+          <text x="270" y="104" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#e58a7a" text-anchor="middle">compression window -- hundreds of messages</text>
+          <text x="270" y="126" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#99a0b0" text-anchor="middle">tool calls, file dumps, reasoning, dead ends</text>
+          <text x="270" y="146" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#6c7382" text-anchor="middle">sent to the summarizer, then destroyed</text>
+          <rect x="528" y="74" width="212" height="88" rx="8" fill="#1d2a22" stroke="#2f5a3b"/>
+          <text x="634" y="108" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#7fd79a" text-anchor="middle">kept tail</text>
+          <text x="634" y="128" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#99a0b0" text-anchor="middle">~15k token budget</text>
+          <text x="634" y="146" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#6c7382" text-anchor="middle">5-40 messages, kept verbatim</text>
+          <path d="M380,174 L380,202" stroke="#ff8a3d" stroke-width="2"/>
+          <path d="M374,196 L380,206 L386,196 Z" fill="#ff8a3d"/>
+          <text x="396" y="196" font-family="ui-monospace,Consolas,monospace" font-size="12.5" fill="#ff8a3d">compact</text>
+          <text x="20" y="232" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#99a0b0">AFTER -- ~35k tokens</text>
+          <rect x="20" y="246" width="720" height="28" rx="6" fill="#242938" stroke="#3a4256"/>
+          <text x="380" y="265" font-family="ui-monospace,Consolas,monospace" font-size="12.5" fill="#cfd4e0" text-anchor="middle">system prompt + initial user task</text>
+          <rect x="20" y="282" width="150" height="54" rx="7" fill="#231c33" stroke="#473a66"/>
+          <text x="95" y="304" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#b49ae0" text-anchor="middle">pinned state</text>
+          <text x="95" y="322" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="#6c7382" text-anchor="middle">tasks / document</text>
+          <rect x="178" y="282" width="188" height="54" rx="7" fill="#2a2119" stroke="#6b5126"/>
+          <text x="272" y="300" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#e3b341" text-anchor="middle">summary (8 sections)</text>
+          <text x="272" y="316" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="#6c7382" text-anchor="middle">+ file ledger merged in</text>
+          <text x="272" y="331" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="#6c7382" text-anchor="middle">+ user intent history</text>
+          <rect x="374" y="282" width="166" height="54" rx="7" fill="#1b2733" stroke="#2c5570"/>
+          <text x="457" y="302" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#7cc7e8" text-anchor="middle">working set</text>
+          <text x="457" y="320" font-family="ui-monospace,Consolas,monospace" font-size="10" fill="#6c7382" text-anchor="middle">top 5 files, re-read fresh</text>
+          <rect x="548" y="282" width="192" height="54" rx="7" fill="#1d2a22" stroke="#2f5a3b"/>
+          <text x="644" y="302" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#7fd79a" text-anchor="middle">kept tail (verbatim)</text>
+          <text x="644" y="320" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="#6c7382" text-anchor="middle">unchanged</text>
+          <rect x="20" y="346" width="720" height="24" rx="6" fill="#1a1d27" stroke="#2f3547"/>
+          <text x="380" y="362" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="#99a0b0" text-anchor="middle">"Context was compacted. Continue from where you left off. Do NOT re-read files."</text>
+        </svg>
+        <figcaption>Post-compaction layout. Reading order is deliberate: what you were doing, then the current state of what you were doing it to, then the live tail.</figcaption>
+      </figure>
+
+      <h3>How a turn actually decides</h3>
+
+      <figure class="article-figure">
+        <svg viewBox="0 0 760 420" width="100%" role="img" aria-label="Decision flow">
+          <rect x="0" y="0" width="760" height="420" fill="#13161e" rx="12"/>
+          <defs>
+            <marker id="turnFlowArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#4a5265"/>
+            </marker>
+          </defs>
+          <g stroke="#4a5265" stroke-width="1.5" fill="none" marker-end="url(#turnFlowArrow)">
+            <path d="M380,56 L380,84"/>
+            <path d="M380,124 L380,152"/>
+            <path d="M380,196 L380,224"/>
+            <path d="M380,268 L380,296"/>
+            <path d="M380,340 L380,368"/>
+            <path d="M544,174 L660,174 L660,250"/>
+            <path d="M544,246 L690,246 L690,330"/>
+            <path d="M544,318 L620,318 L620,390"/>
+          </g>
+          <rect x="256" y="28" width="248" height="30" rx="15" fill="#1b2733" stroke="#2c5570"/>
+          <text x="380" y="48" font-family="ui-monospace,Consolas,monospace" font-size="12.5" fill="#7cc7e8" text-anchor="middle">turn starts</text>
+          <rect x="216" y="84" width="328" height="42" rx="7" fill="#181c26" stroke="#262b38"/>
+          <text x="380" y="103" font-family="ui-monospace,Consolas,monospace" font-size="12.5" fill="#cfd4e0" text-anchor="middle">measure real prompt size</text>
+          <text x="380" y="119" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="#6c7382" text-anchor="middle">input + cached + cache-creation tokens</text>
+          <rect x="216" y="152" width="328" height="44" rx="7" fill="#181c26" stroke="#262b38"/>
+          <text x="380" y="172" font-family="ui-monospace,Consolas,monospace" font-size="12.5" fill="#cfd4e0" text-anchor="middle">above soft threshold and off cooldown?</text>
+          <text x="380" y="188" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="#6c7382" text-anchor="middle">0.55 x window, 5+ turns since last prune</text>
+          <rect x="216" y="224" width="328" height="44" rx="7" fill="#181c26" stroke="#262b38"/>
+          <text x="380" y="244" font-family="ui-monospace,Consolas,monospace" font-size="12.5" fill="#cfd4e0" text-anchor="middle">prune pass -- worth more than the minimum?</text>
+          <text x="380" y="260" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="#6c7382" text-anchor="middle">cost it out first; don't trash the cache for scraps</text>
+          <rect x="216" y="296" width="328" height="44" rx="7" fill="#181c26" stroke="#262b38"/>
+          <text x="380" y="316" font-family="ui-monospace,Consolas,monospace" font-size="12.5" fill="#cfd4e0" text-anchor="middle">still above the hard ceiling?</text>
+          <text x="380" y="332" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="#6c7382" text-anchor="middle">0.70 x window, 5+ turns since last compaction</text>
+          <rect x="256" y="368" width="248" height="40" rx="7" fill="#2a1a1a" stroke="#5a2b2b"/>
+          <text x="380" y="387" font-family="ui-monospace,Consolas,monospace" font-size="12.5" fill="#e58a7a" text-anchor="middle">summarize + reinject working set</text>
+          <text x="380" y="402" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="#6c7382" text-anchor="middle">the expensive path</text>
+          <rect x="596" y="250" width="144" height="28" rx="14" fill="#1d2a22" stroke="#2f5a3b"/>
+          <text x="668" y="269" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#7fd79a" text-anchor="middle">no, proceed</text>
+          <rect x="620" y="330" width="130" height="28" rx="14" fill="#1d2a22" stroke="#2f5a3b"/>
+          <text x="685" y="349" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#7fd79a" text-anchor="middle">no, proceed</text>
+          <rect x="552" y="390" width="136" height="28" rx="14" fill="#1d2a22" stroke="#2f5a3b"/>
+          <text x="620" y="409" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#7fd79a" text-anchor="middle">no, proceed</text>
+        </svg>
+        <figcaption>Prune and summarize have separate cooldowns, so a compaction doesn't block the cheap tier and a prune doesn't delay a compaction that's genuinely needed.</figcaption>
+      </figure>
+
+      <h3>The guardrails</h3>
+      <p>Context management is one of those systems where a bad edge case costs you an entire job, so we built a lot of safety:</p>
+      <ul>
+        <li><strong>Abort before mutating.</strong> If the summarizer returns nothing usable — refusal, content filter, truncation, transient provider error — we bail with history fully intact. Proceeding with a placeholder would destroy tens of thousands of tokens and replace them with four words.</li>
+        <li><strong>Never split a tool call from its result.</strong> The boundary math walks backward past orphaned function responses and past a preceding tool-call turn. A lone <code>tool_use</code> without its <code>tool_result</code> is a hard failure on some model providers.</li>
+        <li><strong>Progress guard.</strong> If a compaction reclaimed less than 15%, we raise the ceiling 20% instead of re-triggering next turn. No thrashing.</li>
+        <li><strong>Recursive merge.</strong> Every summary after the first is a lossy re-encode of the previous one. The summarizer gets the old summary in a tagged <code>&lt;prior-summary&gt;</code> block with explicit merge rules — and a blunt statement that anything it doesn't carry forward is gone.</li>
+      </ul>
+
+      <h3>Why this is the economically correct direction</h3>
+      <p>It was tempting to think compacting early is thrifty. It isn't. Carrying warm context between turns hits the cache-read rate, which is roughly 10x cheaper than fresh input. Compacting costs you a full-price uncached summarizer call over the entire window <em>and</em> a complete cache rewrite afterward — then the agent spends its next several turns re-reading files to rebuild what you just deleted.</p>
+      <p>Fewer, later compactions is cheaper <em>and</em> behaviorally better. The prune tier is the bit that makes "later" possible without ever overflowing: it buys turns at literally zero marginal cost, and when it can't buy enough, it hands a smaller window to the summarizer anyway.</p>
+    
+      </article>
+
+      <nav class="mt-14 pt-8 border-t border-line-subtle grid grid-cols-1 sm:grid-cols-2 gap-4" aria-label="More essays">
+        <a href="/writing/renting-skis/" class="surface-card-interactive rounded-xl p-5 flex flex-col gap-1.5">
+        <span class="font-mono text-xs uppercase tracking-wider text-ink-subtle">&larr; Previous</span>
+        <span class="font-display font-semibold text-ink leading-snug">Renting vs. Buying Skis: How Our Agents Decide When to Forget</span>
+      </a>
+        <a href="/writing/code-mode/" class="surface-card-interactive rounded-xl p-5 flex flex-col gap-1.5 sm:text-right">
+        <span class="font-mono text-xs uppercase tracking-wider text-ink-subtle">Next &rarr;</span>
+        <span class="font-display font-semibold text-ink leading-snug">Code Mode: Why One Script Beats Ten Tool Calls</span>
+      </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer border-t border-line-subtle py-9 text-ink-subtle text-sm tabular-nums">
+    <div class="max-w-[1180px] mx-auto px-5 md:px-7 flex flex-wrap items-center justify-between gap-4">
+      <span>&copy; 2026 Jonathan Samuel · Austin, TX</span>
+      <div class="flex items-center gap-5">
+        <a href="https://github.com/iconjone" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">GitHub</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">LinkedIn</a>
+        <a href="https://x.com/currycing" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">X</a>
+        <a href="#top" class="hover:text-ink transition-colors">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header px-6 py-5 border-b border-line-subtle flex items-center justify-between gap-4">
+        <span class="font-mono text-xs tracking-[0.1em] uppercase text-brass" id="modal-eyebrow">Details</span>
+        <button type="button" class="btn-icon w-9 h-9" id="modal-close" aria-label="Close modal">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body p-6 sm:p-8 overflow-y-auto text-ink-body leading-relaxed" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

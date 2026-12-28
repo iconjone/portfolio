@@ -16,7 +16,7 @@ export const POSTS = {
     html: `
       <h3>When do you clean up?</h3>
       <p>Every time one of our agents takes a turn, it re-sends the entire conversation to the LLM. A big chunk of that conversation is stale tool output, like file reads from 40 turns ago that the agent will probably never look at again. We can clear it out, which we call pruning, but it isn't free. Pruning changes the start of the prompt, which busts the prompt cache, so the next request pays a one-time rewrite cost.</p>
-      <p class="article-note"><em>I wrote more about our pruning strategy <a href="#writing/we-messed-up" data-open-note="we-messed-up">here</a>.</em></p>
+      <p class="article-note"><em>I wrote more about our pruning strategy <a href="/writing/we-messed-up/">here</a>.</em></p>
       <p>That makes pruning a bet. It pays off only if the job keeps running long enough afterward to earn back the rewrite cost. And we can't know that, because the model decides when it's done. A job might wrap up in 3 turns or grind on for 100. Prune too early and we paid the rewrite for nothing. Prune too late and we burned money re-reading junk every turn.</p>
       <p>The tempting fix is a threshold, like "prune once the prompt hits 85k tokens". But a threshold is just a hidden guess about how long the job will run. It works until it doesn't.</p>
 

@@ -2,7 +2,14 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/jetbrains-mono';
 import './style.css';
-import { POSTS } from './posts.js';
+
+// ------------------------------------------------------------------------
+// Legacy hash redirect: /#writing/<slug> -> /writing/<slug>/
+// ------------------------------------------------------------------------
+const legacyWritingMatch = window.location.hash.match(/^#writing\/([a-z0-9-]+)$/i);
+if (legacyWritingMatch && (window.location.pathname === '/' || window.location.pathname === '/index.html')) {
+  window.location.replace(`/writing/${legacyWritingMatch[1]}/`);
+}
 
 // ------------------------------------------------------------------------
 // Theme Controller (Dark | Light | Auto, Zero-Flash Synced with <head>)
@@ -16,7 +23,7 @@ function getStoredThemeMode() {
     const saved = localStorage.getItem(THEME_KEY);
     if (THEME_MODES.includes(saved)) return saved;
   } catch {
-    // Ignore storage access errors in restricted contexts
+    // Ignore storage access errors
   }
   return 'dark';
 }
@@ -73,7 +80,7 @@ mediaDark.addEventListener('change', () => {
 });
 
 // ------------------------------------------------------------------------
-// Data: Interactive Silicon-to-Service Architecture Layers
+// Data: Interactive Silicon-to-Service Architecture Layers (Home)
 // ------------------------------------------------------------------------
 const STACK_LAYERS = {
   agents: {
@@ -99,7 +106,7 @@ const STACK_LAYERS = {
 };
 
 // ------------------------------------------------------------------------
-// Data: Project Case Studies (Deepened, Public-Safe Architecture)
+// Data: Project Case Studies (Home & Projects page)
 // ------------------------------------------------------------------------
 const PROJECTS = {
   'applied-ai-platform': {
@@ -208,66 +215,71 @@ const PROJECTS = {
 };
 
 // ------------------------------------------------------------------------
-// Interactive Stack Explorer (Hero)
+// Interactive Stack Explorer (Home)
 // ------------------------------------------------------------------------
 const stackButtons = document.querySelectorAll('.stack-layer-btn');
 const stackLabel = document.getElementById('stack-detail-label');
 const stackText = document.getElementById('stack-detail-text');
 const stackChips = document.getElementById('stack-detail-chips');
 
-function selectStackLayer(key) {
-  const data = STACK_LAYERS[key];
-  if (!data) return;
+if (stackButtons.length && stackLabel && stackText && stackChips) {
+  function selectStackLayer(key) {
+    const data = STACK_LAYERS[key];
+    if (!data) return;
+
+    stackButtons.forEach((btn) => {
+      const isMatch = btn.dataset.layer === key;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-selected', String(isMatch));
+    });
+
+    stackLabel.textContent = data.label;
+    stackText.textContent = data.text;
+    stackChips.innerHTML = data.chips
+      .map((chip) => `<span class="chip-mini">${chip}</span>`)
+      .join('');
+  }
 
   stackButtons.forEach((btn) => {
-    const isMatch = btn.dataset.layer === key;
-    btn.classList.toggle('active', isMatch);
-    btn.setAttribute('aria-selected', String(isMatch));
+    btn.addEventListener('click', () => selectStackLayer(btn.dataset.layer));
   });
-
-  stackLabel.textContent = data.label;
-  stackText.textContent = data.text;
-  stackChips.innerHTML = data.chips
-    .map((chip) => `<span class="chip-mini">${chip}</span>`)
-    .join('');
 }
 
-stackButtons.forEach((btn) => {
-  btn.addEventListener('click', () => selectStackLayer(btn.dataset.layer));
-});
-
 // ------------------------------------------------------------------------
-// Project Category Filtering
+// Category Filtering (Projects & Writing index pages)
 // ------------------------------------------------------------------------
-const filterButtons = document.querySelectorAll('.filter-btn');
-const projectCards = document.querySelectorAll('.project-card');
+document.querySelectorAll('[data-filter-group]').forEach((group) => {
+  const targetSelector = group.dataset.filterGroup;
+  const buttons = group.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll(targetSelector);
 
-filterButtons.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const category = btn.dataset.filter;
-    filterButtons.forEach((b) => b.classList.toggle('active', b === btn));
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const category = btn.dataset.filter;
+      buttons.forEach((b) => b.classList.toggle('active', b === btn));
 
-    projectCards.forEach((card) => {
-      const matches = category === 'all' || card.dataset.category === category;
-      card.classList.toggle('hidden', !matches);
-      if (matches) {
-        card.classList.add('visible');
-      }
+      cards.forEach((card) => {
+        const matches = category === 'all' || card.dataset.category === category;
+        card.classList.toggle('hidden', !matches);
+        if (matches) {
+          card.classList.add('visible');
+        }
+      });
     });
   });
 });
 
 // ------------------------------------------------------------------------
-// Unified Modal Controller
+// Unified Modal Controller (Case Studies & Interactive Resume)
 // ------------------------------------------------------------------------
 const modalBackdrop = document.getElementById('modal-backdrop');
 const modalEyebrow = document.getElementById('modal-eyebrow');
 const modalBody = document.getElementById('modal-body');
 const modalCloseBtn = document.getElementById('modal-close');
 let lastFocusedElement = null;
-let activeNoteSlug = null;
 
 function openModal(eyebrow, htmlContent) {
+  if (!modalBackdrop || !modalEyebrow || !modalBody || !modalCloseBtn) return;
   if (!modalBackdrop.classList.contains('open')) {
     lastFocusedElement = document.activeElement;
   }
@@ -280,34 +292,30 @@ function openModal(eyebrow, htmlContent) {
 }
 
 function closeModal() {
+  if (!modalBackdrop) return;
   modalBackdrop.classList.remove('open');
   document.body.style.overflow = '';
-  if (activeNoteSlug) {
-    activeNoteSlug = null;
-    if (window.location.hash.startsWith('#writing/')) {
-      history.replaceState(null, '', '#writing');
-    }
-  }
   if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
     lastFocusedElement.focus();
   }
 }
 
-modalCloseBtn.addEventListener('click', closeModal);
-modalBackdrop.addEventListener('click', (e) => {
-  if (e.target === modalBackdrop) closeModal();
-});
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) {
-    closeModal();
-  }
-});
+if (modalCloseBtn && modalBackdrop) {
+  modalCloseBtn.addEventListener('click', closeModal);
+  modalBackdrop.addEventListener('click', (e) => {
+    if (e.target === modalBackdrop) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) {
+      closeModal();
+    }
+  });
+}
 
 // Project Case Study Modal
 function openProjectModal(projectId) {
   const p = PROJECTS[projectId];
   if (!p) return;
-  activeNoteSlug = null;
 
   const archList = p.architecture.map((item) => `<li>${item}</li>`).join('');
   const stackList = p.stack.map((tech) => `<span class="skill-tag">${tech}</span>`).join('');
@@ -333,7 +341,7 @@ function openProjectModal(projectId) {
   );
 }
 
-projectCards.forEach((card) => {
+document.querySelectorAll('.project-card[data-project]').forEach((card) => {
   card.addEventListener('click', () => openProjectModal(card.dataset.project));
   card.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
@@ -343,76 +351,7 @@ projectCards.forEach((card) => {
   });
 });
 
-// Blog / Writing Essay Reader Modal (with cross-post links & #writing/<slug> deep linking)
-const noteCards = document.querySelectorAll('.note-card');
-
-function openNoteModal(slug, updateHash = true) {
-  const post = POSTS[slug];
-  if (!post) return;
-  activeNoteSlug = slug;
-
-  if (updateHash) {
-    history.replaceState(null, '', `#writing/${slug}`);
-  }
-
-  openModal(
-    post.eyebrow,
-    `
-      <div class="flex flex-wrap items-start justify-between gap-3 mb-5 pb-4 border-b border-line-subtle">
-        <h2 class="font-display text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-ink leading-tight m-0 flex-1 min-w-[220px]" id="modal-title">${post.title}</h2>
-        <button type="button" class="btn-ghost shrink-0" id="copy-post-link" aria-label="Copy link to this essay">Copy link</button>
-      </div>
-      <article class="prose-article">
-        ${post.html}
-      </article>
-    `
-  );
-
-  const copyBtn = document.getElementById('copy-post-link');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', async () => {
-      const shareUrl = `${window.location.origin}${window.location.pathname}#writing/${slug}`;
-      try {
-        await navigator.clipboard.writeText(shareUrl);
-      } catch {
-        // Fallback ignored if clipboard blocked
-      }
-      copyBtn.textContent = 'Link copied';
-      setTimeout(() => {
-        if (copyBtn) copyBtn.textContent = 'Copy link';
-      }, 2000);
-    });
-  }
-
-  modalBody.querySelectorAll('[data-open-note]').forEach((link) => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      openNoteModal(link.dataset.openNote, true);
-    });
-  });
-}
-
-noteCards.forEach((card) => {
-  card.addEventListener('click', () => openNoteModal(card.dataset.note, true));
-  card.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      openNoteModal(card.dataset.note, true);
-    }
-  });
-});
-
-function handleWritingDeepLink() {
-  const match = window.location.hash.match(/^#writing\/([a-z0-9-]+)$/i);
-  if (match && POSTS[match[1]]) {
-    openNoteModal(match[1], false);
-  }
-}
-
-window.addEventListener('hashchange', handleWritingDeepLink);
-handleWritingDeepLink();
-
-// Interactive Resume Modal
+// Interactive Resume Modal (Available from every page)
 function openResumeModal() {
   openModal(
     'Curriculum Vitae · Print Ready',
@@ -486,19 +425,31 @@ function openResumeModal() {
   }
 }
 
-['open-resume-nav', 'open-resume-hero', 'open-resume-sidebar'].forEach((id) => {
-  const el = document.getElementById(id);
-  if (el) el.addEventListener('click', openResumeModal);
-});
-
-const mobileResumeBtn = document.getElementById('open-resume-mobile');
-if (mobileResumeBtn) {
-  mobileResumeBtn.addEventListener('click', (e) => {
-    e.preventDefault();
+document.querySelectorAll('[data-open-resume]').forEach((el) => {
+  el.addEventListener('click', (e) => {
+    if (el.tagName === 'A') e.preventDefault();
     closeMobileNav();
     openResumeModal();
   });
-}
+});
+
+// ------------------------------------------------------------------------
+// Copy Page URL Button (Standalone Essay Pages)
+// ------------------------------------------------------------------------
+document.querySelectorAll('[data-copy-url]').forEach((btn) => {
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+    } catch {
+      // Ignore if clipboard blocked
+    }
+    const prev = btn.textContent;
+    btn.textContent = 'Link copied';
+    setTimeout(() => {
+      btn.textContent = prev;
+    }, 2000);
+  });
+});
 
 // ------------------------------------------------------------------------
 // Mobile Menu Drawer
@@ -507,6 +458,7 @@ const mobileMenuBtn = document.getElementById('mobile-menu-btn');
 const mobileNav = document.getElementById('mobile-nav');
 
 function closeMobileNav() {
+  if (!mobileNav || !mobileMenuBtn) return;
   mobileNav.classList.remove('open');
   mobileMenuBtn.setAttribute('aria-expanded', 'false');
 }
@@ -517,35 +469,16 @@ if (mobileMenuBtn && mobileNav) {
     mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
   });
 
-  mobileNav.querySelectorAll('a[href^="#"]').forEach((link) => {
-    link.addEventListener('click', closeMobileNav);
-  });
-}
-
-// ------------------------------------------------------------------------
-// Scroll-Spy Navigation & Subtle Reveal Observer
-// ------------------------------------------------------------------------
-const navLinks = document.querySelectorAll('#desktop-nav a[href^="#"]');
-const sections = Array.from(navLinks)
-  .map((link) => document.querySelector(link.getAttribute('href')))
-  .filter(Boolean);
-
-function updateActiveNav() {
-  const scrollPos = window.scrollY + 140;
-  let currentId = '';
-  for (const sec of sections) {
-    if (sec.offsetTop <= scrollPos) {
-      currentId = sec.id;
+  mobileNav.querySelectorAll('a').forEach((link) => {
+    if (!link.hasAttribute('data-open-resume')) {
+      link.addEventListener('click', closeMobileNav);
     }
-  }
-  navLinks.forEach((link) => {
-    link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
   });
 }
 
-window.addEventListener('scroll', updateActiveNav, { passive: true });
-updateActiveNav();
-
+// ------------------------------------------------------------------------
+// Subtle Reveal Observer
+// ------------------------------------------------------------------------
 const revealEls = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(
@@ -557,7 +490,7 @@ if ('IntersectionObserver' in window) {
         }
       });
     },
-    { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+    { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
   );
   revealEls.forEach((el) => observer.observe(el));
 } else {
