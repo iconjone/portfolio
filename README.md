@@ -2,29 +2,33 @@
 
 Personal portfolio website for **Jonathan Samuel** — Principal Software Engineer, Applied AI at Dell Technologies.
 
+## Stack
+
+- **Tailwind CSS v4** (`@tailwindcss/vite` + `@theme` design tokens in `src/style.css`)
+- **Vite 6** for fast local HMR and production bundling
+- **GitHub Actions → GitHub Pages** automated build & deploy pipeline (`.github/workflows/deploy.yml`)
+
 ## Features
 
-- Dark architectural design system built with semantic HTML, Vanilla CSS, and Vanilla JavaScript (zero build-step dependencies).
+- Dark architectural design system ("Silicon to Service").
 - Interactive **Silicon-to-Service** architecture explorer.
 - Filterable **Selected Work** showcase with bespoke inline SVG technical schematics and full case-study modals.
 - **Experience Timeline**, **Patents & Recognition** (3 granted + 20+ pending), **Engineering Notes** reader modal, **Interactive Print-Ready Resume**, and Contact section.
 
-## Local Preview
+## Development
 
 ```bash
-python3 -m http.server 8000
+npm install
+npm run dev
 ```
 
-## Deployment (GitHub Pages + Porkbun Custom Domain)
+## Production Build & Preview
 
-This repository is configured with a `CNAME` file pointing to `jonathansamuel.dev`.
+```bash
+npm run build
+npm run preview
+```
 
-### Required DNS Records on Porkbun (`jonathansamuel.dev`)
+## Deployment
 
-| Type  | Host  | Answer              |
-|-------|-------|---------------------|
-| A     | `@`   | `185.199.108.153`   |
-| A     | `@`   | `185.199.109.153`   |
-| A     | `@`   | `185.199.110.153`   |
-| A     | `@`   | `185.199.111.153`   |
-| CNAME | `www` | `iconjone.github.io`|
+Pushing to `main` triggers `.github/workflows/deploy.yml`, which builds `dist/` (including `public/CNAME` for `jonathansamuel.dev`) and deploys directly to GitHub Pages.
