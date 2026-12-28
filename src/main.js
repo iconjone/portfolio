@@ -201,21 +201,59 @@ const PROJECTS = {
     ]
   },
   'rogo-fit': {
-    eyebrow: 'Hardware Startup · Founder · 2022–2025',
-    title: 'Rogo Fit — AI-Powered Fitness Tracker',
+    eyebrow: 'Founder · Hardware Startup · rogo.fit (2022–2025)',
+    title: 'Rogo Fit — Smart Gyms Anywhere',
     summary:
-      'Founded a hardware startup from scratch — owning custom PCB design, embedded firmware, mechanical enclosure iteration, mobile software, and cross-functional team leadership.',
+      'Founded a hardware startup retrofitting AI-powered workout tracking and real-time guidance onto any gym equipment — owning custom PCB design, embedded firmware, mechanical enclosure iteration, iOS/React Native software, and team leadership.',
     challenge:
-      'Building a physical AI-enabled wearable requires tight vertical integration: power-constrained embedded sensing, reliable wireless synchronization, ergonomic industrial design, and an intuitive mobile companion app.',
+      'Turning arbitrary dumbbells, barbells, cable machines, and bodyweight stations into smart equipment requires an ultra-compact, rugged clip-on sensor with accurate multi-axis kinematics, millimeter-level displacement sensing, reliable BLE telemetry, and an intuitive workout coaching interface.',
     architecture: [
-      'Designed custom PCB layouts and schematic architectures tailored for compact wearable form factors and sensor fidelity.',
-      'Developed low-level embedded firmware for sensor acquisition, power management, and wireless telemetry streaming.',
-      'Built the companion React Native mobile application to surface real-time AI-driven workout insights.',
-      'Led a multidisciplinary team of engineers, industrial designers, and marketers through prototyping, user testing, and go-to-market execution.'
+      'Custom Hardware & PCB (Rogo V2.0): Designed an ultra-compact custom Altium PCB built around an ESP32-PICO-V3-02 wireless SiP with 2.4 GHz SMD chip antenna, ST VL53L1CX 4m Time-of-Flight laser ranging sensor, Bosch BMI160 6-axis IMU + BMM150 magnetometer (9-DOF motion fusion), USB-C Li-Ion charging (TP4056 + protection), and dual WS2812B status LEDs.',
+      'Enclosure & Industrial Design: Iterated through 10+ 3D-printed and molded clip-on enclosure revisions engineered to clamp securely across varied dumbbell/barbell handles with a recessed optical window for the ToF sensor.',
+      'Embedded Firmware & Mobile App: Built low-level C/C++ sensor fusion and BLE streaming firmware paired with a shipped iOS / React Native app surfacing live rep counting, bar velocity (m/s), range-of-motion waveforms, and power output analytics.',
+      'Founder Leadership: Led engineers, industrial designers, and marketers through hardware prototyping, gym pilot testing, and App Store launch.'
     ],
     impact:
-      'Took an original hardware concept end-to-end from blank schematic to functioning wearable product and mobile ecosystem.',
-    stack: ['PCB Design', 'Embedded C/C++', 'Firmware', 'Enclosure Prototyping', 'React Native', 'AI Telemetry']
+      'Took an original hardware concept end-to-end from blank schematic to fabricated V2 PCBs, custom clip-on enclosures, rogo.fit web presence, and a live Apple App Store release.',
+    links: [
+      { label: 'Visit rogo.fit', url: 'https://rogo.fit', primary: true },
+      { label: 'Download on App Store', url: 'https://apps.apple.com/us/app/rogo-fit/id1672924915' }
+    ],
+    stack: ['Altium PCB', 'ESP32-PICO', 'VL53L1CX ToF', 'BMI160 / BMM150', 'Embedded C/C++', 'React Native', 'Enclosure CAD'],
+    gallery: [
+      {
+        src: '/images/rogo/dumbbell-hero.webp',
+        label: 'Equipment Mount',
+        title: 'Rogo Fit — Universal Gym Equipment Retrofit',
+        caption:
+          'Clips directly onto dumbbells, barbells, cable stacks, or gym machines to capture rep velocity, range of motion, and power output in real time.',
+        alt: 'Rogo Fit matte-black hardware sensor clipped onto a gym dumbbell handle'
+      },
+      {
+        src: '/images/rogo/pcb-v2.webp',
+        label: 'Rogo V2.0 PCB',
+        title: 'Custom PCB — Rogo V2.0 Fabrication Render',
+        caption:
+          'Rendered directly from the Rogo V2.0 Altium Gerbers: ESP32-PICO-V3-02 MCU, central VL53L1CX Time-of-Flight optical sensor, BMI160 6-axis IMU, BMM150 magnetometer, dual WS2812B LEDs, 2.4 GHz chip antenna, and exposed ENIG gold logo.',
+        alt: 'Rogo V2.0 custom PCB Gerber render showing ESP32 MCU, ToF laser sensor, IMU, magnetometer, and gold Rogo logo'
+      },
+      {
+        src: '/images/rogo/device-render.webp',
+        label: 'Enclosure CAD',
+        title: 'Custom Clip-On Enclosure & Optical Aperture',
+        caption:
+          'Industrial enclosure render featuring the recessed center Time-of-Flight optical window, dual status LED ports, ribbed flexible clamp, and embossed Rogo mark.',
+        alt: '3D studio render of the matte-black Rogo Fit clip-on hardware enclosure'
+      },
+      {
+        src: '/images/rogo/app-screens.webp',
+        label: 'iOS App',
+        title: 'Rogo Fit iOS App — Live Rep, ROM & Power Telemetry',
+        caption:
+          'Shipped App Store companion app displaying real-time set/rep tracking, lift velocity (m/s), Range of Motion curves, and Power progression across exercises.',
+        alt: 'Rogo Fit iOS App Store screenshots showing Bench Press tracking, Range of Motion graphs, Power stats, and velocity gauge'
+      }
+    ]
   },
   'zoom-utils': {
     eyebrow: 'Consumer Software · Browser Extension · 10,000+ Users',
