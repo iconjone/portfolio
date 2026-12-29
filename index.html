@@ -198,52 +198,227 @@
       </div>
     </section>
 
-    <!-- Architecture: Interactive Applied AI Control Plane Strip -->
+    <!-- Gallery Shelf: Hardware, Apps & Custom Agent Harness Visuals -->
+    <section id="gallery-shelf" class="py-16 border-b border-line-subtle space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <div class="eyebrow">Visual Highlights · Click any frame to inspect</div>
+          <h2 class="m-0 mt-1 text-2xl md:text-3xl font-bold tracking-tight text-ink">Custom agent harnesses, silicon, and shipped products.</h2>
+        </div>
+        <a href="/projects/" class="font-mono text-xs text-primary hover:underline shrink-0">All 6 projects &rarr;</a>
+      </div>
+
+      <!-- Row 1: Asymmetric 7 + 5 — Custom Agent Harness Hero Visual + Floating Rogo Fit Cutout -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+        <figure
+          class="md:col-span-7 pop-card reveal-pop cursor-pointer m-0 group"
+          data-project="applied-ai-platform"
+          tabindex="0"
+          role="button"
+          aria-label="Inspect Custom Agent Harness and Applied AI Platform architecture case study"
+        >
+          <div class="pop-media squircle min-h-[280px] sm:h-[312px] bg-[#090b10] border border-line-subtle p-4 sm:p-5 flex flex-col justify-between text-[#f4f4f5]">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 font-mono text-[0.68rem] uppercase tracking-wider text-[#60a5fa] font-semibold">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#34d399]" aria-hidden="true"></span>
+                <span>Custom Agent Harness · Built From Scratch</span>
+              </div>
+              <span class="font-mono text-[0.66rem] px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[#a1a1aa]">Two-Plane Architecture</span>
+            </div>
+
+            <!-- Crisp Embedded Two-Plane + Custom Harness Visual -->
+            <div class="my-2.5 flex flex-col gap-1.5 text-[0.68rem] font-mono">
+              <!-- Control Plane -->
+              <div class="rounded-lg bg-[#111520] border border-[#60a5fa]/35 px-3 py-2">
+                <div class="flex items-center justify-between text-[0.63rem] uppercase tracking-wider text-[#60a5fa] mb-1.5">
+                  <span>Control Plane</span>
+                  <span class="text-[#94a3b8]">Web · CLI · IDE · MCP / A2A / ACP</span>
+                </div>
+                <div class="flex flex-wrap gap-1">
+                  <span class="px-1.5 py-0.5 rounded bg-[#2563eb]/25 border border-[#60a5fa]/40 text-[#bfdbfe]">Job Scheduler</span>
+                  <span class="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#e4e4e7]">Pod Mesh</span>
+                  <span class="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#e4e4e7]">Redis + Postgres</span>
+                  <span class="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#e4e4e7]">Eval Engine</span>
+                  <span class="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#e4e4e7]">RL Router</span>
+                </div>
+              </div>
+
+              <!-- Wire connector -->
+              <div class="flex items-center justify-center gap-2 text-[0.62rem] text-[#93c5fd]">
+                <span class="h-px flex-1 bg-white/10"></span>
+                <span class="px-2 py-0.5 rounded-full bg-[#2563eb]/20 border border-[#60a5fa]/30">Typed WebSocket Wire · wss:// (workers dial out)</span>
+                <span class="h-px flex-1 bg-white/10"></span>
+              </div>
+
+              <!-- Execution Plane: Custom Native Harness -->
+              <div class="rounded-lg bg-[#0f1716] border border-[#34d399]/35 px-3 py-2">
+                <div class="flex items-center justify-between text-[0.63rem] uppercase tracking-wider text-[#34d399] mb-1.5">
+                  <span>Execution Plane · Custom Native Agent Harness</span>
+                  <span class="text-[#94a3b8]">1 Job Pod + 1 Durable PVC</span>
+                </div>
+                <div class="flex flex-wrap gap-1">
+                  <span class="px-1.5 py-0.5 rounded bg-[#10b981]/20 border border-[#34d399]/35 text-[#a7f3d0]">600-Turn Loop</span>
+                  <span class="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#e4e4e7]">Parallel Tools</span>
+                  <span class="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#e4e4e7]">2-Tier Context + File Ledger</span>
+                  <span class="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#e4e4e7]">Loop Guards</span>
+                  <span class="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[#e4e4e7]">Hot &rarr; Warm &rarr; Cold Snapshots</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-white/10 font-mono text-[0.66rem] text-[#a1a1aa]">
+              <span>Frontier LLMs · Local NPU SLMs · K8s Sandboxes</span>
+              <span class="text-[#60a5fa] group-hover:underline">Inspect architecture &rarr;</span>
+            </div>
+          </div>
+          <figcaption class="mt-2.5 flex items-baseline justify-between gap-3 px-1">
+            <span class="text-sm font-semibold text-ink group-hover:text-primary transition-colors">Applied AI Platform &amp; Custom Agent Harness</span>
+            <span class="font-mono text-xs text-ink-muted tabular-nums">Dell · Tech Lead · 2026–Present</span>
+          </figcaption>
+        </figure>
+
+        <figure
+          class="md:col-span-5 pop-card reveal-pop cursor-zoom-in m-0 group"
+          data-zoom-src="/images/rogo/device-render.webp"
+          data-zoom-title="Rogo Fit — Custom Clip-On Hardware"
+          data-zoom-caption="Universal AI workout sensor engineered from scratch: recessed VL53L1CX ToF laser window, dual WS2812B LEDs, 9-DOF IMU, and flexible equipment clamp."
+          data-zoom-project="rogo-fit"
+        >
+          <div class="pop-media squircle visual-frame-neutral h-[280px] sm:h-[312px] relative flex items-center justify-center p-6">
+            <div class="ground-shadow" aria-hidden="true"></div>
+            <img
+              src="/images/rogo/device-cutout.webp"
+              alt="Rogo Fit matte-black clip-on AI workout sensor hardware render"
+              loading="eager"
+              decoding="async"
+              class="cutout-img max-h-[224px] w-auto object-contain relative z-10"
+            />
+          </div>
+          <figcaption class="mt-2.5 flex items-baseline justify-between gap-3 px-1">
+            <span class="text-sm font-semibold text-ink group-hover:text-primary transition-colors">Rogo Fit Hardware</span>
+            <span class="font-mono text-xs text-ink-muted">Founder · rogo.fit · ESP32 + ToF</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Row 2: Asymmetric 5 + 4 + 3 — HERE iOS Panorama + Vibin 4-Layer PCB + Zoom Utils -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 pt-1">
+        <figure
+          class="md:col-span-5 pop-card reveal-pop cursor-zoom-in m-0 group"
+          data-zoom-src="/images/here/panorama.webp"
+          data-zoom-title="HERE — I WAS HERE. (iwashere.now)"
+          data-zoom-caption="Physical-world social graph shipped live on the iOS App Store: Secure Enclave Signets, NFC/QR Nodes, and 30m PostGIS presence locks."
+          data-zoom-project="i-was-here"
+        >
+          <div class="pop-media squircle photo-frame h-[220px] bg-[#0b0d12] border border-line-subtle">
+            <img
+              src="/images/here/panorama.webp"
+              alt="HERE — I WAS HERE. iOS App Store screens showing NFC/QR Lens, Geodetic Lock Index, radial Aperture, and 3D Node compass"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover object-center"
+            />
+          </div>
+          <figcaption class="mt-2.5 flex items-baseline justify-between gap-2 px-1">
+            <span class="text-sm font-semibold text-ink group-hover:text-primary transition-colors">HERE — I WAS HERE.</span>
+            <span class="font-mono text-xs text-ink-muted">iOS App Store · 2026</span>
+          </figcaption>
+        </figure>
+
+        <figure
+          class="md:col-span-4 pop-card reveal-pop cursor-zoom-in m-0 group"
+          data-zoom-src="/images/vibin/pcb-top.webp"
+          data-zoom-title="Vibin — Custom 4-Layer Haptic DSP PCB"
+          data-zoom-caption="Rendered directly from the 4-layer Altium Gerbers: ADAU1452 audio DSP, triple Class-D amplifiers, and 6 tactile transducer zones."
+          data-zoom-project="vibin-capstone"
+        >
+          <div class="pop-media squircle photo-frame h-[220px] bg-[#0b0d12] border border-line-subtle">
+            <img
+              src="/images/vibin/pcb-top.webp"
+              alt="Vibin custom 4-layer PCB Gerber render with ADAU1452 DSP and Class-D amplifiers"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover object-center"
+            />
+          </div>
+          <figcaption class="mt-2.5 flex items-baseline justify-between gap-2 px-1">
+            <span class="text-sm font-semibold text-ink group-hover:text-primary transition-colors">Vibin 4-Layer PCB</span>
+            <span class="font-mono text-xs text-ink-muted">ADAU1452 DSP</span>
+          </figcaption>
+        </figure>
+
+        <figure
+          class="md:col-span-3 pop-card reveal-pop cursor-zoom-in m-0 group"
+          data-zoom-src="/images/zoomutils/schedule-notify.webp"
+          data-zoom-title="Zoom Utils — 10,000+ Active Users"
+          data-zoom-caption="Cross-browser WebExtension (Chrome, Firefox, Edge) for recurring schedules, in-page Zoom link detection, and hands-free auto-join."
+          data-zoom-project="zoom-utils"
+        >
+          <div class="pop-media squircle photo-frame h-[220px] visual-frame-neutral">
+            <img
+              src="/images/zoomutils/schedule-notify.webp"
+              alt="Zoom Utils browser extension recurring schedule and notification interface"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover object-center"
+            />
+          </div>
+          <figcaption class="mt-2.5 flex items-baseline justify-between gap-2 px-1">
+            <span class="text-sm font-semibold text-ink group-hover:text-primary transition-colors">Zoom Utils</span>
+            <span class="font-mono text-xs text-ink-muted">10k+ Users</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Architecture: Interactive Applied AI Control Plane & Custom Harness Strip -->
     <section id="architecture" class="py-16 border-b border-line-subtle">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
-          <div class="eyebrow">Architecture · Click stage</div>
+          <div class="eyebrow">Custom Agent Harness · Click stage</div>
           <h2 class="m-0 mt-1 text-2xl md:text-3xl font-bold tracking-tight text-ink">Applied AI Control Plane</h2>
         </div>
-        <div class="font-mono text-xs text-ink-muted tabular-nums">Dell Technologies · 2026–Present</div>
+        <button type="button" class="font-mono text-xs text-primary hover:underline cursor-pointer self-start sm:self-end" data-project="applied-ai-platform">
+          Open full architecture diagrams &rarr;
+        </button>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-4 surface-panel rounded-xl overflow-hidden divide-y md:divide-y-0 md:divide-x divide-line-subtle" role="tablist" aria-label="Control plane stages">
+      <div class="grid grid-cols-1 md:grid-cols-4 surface-panel rounded-xl overflow-hidden divide-y md:divide-y-0 md:divide-x divide-line-subtle" role="tablist" aria-label="Control plane and harness stages">
         <button type="button" role="tab" aria-selected="true" data-node="ingress" class="arch-btn active">
-          <div class="arch-stage-label">Ingress</div>
-          <div class="text-base font-semibold text-ink mt-1.5">Web · CLI · IDE · ACP</div>
-          <div class="text-xs text-ink-muted mt-1">Unified multi-surface protocol.</div>
+          <div class="arch-stage-label">Control Plane</div>
+          <div class="text-base font-semibold text-ink mt-1.5">Dispatch &amp; Pod Mesh</div>
+          <div class="text-xs text-ink-muted mt-1">HPA pods, Redis, label routing.</div>
         </button>
 
         <button type="button" role="tab" aria-selected="false" data-node="control" class="arch-btn">
-          <div class="arch-stage-label">Control Plane</div>
-          <div class="text-base font-semibold text-ink mt-1.5">Harness &amp; RL Router</div>
-          <div class="text-xs text-ink-muted mt-1">Cost, latency &amp; quality routing.</div>
+          <div class="arch-stage-label">Custom Harness</div>
+          <div class="text-base font-semibold text-ink mt-1.5">600-Turn Agent Loop</div>
+          <div class="text-xs text-ink-muted mt-1">Parallel tools, guards &amp; redaction.</div>
         </button>
 
         <button type="button" role="tab" aria-selected="false" data-node="exec" class="arch-btn">
-          <div class="arch-stage-label">Execution</div>
-          <div class="text-base font-semibold text-ink mt-1.5">LLMs · K8s · NPU</div>
-          <div class="text-xs text-ink-muted mt-1">Sandboxed tools &amp; local SLMs.</div>
+          <div class="arch-stage-label">Context &amp; Disk</div>
+          <div class="text-base font-semibold text-ink mt-1.5">File Ledger &amp; PVCs</div>
+          <div class="text-xs text-ink-muted mt-1">2-tier compaction &amp; snapshots.</div>
         </button>
 
         <button type="button" role="tab" aria-selected="false" data-node="evals" class="arch-btn">
-          <div class="arch-stage-label">Feedback</div>
-          <div class="text-base font-semibold text-ink mt-1.5">Benchmark Evals</div>
-          <div class="text-xs text-ink-muted mt-1">Continuous RL policy tuning.</div>
+          <div class="arch-stage-label">Eval Engine</div>
+          <div class="text-base font-semibold text-ink mt-1.5">Real-Harness Evals</div>
+          <div class="text-xs text-ink-muted mt-1">Terminal-Bench waves &amp; RL tuning.</div>
         </button>
       </div>
 
       <div class="mt-4 px-5 py-4 rounded-xl surface-panel flex flex-col sm:flex-row sm:items-center justify-between gap-3" aria-live="polite">
         <div>
-          <div id="arch-title" class="text-sm font-semibold text-ink">Multi-Surface Ingress (Web · CLI · IDE · ACP)</div>
-          <p id="arch-desc" class="m-0 text-xs text-ink-muted mt-0.5">Normalizes streaming tool calls, context state, and permissions across every client surface.</p>
+          <div id="arch-title" class="text-sm font-semibold text-ink">Two-Plane Control &amp; Label-Aware Scheduling</div>
+          <p id="arch-desc" class="m-0 text-xs text-ink-muted mt-0.5">Multi-pod backend backed by a pod mesh, Redis backplane, and Postgres queue — workers dial out over a typed WebSocket protocol with refusal backoff and node-affinity pins.</p>
         </div>
-        <span id="arch-badge" class="chip-emerald self-start sm:self-center shrink-0">ACP / A2A Compliant</span>
+        <span id="arch-badge" class="chip-emerald self-start sm:self-center shrink-0">3–8 HPA Pods · Zero Hot Loops</span>
       </div>
     </section>
 
-    <!-- Selected Work: Open Editorial Index -->
+    <!-- Selected Work: Open Visual Editorial Index -->
     <section id="work" class="py-16 border-b border-line-subtle">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
@@ -260,85 +435,140 @@
       </div>
 
       <div class="divide-y divide-line-subtle border-t border-b border-line-subtle" id="home-work-rows">
-        <div class="work-row editorial-row py-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-center px-3 -mx-3 rounded-lg cursor-pointer" data-category="ai" data-project="applied-ai-platform" tabindex="0" role="button" aria-label="Inspect Applied AI Orchestration Platform case study">
-          <div class="md:col-span-4">
+        <div class="work-row editorial-row py-5 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-5 items-center px-3 -mx-3 rounded-xl cursor-pointer" data-category="ai" data-project="applied-ai-platform" tabindex="0" role="button" aria-label="Inspect Applied AI Orchestration Platform case study">
+          <div class="md:col-span-2">
+            <div class="row-thumb h-[74px] bg-[#090b10] p-2 flex items-center justify-center" aria-hidden="true">
+              <svg class="w-full h-full" viewBox="0 0 180 72" fill="none">
+                <rect x="4" y="16" width="44" height="40" rx="6" fill="#131824" stroke="rgba(255,255,255,0.18)"/>
+                <text x="26" y="34" text-anchor="middle" fill="#93c5fd" font-family="monospace" font-size="6.5">CONTROL</text>
+                <text x="26" y="45" text-anchor="middle" fill="#e4e4e7" font-family="monospace" font-size="6">Mesh·K8s</text>
+                <rect x="61" y="9" width="60" height="54" rx="7" fill="#111b19" stroke="#34d399" stroke-width="1.3"/>
+                <text x="91" y="29" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="6">CUSTOM</text>
+                <text x="91" y="42" text-anchor="middle" fill="#fafafa" font-family="sans-serif" font-size="8" font-weight="600">Harness</text>
+                <text x="91" y="54" text-anchor="middle" fill="#a1a1aa" font-family="monospace" font-size="5.5">600t · PVC</text>
+                <rect x="134" y="9" width="42" height="23" rx="5" fill="#131824" stroke="rgba(96,165,250,0.45)"/>
+                <text x="155" y="23" text-anchor="middle" fill="#93c5fd" font-family="monospace" font-size="6.5">RL LLMs</text>
+                <rect x="134" y="40" width="42" height="23" rx="5" fill="#131824" stroke="rgba(52,211,153,0.45)"/>
+                <text x="155" y="54" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="6.5">Evals</text>
+                <path d="M48 36 H61 M121 36 H128 V21 H134 M121 36 H128 V51 H134" stroke="rgba(255,255,255,0.3)" stroke-width="1.2"/>
+              </svg>
+            </div>
+          </div>
+          <div class="md:col-span-3">
             <div class="text-base font-semibold text-ink">Applied AI Orchestration Platform</div>
             <div class="font-mono text-xs text-ink-muted mt-0.5 tabular-nums">Dell · Tech Lead · 2026–Present</div>
           </div>
           <div class="md:col-span-5 text-sm text-ink-muted">
-            Enterprise agentic control plane with custom harnesses, K8s sandboxes, and RL model routing.
+            Two-plane control plane &amp; custom 600-turn agent harness with 2-tier context compaction, K8s PVCs, RL routing, and real-harness evals.
           </div>
-          <div class="md:col-span-3 flex items-center md:justify-end gap-2">
-            <span class="chip-primary">Flagship</span>
+          <div class="md:col-span-2 flex items-center md:justify-end gap-2">
+            <span class="chip-primary">Custom Harness</span>
             <span class="text-sm font-medium text-ink">&rarr;</span>
           </div>
         </div>
 
-        <div class="work-row editorial-row py-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-center px-3 -mx-3 rounded-lg cursor-pointer" data-category="ai" data-project="dell-pro-ai-studio" tabindex="0" role="button" aria-label="Inspect Dell Pro AI Studio case study">
-          <div class="md:col-span-4">
+        <div class="work-row editorial-row py-5 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-5 items-center px-3 -mx-3 rounded-xl cursor-pointer" data-category="ai" data-project="dell-pro-ai-studio" tabindex="0" role="button" aria-label="Inspect Dell Pro AI Studio case study">
+          <div class="md:col-span-2">
+            <div class="row-thumb h-[74px] bg-[#090b10] p-2 flex items-center justify-center" aria-hidden="true">
+              <svg class="w-full h-full" viewBox="0 0 180 72" fill="none">
+                <rect x="6" y="18" width="46" height="36" rx="6" fill="#131824" stroke="rgba(96,165,250,0.45)"/>
+                <text x="29" y="34" text-anchor="middle" fill="#60a5fa" font-family="monospace" font-size="6.5">BERT</text>
+                <text x="29" y="45" text-anchor="middle" fill="#e4e4e7" font-family="monospace" font-size="6">Router</text>
+                <rect x="66" y="12" width="54" height="48" rx="7" fill="#111b19" stroke="#34d399" stroke-width="1.3"/>
+                <text x="93" y="32" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="6">NPU SILICON</text>
+                <text x="93" y="46" text-anchor="middle" fill="#fafafa" font-family="sans-serif" font-size="8" font-weight="600">Local LLM</text>
+                <rect x="134" y="14" width="40" height="19" rx="5" fill="#131824" stroke="rgba(255,255,255,0.18)"/>
+                <text x="154" y="26" text-anchor="middle" fill="#e4e4e7" font-family="monospace" font-size="6">Self-Heal</text>
+                <rect x="134" y="39" width="40" height="19" rx="5" fill="#131824" stroke="rgba(255,255,255,0.18)"/>
+                <text x="154" y="51" text-anchor="middle" fill="#e4e4e7" font-family="monospace" font-size="6">Auto-SCA</text>
+                <path d="M52 36 H66 M120 36 H127 V23 H134 M120 36 H127 V48 H134" stroke="rgba(255,255,255,0.3)" stroke-width="1.2"/>
+              </svg>
+            </div>
+          </div>
+          <div class="md:col-span-3">
             <div class="text-base font-semibold text-ink">Dell Pro AI Studio &amp; Agents</div>
             <div class="font-mono text-xs text-ink-muted mt-0.5 tabular-nums">Dell · Gen AI · 2023–2026</div>
           </div>
           <div class="md:col-span-5 text-sm text-ink-muted">
             On-device NPU LLM server, BERT smart routing, self-healing PCs, and automated SCA remediation.
           </div>
-          <div class="md:col-span-3 flex items-center md:justify-end gap-2">
+          <div class="md:col-span-2 flex items-center md:justify-end gap-2">
             <span class="chip-mini">NPU Inference</span>
             <span class="text-sm font-medium text-ink">&rarr;</span>
           </div>
         </div>
 
-        <div class="work-row editorial-row py-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-center px-3 -mx-3 rounded-lg cursor-pointer" data-category="web" data-project="i-was-here" tabindex="0" role="button" aria-label="Inspect HERE — I WAS HERE. case study">
-          <div class="md:col-span-4">
+        <div class="work-row editorial-row py-5 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-5 items-center px-3 -mx-3 rounded-xl cursor-pointer" data-category="web" data-project="i-was-here" tabindex="0" role="button" aria-label="Inspect HERE — I WAS HERE. case study">
+          <div class="md:col-span-2">
+            <div class="row-thumb h-[74px] bg-[#0b0d12]">
+              <img src="/images/here/panorama.webp" alt="HERE iOS app preview" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" />
+            </div>
+          </div>
+          <div class="md:col-span-3">
             <div class="text-base font-semibold text-ink">HERE — I WAS HERE.</div>
             <div class="font-mono text-xs text-ink-muted mt-0.5 tabular-nums">iOS App Store · iwashere.now · 2026</div>
           </div>
           <div class="md:col-span-5 text-sm text-ink-muted">
             Physical-world social graph with accountless Secure Enclave Signets, NFC/QR Nodes, and 30m PostGIS locks.
           </div>
-          <div class="md:col-span-3 flex items-center md:justify-end gap-2">
+          <div class="md:col-span-2 flex items-center md:justify-end gap-2">
             <span class="chip-mini">iOS · NFC/QR</span>
             <span class="text-sm font-medium text-ink">&rarr;</span>
           </div>
         </div>
 
-        <div class="work-row editorial-row py-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-center px-3 -mx-3 rounded-lg cursor-pointer" data-category="hardware" data-project="rogo-fit" tabindex="0" role="button" aria-label="Inspect Rogo Fit case study">
-          <div class="md:col-span-4">
+        <div class="work-row editorial-row py-5 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-5 items-center px-3 -mx-3 rounded-xl cursor-pointer" data-category="hardware" data-project="rogo-fit" tabindex="0" role="button" aria-label="Inspect Rogo Fit case study">
+          <div class="md:col-span-2">
+            <div class="row-thumb h-[74px] bg-[#0b0d12]">
+              <img src="/images/rogo/pcb-v2.webp" alt="Rogo Fit V2.0 custom PCB preview" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" />
+            </div>
+          </div>
+          <div class="md:col-span-3">
             <div class="text-base font-semibold text-ink">Rogo Fit — Smart Gyms Anywhere</div>
             <div class="font-mono text-xs text-ink-muted mt-0.5 tabular-nums">Founder · rogo.fit · 2022–2025</div>
           </div>
           <div class="md:col-span-5 text-sm text-ink-muted">
             Hardware startup from blank schematic to custom ESP32 + ToF/9-DOF PCB, clip-on enclosure, and iOS app.
           </div>
-          <div class="md:col-span-3 flex items-center md:justify-end gap-2">
+          <div class="md:col-span-2 flex items-center md:justify-end gap-2">
             <span class="chip-mini">Custom PCB</span>
             <span class="text-sm font-medium text-ink">&rarr;</span>
           </div>
         </div>
 
-        <div class="work-row editorial-row py-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-center px-3 -mx-3 rounded-lg cursor-pointer" data-category="web" data-project="zoom-utils" tabindex="0" role="button" aria-label="Inspect Zoom Utils case study">
-          <div class="md:col-span-4">
+        <div class="work-row editorial-row py-5 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-5 items-center px-3 -mx-3 rounded-xl cursor-pointer" data-category="web" data-project="zoom-utils" tabindex="0" role="button" aria-label="Inspect Zoom Utils case study">
+          <div class="md:col-span-2">
+            <div class="row-thumb h-[74px] visual-frame-neutral">
+              <img src="/images/zoomutils/schedule-notify.webp" alt="Zoom Utils extension preview" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" />
+            </div>
+          </div>
+          <div class="md:col-span-3">
             <div class="text-base font-semibold text-ink">Zoom Utils Extension</div>
             <div class="font-mono text-xs text-ink-muted mt-0.5 tabular-nums">10,000+ Users · Chrome / Firefox / Edge</div>
           </div>
           <div class="md:col-span-5 text-sm text-ink-muted">
             Recurring class scheduler, in-page link detection, and hands-free auto-join scaled to 10,000+ users.
           </div>
-          <div class="md:col-span-3 flex items-center md:justify-end gap-2">
+          <div class="md:col-span-2 flex items-center md:justify-end gap-2">
             <span class="chip-mini">WebExtensions</span>
             <span class="text-sm font-medium text-ink">&rarr;</span>
           </div>
         </div>
 
-        <div class="work-row editorial-row py-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-center px-3 -mx-3 rounded-lg cursor-pointer" data-category="hardware" data-project="vibin-capstone" tabindex="0" role="button" aria-label="Inspect Vibin Capstone case study">
-          <div class="md:col-span-4">
+        <div class="work-row editorial-row py-5 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-5 items-center px-3 -mx-3 rounded-xl cursor-pointer" data-category="hardware" data-project="vibin-capstone" tabindex="0" role="button" aria-label="Inspect Vibin Capstone case study">
+          <div class="md:col-span-2">
+            <div class="row-thumb h-[74px] bg-[#0b0d12]">
+              <img src="/images/vibin/pcb-top.webp" alt="Vibin 4-layer DSP PCB preview" loading="lazy" decoding="async" class="w-full h-full object-cover object-center" />
+            </div>
+          </div>
+          <div class="md:col-span-3">
             <div class="text-base font-semibold text-ink">Vibin — Tactile Haptic Audio Chair</div>
             <div class="font-mono text-xs text-ink-muted mt-0.5">Texas A&amp;M Capstone · Hardware</div>
           </div>
           <div class="md:col-span-5 text-sm text-ink-muted">
             Custom 4-layer PCB, ADAU1452 DSP, triple Class-D amps, and 6 tactile transducers embedded into a chair.
           </div>
-          <div class="md:col-span-3 flex items-center md:justify-end gap-2">
+          <div class="md:col-span-2 flex items-center md:justify-end gap-2">
             <span class="chip-mini">4-Layer PCB</span>
             <span class="text-sm font-medium text-ink">&rarr;</span>
           </div>
@@ -465,6 +695,23 @@
         </button>
       </div>
       <div class="modal-body p-6 sm:p-8 overflow-y-auto text-ink-body leading-relaxed" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Clean Gallery Inline Zoom Lightbox -->
+  <div id="zoom-overlay" class="zoom-overlay" role="dialog" aria-modal="true" aria-labelledby="zoom-title">
+    <div class="zoom-inner max-w-4xl w-full flex flex-col items-center gap-4">
+      <div class="squircle max-h-[70vh] overflow-hidden shadow-2xl bg-[#0b0d12] border border-line-subtle">
+        <img id="zoom-img" src="" alt="" class="max-h-[70vh] max-w-full object-contain block" />
+      </div>
+      <div class="text-center max-w-xl space-y-1.5">
+        <div id="zoom-title" class="text-base font-semibold text-ink"></div>
+        <p id="zoom-caption" class="m-0 text-sm text-ink-muted leading-relaxed"></p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button type="button" id="zoom-open-case" class="btn-primary hidden">Open full case study &rarr;</button>
+          <span class="font-mono text-xs text-ink-muted">Click anywhere or press Esc to close</span>
+        </div>
+      </div>
     </div>
   </div>
 

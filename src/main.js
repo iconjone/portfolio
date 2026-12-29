@@ -103,21 +103,219 @@ const STACK_LAYERS = {
 // ------------------------------------------------------------------------
 const PROJECTS = {
   'applied-ai-platform': {
-    eyebrow: 'Enterprise AI Architecture · Dell Technologies · 2026–Present',
+    eyebrow: 'Enterprise AI Architecture · Custom Agent Harness · 2026–Present',
     title: 'Applied AI Orchestration Platform',
     summary:
-      "Tech Lead and architect of Dell's enterprise agentic AI orchestration platform — a multi-surface control plane and execution harness powering autonomous workflows across software engineering, board design, supply chain, finance, and legal.",
+      "Tech Lead and architect of Dell's enterprise agentic AI orchestration platform — built around a custom native agent execution harness, a two-plane Kubernetes control/execution architecture, 2-tier context compaction with a mechanical file ledger, and real-harness benchmark evaluations.",
     challenge:
-      'Enterprise agentic AI fails when teams rely on brittle single-loop prompt scripts with static model bindings and shared mutable hosts. Running autonomous engineering and operational jobs safely at scale requires resilient execution harnesses, isolated sandboxes, real-time streaming telemetry, adaptive model routing, and reproducible evaluations.',
+      'Production agentic AI breaks when teams rely on thin prompt wrappers, static model bindings, and ephemeral hosts that forget work on compaction or pod restarts. Long-running autonomous jobs need a real custom execution harness, deterministic guards, durable workspaces, label-aware cluster scheduling, and honest regression benchmarks.',
+    diagrams: [
+      {
+        label: '1. Two-Plane Platform',
+        title: 'Two-Plane Architecture — Control Plane & Custom Agent Harness',
+        caption:
+          'Workers dial out to the multi-pod control plane over a typed WebSocket wire protocol. Every Kubernetes job gets its own isolated pod and durable PVC workspace.',
+        html: `
+          <div class="grid grid-cols-3 gap-2.5 mb-3.5">
+            <div class="arch-stat-box">
+              <div class="text-base font-bold tracking-tight text-ink tabular-nums">3–8 Pods</div>
+              <div class="font-mono text-[0.65rem] text-ink-muted">Multi-mode backend (HPA)</div>
+            </div>
+            <div class="arch-stat-box">
+              <div class="text-base font-bold tracking-tight text-ink">1 Pod + 1 PVC</div>
+              <div class="font-mono text-[0.65rem] text-ink-muted">Per job, durable workspace</div>
+            </div>
+            <div class="arch-stat-box">
+              <div class="text-base font-bold tracking-tight text-ink tabular-nums">600 Turns</div>
+              <div class="font-mono text-[0.65rem] text-ink-muted">Ceiling per custom harness run</div>
+            </div>
+          </div>
+          <div class="arch-diagram">
+            <div class="arch-tier">
+              <div class="arch-tier-label"><span>Clients</span><span>Unified Multi-Surface Ingress</span></div>
+              <div class="arch-chip-row">
+                <span class="arch-svc">Web</span>
+                <span class="arch-svc">Mobile</span>
+                <span class="arch-svc">CLI</span>
+                <span class="arch-svc">IDE / Desktop</span>
+                <span class="arch-svc">Chat Bots</span>
+              </div>
+            </div>
+            <div class="arch-conn"><span class="arch-conn-line"></span><span class="arch-conn-tag">REST + WebSocket</span></div>
+            <div class="arch-tier arch-tier-cp">
+              <div class="arch-tier-label arch-tier-label-primary"><span>Control Plane</span><span>Multi-Pod Backend + Leader Election</span></div>
+              <div class="arch-chip-row mb-2">
+                <span class="arch-svc arch-svc-hl">Job Scheduler</span>
+                <span class="arch-svc">Auth / SSO</span>
+                <span class="arch-svc">Secrets</span>
+                <span class="arch-svc">Pulse Telemetry</span>
+                <span class="arch-svc">Eval Engine</span>
+                <span class="arch-svc">MCP / A2A / ACP</span>
+              </div>
+              <div class="arch-chip-row pt-2 border-t border-line-subtle">
+                <span class="arch-svc">Pod Mesh</span>
+                <span class="arch-svc">Redis Backplane</span>
+                <span class="arch-svc">PostgreSQL + Pooling</span>
+                <span class="arch-svc">Object Storage</span>
+              </div>
+            </div>
+            <div class="arch-conn arch-conn-primary"><span class="arch-conn-line"></span><span class="arch-conn-tag">Typed WebSocket Wire over wss:// (workers dial out)</span></div>
+            <div class="arch-tier arch-tier-ep">
+              <div class="arch-tier-label arch-tier-label-ok"><span>Execution Plane · Custom Native Agent Harness</span><span>Built From Scratch</span></div>
+              <div class="arch-chip-row mb-2.5">
+                <span class="arch-svc arch-svc-ok">Custom Agent Harness</span>
+                <span class="arch-svc">ACP Agent</span>
+                <span class="arch-svc">Docker / Container</span>
+                <span class="arch-svc">Kubernetes Exec</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div class="arch-pod-box"><strong class="text-ink">Job Pod A</strong><span class="text-ink-muted">Durable PVC</span><span class="text-primary">/workspace</span></div>
+                <div class="arch-pod-box"><strong class="text-ink">Job Pod B</strong><span class="text-ink-muted">Durable PVC</span><span class="text-primary">/workspace</span></div>
+                <div class="arch-pod-box border-dashed"><strong class="text-ink">...</strong><span class="text-ink-muted">1 pod + 1 PVC</span><span class="text-ink-muted">isolated per job</span></div>
+              </div>
+            </div>
+            <div class="arch-conn"><span class="arch-conn-line"></span><span class="arch-conn-tag">Streaming + Parallel Tool Calls + RL Model Router</span></div>
+            <div class="arch-tier">
+              <div class="arch-tier-label"><span>Model Providers</span><span>Cost, Latency &amp; Quality Optimized</span></div>
+              <div class="arch-chip-row">
+                <span class="arch-svc">Frontier Reasoning LLMs</span>
+                <span class="arch-svc">Domain-Specialized Models</span>
+                <span class="arch-svc">Local On-Device NPU SLMs</span>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        label: '2. Custom Harness Loop',
+        title: 'Custom Agent Harness — 600-Turn Loop & Mechanical Guards',
+        caption:
+          'Mode-agnostic native runtime: parallel tool execution, secret redaction before any pulse leaves the worker, background command parking, and deterministic completion gates.',
+        html: `
+          <div class="rounded-xl p-4 bg-canvas border border-line-subtle font-mono text-xs leading-relaxed text-ink overflow-x-auto mb-3.5">
+            <pre class="m-0"><code>while turn &lt; 600:
+  ingest pending input          # user messages, background completions
+  maybe compress context        # 2-tier prune + summary + file ledger
+  call LLM (retry + recovery)   # streaming pulse + per-provider size budget
+  if tool calls:  run in parallel, redact secrets, check completion gate
+  else:           mode hook: nudge | park (idle release) | wait for user
+  guards:         repetition (3/5/8), truncation (3x), schema repair</code></pre>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="arch-stat-box">
+              <div class="font-mono text-[0.68rem] uppercase text-primary font-semibold">Parallel Tools &amp; Redaction</div>
+              <p class="m-0 mt-1 text-ink-muted leading-relaxed">Tool calls in a single turn execute in parallel. Env secrets are mechanically scrubbed before any telemetry pulse leaves the worker.</p>
+            </div>
+            <div class="arch-stat-box">
+              <div class="font-mono text-[0.68rem] uppercase text-primary font-semibold">Background Park &amp; Idle Release</div>
+              <p class="m-0 mt-1 text-ink-muted leading-relaxed">Long builds park the loop instead of polling (preventing false repeat triggers). Idle compute releases while the PVC stays intact.</p>
+            </div>
+            <div class="arch-stat-box">
+              <div class="font-mono text-[0.68rem] uppercase text-emerald-ok font-semibold">Repetition &amp; Truncation Guards</div>
+              <p class="m-0 mt-1 text-ink-muted leading-relaxed">Escalates at 3 / 5 / 8 identical turns and aborts stuck loops early; 3 consecutive cut-offs fail cleanly rather than burning tokens.</p>
+            </div>
+            <div class="arch-stat-box">
+              <div class="font-mono text-[0.68rem] uppercase text-emerald-ok font-semibold">Required-Output Gate</div>
+              <p class="m-0 mt-1 text-ink-muted leading-relaxed">Validates declared deliverables on task completion, reporting all missing outputs at once before allowing the run to finish.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        label: '3. Context & Snapshots',
+        title: '2-Tier Context Management & Durable Workspace Lifecycle',
+        caption:
+          'Long-running jobs never lose file state across compactions or pod restarts: cluster annotations and a mechanical file ledger act as the source of truth.',
+        html: `
+          <div class="space-y-4">
+            <div class="arch-tier">
+              <div class="arch-tier-label arch-tier-label-primary"><span>Context Compaction Pipeline</span><span>Zero Model-Memory Reliance</span></div>
+              <div class="arch-flow mb-2.5">
+                <span class="arch-flow-step">Measure pressure (fresh + cached)</span>
+                <em class="arch-flow-arrow">&rarr;</em>
+                <span class="arch-flow-step is-warm">Soft tier: deterministic prune</span>
+                <em class="arch-flow-arrow">&rarr;</em>
+                <span class="arch-flow-step">Hard tier: LLM summary + hysteresis</span>
+                <em class="arch-flow-arrow">&rarr;</em>
+                <span class="arch-flow-step is-hot">Re-inject mechanical file ledger</span>
+              </div>
+              <p class="m-0 text-xs text-ink-muted leading-relaxed">
+                Files read, written, and edited are extracted mechanically from structured tool-call arguments — never trusted to LLM summary memory — and the top working set is re-injected verbatim after compaction.
+              </p>
+            </div>
+
+            <div class="arch-tier">
+              <div class="arch-tier-label arch-tier-label-ok"><span>Workspace Storage Lifecycle</span><span>Cluster State Is Source of Truth</span></div>
+              <div class="arch-flow mb-2.5">
+                <span class="arch-flow-step is-hot">Hot: Pod + PVC</span>
+                <em class="arch-flow-arrow">30 min &rarr;</em>
+                <span class="arch-flow-step is-warm">Warm: PVC only</span>
+                <em class="arch-flow-arrow">snapshot &rarr;</em>
+                <span class="arch-flow-step">Cold: tar.gz in Object Storage</span>
+                <em class="arch-flow-arrow">72 h &rarr;</em>
+                <span class="arch-flow-step">Expired</span>
+              </div>
+              <div class="rounded-lg p-3 bg-canvas border border-line-subtle font-mono text-[0.7rem] text-ink overflow-x-auto">
+                <pre class="m-0"><code>resume(job):
+  if pod alive (hot)      -&gt; instant reattach
+  elif durable PVC exists -&gt; new pod, same PVC (zero re-clone)
+  elif cold snapshot      -&gt; new PVC + SHA-256 verified restore
+  else                    -&gt; fresh clone</code></pre>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        label: '4. Eval Engine',
+        title: 'Real-Harness Benchmark Eval Engine (Hub Topology)',
+        caption:
+          'Benchmarks the exact production custom harness on Terminal-Bench waves — no special eval agent, with infra failures separated cleanly from quality scores.',
+        html: `
+          <div class="arch-diagram">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div class="arch-tier">
+                <div class="arch-tier-label"><span>Admin UI</span></div>
+                <div class="text-xs font-semibold text-ink">Eval Runs &amp; Budgets</div>
+                <div class="font-mono text-[0.68rem] text-ink-muted mt-0.5">Wave concurrency &amp; caps</div>
+              </div>
+              <div class="arch-tier arch-tier-cp">
+                <div class="arch-tier-label arch-tier-label-primary"><span>Backend Hub</span></div>
+                <div class="text-xs font-semibold text-ink">Runs, Waves &amp; Trials</div>
+                <div class="font-mono text-[0.68rem] text-ink-muted mt-0.5">Exactly-once business keys</div>
+              </div>
+              <div class="arch-tier">
+                <div class="arch-tier-label"><span>Runner Pod</span></div>
+                <div class="text-xs font-semibold text-ink">Wave Orchestrator</div>
+                <div class="font-mono text-[0.68rem] text-ink-muted mt-0.5">Pinned digests &amp; versions</div>
+              </div>
+            </div>
+            <div class="arch-conn arch-conn-primary"><span class="arch-conn-line"></span><span class="arch-conn-tag">Dispatches trial jobs to real workers · Runner provisions sandbox pods</span></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="arch-tier arch-tier-ep">
+                <div class="arch-tier-label arch-tier-label-ok"><span>Production Worker</span></div>
+                <div class="text-xs font-semibold text-ink">Real Custom Agent Harness</div>
+                <div class="font-mono text-[0.68rem] text-ink-muted mt-0.5">Executes tools over K8s exec · LLM keys stay off sandboxes</div>
+              </div>
+              <div class="arch-tier border-dashed">
+                <div class="arch-tier-label"><span>Isolated Sandbox Pods</span></div>
+                <div class="text-xs font-semibold text-ink">Terminal-Bench Task + Verifier</div>
+                <div class="font-mono text-[0.68rem] text-ink-muted mt-0.5">FailedInfra retried (never scored as 0)</div>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ],
     architecture: [
-      '<strong>Custom Agent Execution Harness:</strong> Designed a resilient agent runtime with hierarchical sub-agent orchestration, parallel tool calls, context compression, repetition loop-breakers, guided human-in-the-loop pauses, and automatic telemetry secret redaction.',
-      '<strong>Sandboxed Multi-Runtime Workers:</strong> Built a unified control plane dispatching jobs over persistent WebSocket streams to isolated execution runtimes — spanning native local harnesses, containerized workers, and ephemeral Kubernetes job pods backed by durable per-job persistent workspaces and lifecycle snapshotting.',
-      '<strong>RL-Driven Model Routing &amp; Multi-Provider Layer:</strong> Built a reinforcement learning model routing policy across frontier reasoning models, domain-specialized endpoints, and local models to jointly optimize cost, latency, and task accuracy — complete with streaming, fallbacks, prompt caching, and native tool calling.',
-      '<strong>Multi-Surface &amp; Open Protocol Reach:</strong> Exposed a single backend across Web, Mobile, CLI, desktop IDE, chat bots, and open agent protocols (ACP / A2A), paired with automated terminal-benchmark evaluation harnesses for continuous regression testing.'
+      '<strong>Two-Plane Control &amp; Execution:</strong> Separated a multi-pod control plane (HPA 3–8 pods, pod mesh, Redis backplane, Postgres leader election, label-aware scheduling with refusal backoff and node-affinity pins) from isolated execution workers that dial out over a typed WebSocket wire protocol.',
+      '<strong>Custom Native Agent Harness (Built From Scratch):</strong> Engineered a 600-turn mode-agnostic runtime with parallel tool execution, mechanical secret redaction before telemetry leaves the worker, background command parking with idle compute release, repetition/truncation guards, and required-output completion gates.',
+      '<strong>2-Tier Context Compaction &amp; Mechanical File Ledger:</strong> Measures true pressure (fresh + cached tokens), prunes stale tool outputs deterministically in the soft tier, summarizes with hysteresis in the hard tier, and re-injects an exact file ledger extracted mechanically from tool arguments.',
+      '<strong>Durable K8s Workspaces &amp; Real-Harness Eval Engine:</strong> Provisions 1 isolated job pod + 1 durable PVC per job with Hot &rarr; Warm &rarr; Cold (SHA-256 verified object-storage snapshot) lifecycle and instant cross-node resume, paired with a hub-topology Terminal-Bench eval engine running the exact production harness.'
     ],
     impact:
-      'Established Dell’s production backbone for autonomous enterprise AI workflows across engineering and business units, driving a broad portfolio of 20+ pending patent filings across agentic harnesses, inference optimization, and RL environments.',
-    stack: ['Agent Harnesses', 'RL Model Routing', 'Kubernetes Sandboxes', 'ACP / A2A Protocols', 'ML Evals', 'Python', 'C# / .NET', 'Go', 'Docker', 'PostgreSQL']
+      'Established Dell’s production backbone for autonomous enterprise AI workflows across engineering and business units, driving 20+ pending patent filings across custom agent harnesses, context management, inference optimization, and RL routing.',
+    stack: ['Custom Agent Harness', 'RL Model Routing', 'Kubernetes / PVCs', 'WebSocket Protocol', 'Redis / PostgreSQL', 'MCP / ACP / A2A', 'Terminal-Bench Evals', 'Python', 'C# / .NET', 'Go']
   },
   'dell-pro-ai-studio': {
     eyebrow: 'On-Device Gen AI · Dell Technologies · 2023–2026',
@@ -404,24 +602,24 @@ if (stackButtons.length && stackLabel && stackText && stackChips) {
 // ------------------------------------------------------------------------
 const ARCH_STAGES = {
   ingress: {
-    title: 'Multi-Surface Ingress (Web · CLI · IDE · ACP)',
-    desc: 'Normalizes streaming tool calls, context state, and permissions across every client surface.',
-    badge: 'ACP / A2A Compliant'
+    title: 'Two-Plane Control & Label-Aware Scheduling',
+    desc: 'Multi-pod backend backed by a pod mesh, Redis backplane, and Postgres queue — workers dial out over a typed WebSocket protocol with refusal backoff and node-affinity pins.',
+    badge: '3–8 HPA Pods · Zero Hot Loops'
   },
   control: {
-    title: 'Harness & RL Policy Router',
-    desc: 'Selects frontier vs. local models per step using live cost, latency, and quality rewards.',
-    badge: 'RL Policy Engine'
+    title: 'Custom Native Agent Harness (Built From Scratch)',
+    desc: 'Mode-agnostic 600-turn agent loop with parallel tool execution, mechanical secret redaction before pulses leave the worker, background command parking, and repetition/output guards.',
+    badge: '600-Turn Custom Runtime'
   },
   exec: {
-    title: 'Sandboxed Execution (K8s · NPU)',
-    desc: 'Ephemeral Kubernetes containers for code & tools paired with on-device NPU inference.',
-    badge: 'Isolated Runtime'
+    title: '2-Tier Context Compaction, File Ledger & Durable PVCs',
+    desc: 'Soft deterministic pruning + hard summarization with hysteresis, an exact mechanical file ledger extracted from tool calls, and 1 Job Pod + 1 PVC with Hot → Warm → Cold S3 snapshots.',
+    badge: '1 Pod + 1 PVC / Job'
   },
   evals: {
-    title: 'Continuous Benchmark Evals',
-    desc: 'Automated trajectory scoring feeds back into router weights and prompt/tool harnesses.',
-    badge: 'Closed Loop'
+    title: 'Real-Harness Benchmark Eval Engine',
+    desc: 'Hub topology executing Terminal-Bench waves with the exact production custom harness in isolated sandbox pods, separating FailedInfra retries from model quality scores.',
+    badge: 'Honest Scoring · Pinned Digests'
   }
 };
 
@@ -588,11 +786,44 @@ function openProjectModal(projectId) {
     `;
   }
 
+  let diagramsBlock = '';
+  if (Array.isArray(p.diagrams) && p.diagrams.length > 0) {
+    const firstDiag = p.diagrams[0];
+    const diagTabs = p.diagrams
+      .map(
+        (item, idx) => `
+          <button
+            type="button"
+            class="filter-btn${idx === 0 ? ' active' : ''}"
+            data-diag-idx="${idx}"
+            aria-pressed="${idx === 0 ? 'true' : 'false'}"
+          >${item.label}</button>
+        `
+      )
+      .join('');
+
+    diagramsBlock = `
+      <div class="my-5 space-y-3" data-modal-diagrams>
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Architecture diagrams">
+          ${diagTabs}
+        </div>
+        <div class="rounded-xl border border-line-subtle bg-canvas p-4" id="modal-diagram-stage">
+          ${firstDiag.html}
+        </div>
+        <div class="px-1">
+          <div class="font-mono text-xs text-ink font-medium" id="modal-diagram-title">${firstDiag.title}</div>
+          <p class="mt-1 mb-0 text-xs text-ink-muted leading-relaxed" id="modal-diagram-caption">${firstDiag.caption}</p>
+        </div>
+      </div>
+    `;
+  }
+
   openModal(
     p.eyebrow,
     `
       <h2 class="font-display text-2xl sm:text-[1.7rem] font-semibold tracking-tight text-ink leading-tight mb-3" id="modal-title">${p.title}</h2>
       <p class="mb-3.5 text-ink-body">${p.summary}</p>
+      ${diagramsBlock}
       ${galleryBlock}
       <div class="modal-section-heading">The Engineering Challenge</div>
       <p class="mb-3.5 text-ink-body">${p.challenge}</p>
@@ -605,6 +836,29 @@ function openProjectModal(projectId) {
       ${repoBlock}
     `
   );
+
+  if (Array.isArray(p.diagrams) && p.diagrams.length > 0) {
+    const diagStage = document.getElementById('modal-diagram-stage');
+    const diagTitle = document.getElementById('modal-diagram-title');
+    const diagCaption = document.getElementById('modal-diagram-caption');
+    const diagBtns = modalBody.querySelectorAll('[data-diag-idx]');
+
+    diagBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.diagIdx);
+        const item = p.diagrams[idx];
+        if (!item || !diagStage || !diagTitle || !diagCaption) return;
+        diagStage.innerHTML = item.html;
+        diagTitle.textContent = item.title;
+        diagCaption.textContent = item.caption;
+        diagBtns.forEach((b) => {
+          const isActive = b === btn;
+          b.classList.toggle('active', isActive);
+          b.setAttribute('aria-pressed', String(isActive));
+        });
+      });
+    });
+  }
 
   if (Array.isArray(p.gallery) && p.gallery.length > 0) {
     const stage = document.getElementById('modal-gallery-stage');
@@ -773,9 +1027,80 @@ if (mobileMenuBtn && mobileNav) {
 }
 
 // ------------------------------------------------------------------------
-// Subtle Reveal Observer
+// Clean Gallery Inline Zoom Lightbox (Home Gallery Shelf)
+// ------------------------------------------------------------------------
+const zoomOverlay = document.getElementById('zoom-overlay');
+const zoomImg = document.getElementById('zoom-img');
+const zoomTitle = document.getElementById('zoom-title');
+const zoomCaption = document.getElementById('zoom-caption');
+const zoomOpenCaseBtn = document.getElementById('zoom-open-case');
+let activeZoomProject = '';
+
+function closeZoom() {
+  if (!zoomOverlay) return;
+  zoomOverlay.classList.remove('open');
+  document.body.style.overflow = '';
+  activeZoomProject = '';
+}
+
+function openZoom(src, title, caption, projectId) {
+  if (!zoomOverlay || !zoomImg || !src) return;
+  zoomImg.src = src;
+  zoomImg.alt = title || '';
+  if (zoomTitle) zoomTitle.textContent = title || '';
+  if (zoomCaption) zoomCaption.textContent = caption || '';
+  activeZoomProject = projectId || '';
+  if (zoomOpenCaseBtn) {
+    zoomOpenCaseBtn.classList.toggle('hidden', !activeZoomProject);
+  }
+  zoomOverlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+if (zoomOverlay) {
+  document.querySelectorAll('[data-zoom-src]').forEach((el) => {
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('role', 'button');
+    const trigger = () => {
+      openZoom(
+        el.dataset.zoomSrc,
+        el.dataset.zoomTitle,
+        el.dataset.zoomCaption,
+        el.dataset.zoomProject
+      );
+    };
+    el.addEventListener('click', trigger);
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        trigger();
+      }
+    });
+  });
+
+  if (zoomOpenCaseBtn) {
+    zoomOpenCaseBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const target = activeZoomProject;
+      closeZoom();
+      if (target) openProjectModal(target);
+    });
+  }
+
+  zoomOverlay.addEventListener('click', closeZoom);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && zoomOverlay.classList.contains('open')) {
+      closeZoom();
+    }
+  });
+}
+
+// ------------------------------------------------------------------------
+// Subtle Reveal & Gallery Pop-In Observers
 // ------------------------------------------------------------------------
 const revealEls = document.querySelectorAll('.reveal');
+const revealPopEls = document.querySelectorAll('.reveal-pop');
+
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(
     (entries) => {
@@ -789,6 +1114,20 @@ if ('IntersectionObserver' in window) {
     { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
   );
   revealEls.forEach((el) => observer.observe(el));
+
+  const popObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry, idx) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('is-visible'), idx * 55);
+          popObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08 }
+  );
+  revealPopEls.forEach((el) => popObserver.observe(el));
 } else {
   revealEls.forEach((el) => el.classList.add('visible'));
+  revealPopEls.forEach((el) => el.classList.add('is-visible'));
 }

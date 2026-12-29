@@ -54,6 +54,9 @@
 
   /* Elevation (Hairlines on resting surfaces; crisp shadow on overlays only) */
   --shadow-overlay: 0 24px 60px -12px rgba(9, 9, 11, 0.24), 0 0 0 1px var(--line-subtle);
+  --surface-visual-frame: #f4f4f6;
+  --surface-ground-shadow: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.06) 48%, transparent 74%);
+  --surface-zoom-bg: rgba(250, 250, 250, 0.96);
 }
 
 [data-theme="dark"] {
@@ -104,6 +107,9 @@
 
   /* Elevation */
   --shadow-overlay: 0 24px 64px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px var(--line-strong);
+  --surface-visual-frame: #131318;
+  --surface-ground-shadow: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0.24) 52%, transparent 76%);
+  --surface-zoom-bg: rgba(9, 9, 11, 0.96);
 }
 
 @theme {
@@ -593,6 +599,259 @@
     @apply px-3 py-2.5 border-b align-top;
     border-color: var(--line-subtle);
   }
+
+  /* ========================================================================
+     Gallery Shelf, Floating Hardware Cutouts & Inline Zoom (Home & Projects)
+     ======================================================================== */
+  .squircle {
+    border-radius: 22px;
+    overflow: hidden;
+  }
+
+  .squircle-sm {
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .visual-frame-neutral {
+    background-color: var(--surface-visual-frame);
+    border: 1px solid var(--line-subtle);
+  }
+
+  .pop-card {
+    position: relative;
+  }
+
+  .pop-media {
+    position: relative;
+    transform-origin: center bottom;
+    transition: transform 260ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 260ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms ease;
+  }
+
+  .pop-card:hover .pop-media {
+    transform: translateY(-5px) scale(1.022);
+    box-shadow: 0 20px 40px -16px rgba(9, 9, 11, 0.22);
+  }
+
+  .pop-card:active .pop-media {
+    transform: translateY(-1px) scale(0.99);
+  }
+
+  .photo-frame img {
+    transition: transform 360ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .pop-card:hover .photo-frame img {
+    transform: scale(1.035);
+  }
+
+  .ground-shadow {
+    position: absolute;
+    left: 16%;
+    right: 16%;
+    bottom: 10px;
+    height: 16px;
+    background: var(--surface-ground-shadow);
+    filter: blur(4px);
+    pointer-events: none;
+    transition: transform 260ms cubic-bezier(0.23, 1, 0.32, 1), opacity 260ms ease;
+    opacity: 0.9;
+  }
+
+  .pop-card:hover .ground-shadow {
+    transform: scale(1.08, 1.35);
+    opacity: 0.65;
+  }
+
+  .cutout-img {
+    filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.16));
+    transition: transform 260ms cubic-bezier(0.23, 1, 0.32, 1), filter 260ms ease;
+  }
+
+  .pop-card:hover .cutout-img {
+    transform: translateY(-6px) scale(1.05);
+    filter: drop-shadow(0 20px 24px rgba(0, 0, 0, 0.22));
+  }
+
+  /* Inline Selected Work Row Thumbnail Pop */
+  .row-thumb {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--line-subtle);
+    transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 240ms ease, border-color 180ms ease;
+  }
+
+  .editorial-row:hover .row-thumb {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 12px 24px -10px rgba(9, 9, 11, 0.22);
+    border-color: var(--line-strong);
+  }
+
+  /* Subtle Scroll-In Reveal */
+  .reveal-pop {
+    opacity: 0;
+    transform: translateY(14px) scale(0.988);
+    transition: opacity 460ms cubic-bezier(0.23, 1, 0.32, 1), transform 500ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .reveal-pop.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  /* Clean Gallery Inline Zoom Lightbox */
+  .zoom-overlay {
+    @apply fixed inset-0 z-50 flex items-center justify-center p-5 sm:p-10;
+    background: var(--surface-zoom-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+    cursor: zoom-out;
+  }
+
+  .zoom-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .zoom-overlay .zoom-inner {
+    transform: scale(0.95) translateY(8px);
+    transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .zoom-overlay.open .zoom-inner {
+    transform: scale(1) translateY(0);
+  }
+
+  /* ========================================================================
+     Custom Agent Harness & Platform Architecture Diagrams (Light + Dark)
+     ======================================================================== */
+  .arch-diagram {
+    @apply flex flex-col gap-0;
+  }
+
+  .arch-tier {
+    @apply rounded-xl p-3.5;
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--line-subtle);
+  }
+
+  .arch-tier-cp {
+    border-color: var(--accent-primary-border);
+    background-color: var(--surface-elevated);
+  }
+
+  .arch-tier-ep {
+    border-color: rgba(16, 185, 129, 0.38);
+    background-color: var(--surface-elevated);
+  }
+
+  .arch-tier-label {
+    @apply font-mono text-[0.68rem] uppercase tracking-wider font-semibold mb-2 flex flex-wrap items-center justify-between gap-2;
+    color: var(--text-muted);
+  }
+
+  .arch-tier-label-primary {
+    color: var(--accent-primary);
+  }
+
+  .arch-tier-label-ok {
+    color: var(--accent-ok);
+  }
+
+  .arch-conn {
+    @apply flex items-center justify-center gap-2 py-1.5;
+  }
+
+  .arch-conn-line {
+    width: 1px;
+    height: 16px;
+    background-color: var(--line-strong);
+  }
+
+  .arch-conn-tag {
+    @apply font-mono text-[0.68rem] px-2 py-0.5 rounded-full;
+    background-color: var(--surface-chip);
+    border: 1px solid var(--line-subtle);
+    color: var(--text-muted);
+  }
+
+  .arch-conn-primary .arch-conn-line {
+    background-color: var(--accent-primary);
+  }
+
+  .arch-conn-primary .arch-conn-tag {
+    color: var(--accent-primary);
+    background-color: var(--accent-primary-tint);
+    border-color: var(--accent-primary-border);
+  }
+
+  .arch-chip-row {
+    @apply flex flex-wrap gap-1.5;
+  }
+
+  .arch-svc {
+    @apply font-mono text-[0.7rem] px-2 py-1 rounded-md;
+    background-color: var(--surface-chip);
+    border: 1px solid var(--line-subtle);
+    color: var(--text-main);
+  }
+
+  .arch-svc-hl {
+    background-color: var(--accent-primary-tint);
+    border-color: var(--accent-primary-border);
+    color: var(--accent-primary);
+    font-weight: 600;
+  }
+
+  .arch-svc-ok {
+    background-color: var(--accent-ok-bg);
+    border-color: rgba(16, 185, 129, 0.35);
+    color: var(--accent-ok);
+    font-weight: 600;
+  }
+
+  .arch-pod-box {
+    @apply rounded-lg px-2.5 py-2 flex flex-col gap-0.5 font-mono text-[0.68rem];
+    background-color: var(--surface-canvas);
+    border: 1px solid var(--line-subtle);
+  }
+
+  .arch-flow {
+    @apply flex flex-wrap items-center gap-1.5 font-mono text-[0.7rem];
+  }
+
+  .arch-flow-step {
+    @apply px-2.5 py-1 rounded-md font-medium;
+    background-color: var(--surface-chip);
+    border: 1px solid var(--line-subtle);
+    color: var(--text-main);
+  }
+
+  .arch-flow-step.is-hot {
+    background-color: var(--accent-ok-bg);
+    border-color: rgba(16, 185, 129, 0.35);
+    color: var(--accent-ok);
+  }
+
+  .arch-flow-step.is-warm {
+    background-color: var(--accent-primary-tint);
+    border-color: var(--accent-primary-border);
+    color: var(--accent-primary);
+  }
+
+  .arch-flow-arrow {
+    @apply text-[0.68rem] not-italic;
+    color: var(--text-muted);
+  }
+
+  .arch-stat-box {
+    @apply rounded-xl px-3.5 py-2.5;
+    background-color: var(--surface-canvas);
+    border: 1px solid var(--line-subtle);
+  }
 }
 
 @keyframes modalIn {
@@ -612,6 +871,17 @@
   }
   .modal-dialog {
     animation: none;
+  }
+  .reveal-pop {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .pop-media,
+  .photo-frame img,
+  .cutout-img,
+  .row-thumb {
+    transition: none;
   }
 }
 
